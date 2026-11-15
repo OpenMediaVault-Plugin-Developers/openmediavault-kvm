@@ -1736,11 +1736,6 @@ data:
             enabledConstraints:
               minSelected: 1
               maxSelected: 1
-              constraint:
-                - operator: eq
-                  arg0:
-                    prop: snaps
-                  arg1: 0
       - type: iconButton
         icon: mdi:information-outline
         tooltip: _("Details")
