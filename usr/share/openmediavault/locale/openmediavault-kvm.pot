@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-11-29 23:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -885,6 +885,9 @@ msgid "If unchecked, LXC network bridge will be disabled."
 msgstr ""
 
 msgid "Image"
+msgstr ""
+
+msgid "Incompatible cpu and architecture!"
 msgstr ""
 
 msgid "Incremental"
