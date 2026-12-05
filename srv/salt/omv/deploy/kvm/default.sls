@@ -122,9 +122,13 @@ disable_ksm_service:
     - onlyif: test ! -f /sys/kernel/mm/ksm/run
 
 
-{% set pool_mounts = salt['cmd.shell']("for p in $(virsh -q pool-list --all --name 2>/dev/null); do path=$(virsh pool-dumpxml \"$p\" --xpath '//target/path/text()' 2>/dev/null); [ -n \"$path\" ] || continue; mp=$(findmnt -no TARGET --target \"$path\" 2>/dev/null); [ -n \"$mp\" ] && [ \"$mp\" != \"/\" ] || continue; systemd-escape -p --suffix=mount \"$mp\"; done | sort -u | paste -sd' '") %}
+{% set pool_mounts = salt['cmd.shell']("pools=$(timeout 15 virsh -q pool-list --all --name 2>/dev/null) || { echo POOLS_UNKNOWN; exit 0; }; for p in $pools; do path=$(timeout 15 virsh pool-dumpxml \"$p\" --xpath '//target/path/text()' 2>/dev/null); [ -n \"$path\" ] || continue; mp=$(findmnt -no TARGET --target \"$path\" 2>/dev/null); [ -n \"$mp\" ] && [ \"$mp\" != \"/\" ] || continue; systemd-escape -p --suffix=mount \"$mp\"; done | sort -u | paste -sd' '") %}
 
-{% if pool_mounts | length > 0 %}
+{% if pool_mounts == 'POOLS_UNKNOWN' %}
+libvirtd_wait_for_pools:
+  test.succeed_without_changes:
+    - name: "libvirtd not responding; leaving waitForPools.conf unchanged"
+{% elif pool_mounts | length > 0 %}
 libvirtd_wait_for_pools:
   file.managed:
     - name: /etc/systemd/system/libvirtd.service.d/waitForPools.conf
@@ -149,6 +153,7 @@ libvirtd_start_delay:
     - contents: |
         [Service]
         ExecStartPre=/bin/sleep {{ settings.startdelay | int }}
+        TimeoutStartSec={{ settings.startdelay | int + 90 }}
     - user: root
     - group: root
     - mode: '0644'
@@ -163,7 +168,7 @@ libvirtd_dropins_reload:
   cmd.run:
     - name: systemctl daemon-reload
     - onchanges:
-      - file: libvirtd_wait_for_pools
+      - libvirtd_wait_for_pools
       - file: libvirtd_start_delay
 
 libvirtd_service:
