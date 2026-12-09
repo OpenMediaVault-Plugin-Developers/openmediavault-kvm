@@ -32,6 +32,7 @@ if ! omv_config_exists "/config/services/kvm"; then
     omv_config_add_key "/config/services/kvm" "monitor_detail_retention_hours" "24"
     omv_config_add_key "/config/services/kvm" "monitor_summary_retention_days" "7"
     omv_config_add_key "/config/services/kvm" "startdelay" "0"
+    omv_config_add_key "/config/services/kvm" "console_idle_timeout" "30"
     omv_config_add_node "/config/services/kvm" "jobs"
 fi
 
@@ -59,6 +60,9 @@ if ! omv_config_exists "/config/services/kvm/monitor_summary_retention_days"; th
 fi
 if ! omv_config_exists "/config/services/kvm/startdelay"; then
     omv_config_add_key "/config/services/kvm" "startdelay" "0"
+fi
+if ! omv_config_exists "/config/services/kvm/console_idle_timeout"; then
+    omv_config_add_key "/config/services/kvm" "console_idle_timeout" "30"
 fi
 
 exit 0

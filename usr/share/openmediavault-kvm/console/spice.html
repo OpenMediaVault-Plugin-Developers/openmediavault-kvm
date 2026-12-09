@@ -1,0 +1,62 @@
+<!--
+   Copyright (C) 2012 by Jeremy P. White <jwhite@codeweavers.com>
+
+   This file is part of spice-html5.
+
+   spice-html5 is free software: you can redistribute it and/or modify
+   it under the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   spice-html5 is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public License
+   along with spice-html5.  If not, see <http://www.gnu.org/licenses/>.
+
+   --------------------------------------------------
+    openmediavault-kvm copy of spice_auto.html from the Debian
+    spice-html5 package. Changes:
+    - all script moved to spice-console.js so the page works under a
+      Content-Security-Policy without 'unsafe-inline' scripts
+    - the title is set with textContent instead of innerHTML
+    - the websocket always goes to the host and port that served this
+      page; only the console token is taken from the URL
+   --------------------------------------------------
+-->
+
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Spice Javascript client</title>
+        <link rel="stylesheet" type="text/css" href="spice.css" />
+        <script type="module" crossorigin="anonymous" src="spice-console.js"></script>
+    </head>
+
+    <body>
+
+        <div id="login">
+            <button id="openNav">&#9776; SPICE</button>
+            <p id="hostname">Host Console</p>
+        </div>
+
+        <div id="Sidenav" class="SidenavClosed" style="width: 0;">
+            <p class="closebtn" id="closeNav">&#10006;</p>
+            <button id="sendCtrlAltDel">Send Ctrl-Alt-Delete</button>
+            <button id="debugLogs">Toggle Debug Logs</button>
+            <div id="message-div" class="spice-message" style="display: none;"></div>
+
+            <div id="debug-div">
+            <!-- If DUMPXXX is turned on, dumped images will go here -->
+            </div>
+        </div>
+
+        <div id="spice-area">
+            <div id="spice-screen" class="spice-screen"></div>
+        </div>
+
+    </body>
+</html>

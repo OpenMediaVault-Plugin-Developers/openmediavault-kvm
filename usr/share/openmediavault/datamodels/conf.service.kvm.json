@@ -41,6 +41,12 @@
       "maximum": 300,
       "default": 0
     },
+    "console_idle_timeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1440,
+      "default": 30
+    },
     "jobs": {
       "type": "object",
       "properties": {

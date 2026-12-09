@@ -55,10 +55,12 @@ data:
         prop: spiceport
         flexGrow: 1
         sortable: true
+        hidden: true
       - name: _("VNC port")
         prop: vncport
         flexGrow: 1
         sortable: true
+        hidden: true
       - name: _("spice-html5 URL")
         prop: spicehtml5url
         flexGrow: 1
@@ -67,16 +69,6 @@ data:
         prop: novncurl
         flexGrow: 1
         sortable: true
-      - name: _("noVNC port")
-        prop: novncport
-        flexGrow: 1
-        sortable: true
-        hidden: true
-      - name: _("spice-html5 port")
-        prop: spicehtml5port
-        flexGrow: 1
-        sortable: true
-        hidden: true
       - name: _("Terminal Link")
         prop: termurl
         flexGrow: 1
@@ -1812,10 +1804,6 @@ data:
                   name: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "poweroff"
-                  hostport: "{{ _selected[0].novncport | int }}"
-                  hostport2: "{{ _selected[0].spicehtml5port | int }}"
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Stopping ...")
                 successNotification: _("Stopped.")
                 task: false
@@ -1860,10 +1848,6 @@ data:
                   name: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "force"
-                  hostport: "{{ _selected[0].novncport | int }}"
-                  hostport2: "{{ _selected[0].spicehtml5port | int }}"
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Forcing down ...")
                 successNotification: _("Forced down.")
                 task: false
@@ -1941,10 +1925,6 @@ data:
                   name: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "undefine"
-                  hostport: "{{ _selected[0].novncport | int }}"
-                  hostport2: "{{ _selected[0].spicehtml5port | int }}"
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Deleting ...")
                 successNotification: _("Deleted.")
                 task: false
@@ -1962,10 +1942,6 @@ data:
                   name: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "undefineplus"
-                  hostport: "{{ _selected[0].novncport | int }}"
-                  hostport2: "{{ _selected[0].spicehtml5port | int }}"
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Deleting ...")
                 successNotification: _("Deleted.")
                 task: false
@@ -2209,10 +2185,9 @@ data:
               minSelected: 1
               maxSelected: 1
               constraint:
-                - operator: eq
+                - operator: falsy
                   arg0:
-                    prop: novncurl
-                  arg1: "n/a"
+                    prop: consoleactive
             execute:
               type: request
               request:
@@ -2222,10 +2197,6 @@ data:
                   vmname: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "start"
-                  hostport: 0
-                  hostport2: 0
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Starting consoles ...")
                 successNotification: _("Consoles have been started.")
                 task: false
@@ -2235,10 +2206,9 @@ data:
               minSelected: 1
               maxSelected: 1
               constraint:
-                - operator: ne
+                - operator: truthy
                   arg0:
-                    prop: novncurl
-                  arg1: "n/a"
+                    prop: consoleactive
             execute:
               type: request
               request:
@@ -2248,10 +2218,6 @@ data:
                   vmname: "{{ _selected[0].vmname }}"
                   virttype: "{{ _selected[0].virttype }}"
                   command: "stop"
-                  hostport: "{{ _selected[0].novncport | int }}"
-                  hostport2: "{{ _selected[0].spicehtml5port | int }}"
-                  vncport: "{{ _selected[0].vncport | int }}"
-                  spiceport: "{{ _selected[0].spiceport | int }}"
                 progressMessage: _("Stopping consoles ...")
                 successNotification: _("Consoles have been stopped.")
                 task: false

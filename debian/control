@@ -23,7 +23,7 @@ Depends: distro-info,
          lxc-templates,
          netcat-openbsd,
          novnc,
-         openmediavault (>= 8),
+         openmediavault (>= 8.8.4),
          openmediavault-sharerootfs,
          osinfo-db,
          osinfo-db-tools,
@@ -50,5 +50,5 @@ Depends: distro-info,
          whois,
          xz-utils,
          zstd
-Recommends: openmediavault-cterm (>= 8)
+Recommends: openmediavault-cterm (>= 8.0.6)
 Description: kvm plugin for OpenMediaVault.

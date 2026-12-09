@@ -1,3 +1,16 @@
+openmediavault-kvm (8.4.0) stable; urgency=low
+
+  * Fix libvirtd failing to start when the start delay is over 90 seconds
+  * Settings apply no longer hangs when libvirtd is not responding
+  * Web consoles are served through the openmediavault web server and need
+    a web UI administrator login; the console ports 8081+ and 8091+ are gone
+  * spice-html5 console uses its own page instead of the Debian spice_auto.html
+  * Web consoles stop when the VM stops and after an idle time set on the
+    Settings tab
+  * Monitor dashboard needs a web UI administrator login
+
+ -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Sat, 05 Dec 2026 12:00:00 +0000
+
 openmediavault-kvm (8.3.6) stable; urgency=low
 
   * Restore VM: keep the libosinfo and qemu XML prefixes instead of renaming them to ns0

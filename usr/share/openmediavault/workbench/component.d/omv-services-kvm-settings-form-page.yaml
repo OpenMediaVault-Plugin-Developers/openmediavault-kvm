@@ -36,6 +36,18 @@ data:
           required: true
         hint: _("Seconds to wait before libvirtd starts on boot. Use this if pools or VMs fail to autostart because the underlying storage is not ready in time.")
       - type: divider
+        title: _("Consoles")
+      - type: numberInput
+        name: console_idle_timeout
+        label: _("Console idle timeout (minutes)")
+        value: 30
+        validators:
+          min: 0
+          max: 1440
+          patternType: integer
+          required: true
+        hint: _("Stop a web console after it has had no viewer for this many minutes. 0 keeps consoles running until they are stopped or the VM stops.")
+      - type: divider
         title: "Monitoring"
       - type: checkbox
         name: monitor_enable

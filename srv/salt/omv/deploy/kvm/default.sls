@@ -180,6 +180,7 @@ libvirtd_service:
     - watch:
       - file: configure_qemu_vnc_listen
       - cmd: configure_qemu_nvram
+      - file: configure_kvm_console_libvirt_hook
 
 kvm_web_user:
   user.present:
@@ -283,7 +284,15 @@ configure_kvm_monitor_nginx:
   file.managed:
     - name: /etc/nginx/openmediavault-webgui.d/kvm-monitor.conf
     - contents: |
+        # Web UI administrators only (see kvm-console.conf). The monitor's
+        # POST endpoints are only for the KVM RPC service, which calls the
+        # daemon directly on 127.0.0.1:8889.
         location /kvm-monitor/ {
+            auth_request       /kvm-console/auth;
+            error_page         401 = @kvm_console_denied;
+            limit_except GET {
+                deny all;
+            }
             proxy_pass         http://127.0.0.1:8889/;
             proxy_set_header   Host $host;
             proxy_set_header   X-Real-IP $remote_addr;
@@ -293,7 +302,238 @@ configure_kvm_monitor_nginx:
     - group: root
     - mode: '0644'
 
+# Web consoles (noVNC and spice-html5).
+#
+# One websockify service listens on a unix socket that only nginx can reach.
+# nginx serves the console pages and proxies the websocket under /kvm-console/
+# after checking for a web UI administrator session (auth.php). The console
+# to connect to is chosen by a token that omv-kvm-console writes when a
+# console is started and removes when it is stopped, has been idle for
+# console_idle_timeout minutes, or its VM stops (libvirt hook).
+
+{% set console_idle_timeout = settings.console_idle_timeout | default(30) | int %}
+{% set novnc_script_hashes = salt['cmd.shell']('/usr/sbin/omv-kvm-console csp-hash /usr/share/novnc/vnc.html 2>/dev/null || true').split() | join(' ') %}
+
+{# Headers for the console pages. Locations with their own add_header do not
+   inherit the server's, so all of them are repeated here. #}
+{% macro kvm_console_headers(script_src) -%}
+add_header Content-Security-Policy "default-src 'self'; script-src {{ script_src }}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://$http_host wss://$http_host; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "no-referrer" always;
+{%- endmacro %}
+
+# Consoles of earlier versions: one websockify per console on ports 8081+
+# and 8091+, reachable without authentication.
+remove_legacy_kvm_consoles:
+  cmd.run:
+    - name: "pkill -f 'websockify --daemon .*--web /usr/share/(novnc|spice-html5)/' ; rm -rf /run/kvmweb ; true"
+    - onlyif: "test -d /run/kvmweb || pgrep -f 'websockify --daemon .*--web /usr/share/(novnc|spice-html5)/'"
+
+configure_kvm_console_tmpfiles:
+  file.managed:
+    - name: /etc/tmpfiles.d/omv-kvm-console.conf
+    - contents: |
+        d /run/omv-kvm-console        0755 root                  root                  -
+        d /run/omv-kvm-console/tokens 0750 root                  openmediavault-kvmweb -
+        d /run/omv-kvm-console/vms    0700 root                  root                  -
+        d /run/omv-kvm-console/sock   0750 openmediavault-kvmweb www-data              -
+    - user: root
+    - group: root
+    - mode: '0644'
+    - require:
+      - user: kvm_web_user
+
+apply_kvm_console_tmpfiles:
+  cmd.run:
+    - name: systemd-tmpfiles --create /etc/tmpfiles.d/omv-kvm-console.conf
+    - onchanges:
+      - file: configure_kvm_console_tmpfiles
+
+configure_kvm_console_service:
+  file.managed:
+    - name: /etc/systemd/system/omv-kvm-console.service
+    - contents: |
+        [Unit]
+        Description=openmediavault KVM web console proxy
+        After=network.target
+
+        [Service]
+        Type=simple
+        User=openmediavault-kvmweb
+        Group=openmediavault-kvmweb
+        ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/omv-kvm-console.conf
+        ExecStart=/usr/bin/websockify --token-plugin TokenFileName --token-source /run/omv-kvm-console/tokens --unix-listen /run/omv-kvm-console/sock/websockify.sock --unix-listen-mode 666
+        Restart=on-failure
+        RestartSec=5
+        NoNewPrivileges=yes
+        PrivateTmp=yes
+        ProtectHome=yes
+        ProtectSystem=strict
+        ReadWritePaths=/run/omv-kvm-console/sock
+
+        [Install]
+        WantedBy=multi-user.target
+    - user: root
+    - group: root
+    - mode: '0644'
+
+configure_kvm_console_expire_service:
+  file.managed:
+    - name: /etc/systemd/system/omv-kvm-console-expire.service
+    - contents: |
+        [Unit]
+        Description=Stop idle openmediavault KVM web consoles
+
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/sbin/omv-kvm-console expire {{ console_idle_timeout }}
+    - user: root
+    - group: root
+    - mode: '0644'
+
+configure_kvm_console_expire_timer:
+  file.managed:
+    - name: /etc/systemd/system/omv-kvm-console-expire.timer
+    - contents: |
+        [Unit]
+        Description=Stop idle openmediavault KVM web consoles
+
+        [Timer]
+        OnCalendar=minutely
+        AccuracySec=10s
+
+        [Install]
+        WantedBy=timers.target
+    - user: root
+    - group: root
+    - mode: '0644'
+
+kvm_console_systemd_reload:
+  module.run:
+    - name: service.systemctl_reload
+    - onchanges:
+      - file: configure_kvm_console_service
+      - file: configure_kvm_console_expire_service
+      - file: configure_kvm_console_expire_timer
+
+kvm_console_service:
+  service.running:
+    - name: omv-kvm-console
+    - enable: True
+    - require:
+      - module: kvm_console_systemd_reload
+      - cmd: remove_legacy_kvm_consoles
+    - watch:
+      - file: configure_kvm_console_service
+
+{% if console_idle_timeout > 0 %}
+kvm_console_expire_timer:
+  service.running:
+    - name: omv-kvm-console-expire.timer
+    - enable: True
+    - require:
+      - module: kvm_console_systemd_reload
+    - watch:
+      - file: configure_kvm_console_expire_timer
+{% else %}
+kvm_console_expire_timer:
+  service.dead:
+    - name: omv-kvm-console-expire.timer
+    - enable: False
+{% endif %}
+
+# Stop a VM's web consoles when the VM stops. libvirtd only picks up new hook
+# scripts when it starts, so libvirtd_service watches this file.
+configure_kvm_console_libvirt_hook:
+  file.managed:
+    - name: /etc/libvirt/hooks/qemu.d/omv-kvm-console
+    - contents: |
+        #!/bin/sh
+        # openmediavault-kvm: stop the web consoles of a VM that has stopped.
+        case "$2" in
+            release) /usr/sbin/omv-kvm-console stop "$1" >/dev/null 2>&1 ;;
+        esac
+        exit 0
+    - user: root
+    - group: root
+    - mode: '0755'
+    - makedirs: True
+
+configure_kvm_console_nginx:
+  file.managed:
+    - name: /etc/nginx/openmediavault-webgui.d/kvm-console.conf
+    - contents: |
+        # Session check: 204 for a logged-in web UI administrator, else 401.
+        location = /kvm-console/auth {
+            internal;
+            fastcgi_pass unix:/run/php/php8.4-fpm-openmediavault-webgui.sock;
+            include fastcgi.conf;
+            fastcgi_param SCRIPT_FILENAME /usr/share/openmediavault-kvm/console/auth.php;
+            fastcgi_param SCRIPT_NAME /kvm-console/auth;
+            fastcgi_param CONTENT_LENGTH "";
+            fastcgi_pass_request_body off;
+        }
+
+        location @kvm_console_denied {
+            return 302 /;
+        }
+
+        # spice-html5: the plugin's page and script, Debian's modules.
+        location = /kvm-console/spice/spice.html {
+            auth_request /kvm-console/auth;
+            error_page 401 = @kvm_console_denied;
+            alias /usr/share/openmediavault-kvm/console/spice.html;
+            {{ kvm_console_headers("'self'") | indent(12) }}
+        }
+        location = /kvm-console/spice/spice-console.js {
+            auth_request /kvm-console/auth;
+            error_page 401 = @kvm_console_denied;
+            alias /usr/share/openmediavault-kvm/console/spice-console.js;
+            {{ kvm_console_headers("'self'") | indent(12) }}
+        }
+        location ^~ /kvm-console/spice/ {
+            auth_request /kvm-console/auth;
+            error_page 401 = @kvm_console_denied;
+            alias /usr/share/spice-html5/;
+            # Debian's pages write URL parameters into the page unescaped.
+            location ~ \.html$ {
+                return 404;
+            }
+            {{ kvm_console_headers("'self'") | indent(12) }}
+        }
+
+        # noVNC: only vnc.html; its one inline script is allowed by hash.
+        location ^~ /kvm-console/novnc/ {
+            auth_request /kvm-console/auth;
+            error_page 401 = @kvm_console_denied;
+            alias /usr/share/novnc/;
+            location ~ ^/kvm-console/novnc/(?!vnc\.html$).*\.html$ {
+                return 404;
+            }
+            {{ kvm_console_headers("'self' " ~ novnc_script_hashes) | indent(12) }}
+        }
+
+        # Console websocket, to the VM chosen by the token in the URL.
+        location = /kvm-console/websockify {
+            auth_request /kvm-console/auth;
+            proxy_pass http://unix:/run/omv-kvm-console/sock/websockify.sock;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_read_timeout 1d;
+            proxy_send_timeout 1d;
+            proxy_buffering off;
+        }
+    - user: root
+    - group: root
+    - mode: '0644'
+
 reload_nginx_for_kvm_monitor:
   cmd.run:
     - name: systemctl reload nginx
     - onlyif: systemctl is-active nginx
+    - onchanges:
+      - file: configure_kvm_monitor_nginx
+      - file: configure_kvm_console_nginx

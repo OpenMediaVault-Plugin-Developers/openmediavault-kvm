@@ -28,6 +28,12 @@ case "$1" in
         systemctl try-restart omv-kvm-monitor || :
     ;;
 
+    triggered)
+        # noVNC was upgraded: the console CSP allows its inline script by
+        # hash, so regenerate the nginx configuration.
+        omv-salt deploy run --no-color --quiet kvm || :
+    ;;
+
     abort-upgrade|abort-remove|abort-deconfigure)
     ;;
 

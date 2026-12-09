@@ -1,1 +1,2 @@
 activate restart-engined
+interest-noawait /usr/share/novnc

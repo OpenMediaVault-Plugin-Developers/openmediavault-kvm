@@ -36,6 +36,12 @@
         "startdelay": {
           "type": "integer",
           "required": true
+        },
+        "console_idle_timeout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "required": true
         }
       }
     }
@@ -850,26 +856,14 @@
       "properties": {
         "command": {
           "type": "string",
+          "enum": [
+            "start",
+            "stop"
+          ],
           "required": true
         },
         "vmname": {
           "type": "string",
-          "required": true
-        },
-        "hostport": {
-          "type": "integer",
-          "required": true
-        },
-        "hostport2": {
-          "type": "integer",
-          "required": true
-        },
-        "vncport": {
-          "type": "integer",
-          "required": true
-        },
-        "spiceport": {
-          "type": "integer",
           "required": true
         }
       }

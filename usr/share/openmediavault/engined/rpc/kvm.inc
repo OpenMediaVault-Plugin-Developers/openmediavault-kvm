@@ -985,24 +985,71 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
         return [true, $port];
     }
 
-    private function webUrlFor($backendPort, $http, $fqdn, $path)
+    // Web consoles: managed by omv-kvm-console, served by the openmediavault
+    // nginx under /kvm-console/ after a web UI session check.
+    private const CONSOLE_STATE_DIR = '/run/omv-kvm-console/vms';
+
+    // State of the VM's running web consoles, or null if none is running.
+    private function getConsoleState($name)
     {
-        if ($backendPort === null) {
-            return ['port' => 'n/a', 'url' => 'n/a'];
+        $path = sprintf('%s/%s.json', self::CONSOLE_STATE_DIR, hash('sha256', $name));
+        if (!is_file($path)) {
+            return null;
         }
-        $wsInfo = $this->getWebsockifyInfo($backendPort);
-        if (!$wsInfo || empty($wsInfo['hostport'])) {
-            return ['port' => 'n/a', 'url' => 'n/a'];
+        $state = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($state) || ($state['name'] ?? null) !== $name) {
+            return null;
         }
-        $hostport = $wsInfo['hostport'];
-        if ($hostport < 1024 || $hostport > 65535) {
-            return ['port' => 'n/a', 'url' => 'n/a'];
+        return $state;
+    }
+
+    // Link to one of the VM's web consoles ('vnc' or 'spice'), or 'n/a'.
+    private function consoleLink($state, $kind, $name)
+    {
+        $token = $state[$kind]['token'] ?? '';
+        if (!is_string($token) || !preg_match('/^[0-9a-f]{32}$/', $token)) {
+            return 'n/a';
         }
-        $url = sprintf(
-            '<a href="%s://%s:%d/%s" target="_blank">link</a>',
-            $http, $fqdn, $hostport, ltrim($path, '/')
-        );
-        return ['port' => $hostport, 'url' => $url];
+        if ($kind === 'vnc') {
+            $url = sprintf(
+                '/kvm-console/novnc/vnc.html?autoconnect=1&resize=remote&path=%s',
+                rawurlencode('/kvm-console/websockify?token=' . $token)
+            );
+        } else {
+            $url = sprintf(
+                '/kvm-console/spice/spice.html?token=%s&title=%s',
+                $token, rawurlencode($name)
+            );
+        }
+        return sprintf('<a href="%s" target="_blank" rel="noopener">link</a>',
+            htmlspecialchars($url, ENT_QUOTES));
+    }
+
+    private function runConsoleHelper(array $args, $errorMessage)
+    {
+        $cmdArgs = ['/usr/sbin/omv-kvm-console'];
+        foreach ($args as $arg) {
+            $cmdArgs[] = $this->sh($arg);
+        }
+        $output = [];
+        $cmd = new \OMV\System\Process($cmdArgs);
+        $cmd->setRedirect2to1();
+        $cmd->setQuiet(true);
+        $cmd->execute($output, $exitStatus);
+        if (0 !== $exitStatus) {
+            throw new \OMV\Exception(sprintf('%s %s', $errorMessage, implode(PHP_EOL, $output)));
+        }
+        return $output;
+    }
+
+    // Stop the VM's web consoles (best effort: the VM is going away).
+    private function stopConsole($name)
+    {
+        try {
+            $this->runConsoleHelper(['stop', $this->decodeName($name)],
+                gettext("Failed to stop consoles."));
+        } catch (\Exception $e) {
+        }
     }
 
     public function getVmList($params, $context)
@@ -1036,10 +1083,6 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
         } catch (\Exception $e) {
             $cterm = false;
         }
-        // ssl
-        $webadmin = $db->get("conf.webadmin");
-        $ssl = boolval($webadmin->get("enablessl"));
-        $http = $ssl ? 'https' : 'http';
         // VMs
         $objects = [];
         foreach ($this->virshGetDomains(false) as $name) {
@@ -1068,15 +1111,12 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
             // vnc
             [$vncexists, $vncportInt] = $this->graphicsInfo($domXml, 'vnc');
             $vncport = $this->fmtPort($vncportInt);
-            $novnc = $this->webUrlFor($vncportInt, $http, $fqdn, 'vnc.html?resize=remote&autoconnect=1');
-            $novncport = $novnc['port'];
-            $novncurl  = $novnc['url'];
+            $console = $this->getConsoleState($name);
+            $novncurl = $this->consoleLink($console, 'vnc', $name);
             // spice
             [$spiceexists, $spiceportInt] = $this->graphicsInfo($domXml, 'spice');
             $spiceport = $this->fmtPort($spiceportInt);
-            $spicehtml5 = $this->webUrlFor($spiceportInt, $http, $fqdn, 'spice_auto.html?resize=remote');
-            $spicehtml5port = $spicehtml5['port'];
-            $spicehtml5url  = $spicehtml5['url'];
+            $spicehtml5url = $this->consoleLink($console, 'spice', $name);
             // snapshots
             $snaps = count($this->virshGetSnapshotList($name));
             // notes and arch from dumpxml
@@ -1102,9 +1142,8 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
                 'spiceexists'  => $spiceexists,
                 'vncport'      => $vncport,
                 'spiceport'    => $spiceport,
-                'novncport'    => $novncport,
+                'consoleactive' => ($console !== null),
                 'novncurl'     => $novncurl,
-                'spicehtml5port' => $spicehtml5port,
                 'spicehtml5url'  => $spicehtml5url,
                 'termurl'      => '-',
                 'snaps'        => $snaps,
@@ -1123,15 +1162,12 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
             // vnc
             [$vncexists, $vncportInt] = $this->graphicsInfo($domXml, 'vnc');
             $vncport = $this->fmtPort($vncportInt);
-            $novnc = $this->webUrlFor($vncportInt, $http, $fqdn, 'vnc.html?resize=remote&autoconnect=1');
-            $novncport = $novnc['port'];
-            $novncurl  = $novnc['url'];
+            $console = $this->getConsoleState($name);
+            $novncurl = $this->consoleLink($console, 'vnc', $name);
             // spice
             [$spiceexists, $spiceportInt] = $this->graphicsInfo($domXml, 'spice');
             $spiceport = $this->fmtPort($spiceportInt);
-            $spicehtml5 = $this->webUrlFor($spiceportInt, $http, $fqdn, 'spice_auto.html?resize=remote');
-            $spicehtml5port = $spicehtml5['port'];
-            $spicehtml5url  = $spicehtml5['url'];
+            $spicehtml5url = $this->consoleLink($console, 'spice', $name);
             // snapshots
             $snaps = count($this->doLxcSnapshot($name, 'list', ''));
             // notes and arch from dumpxml
@@ -1162,9 +1198,8 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
                 'spiceexists'  => $spiceexists,
                 'vncport'      => $vncport,
                 'spiceport'    => $spiceport,
-                'novncport'    => $novncport,
+                'consoleactive' => ($console !== null),
                 'novncurl'     => $novncurl,
-                'spicehtml5port' => $spicehtml5port,
                 'spicehtml5url'  => $spicehtml5url,
                 'termurl'      => $termurl,
                 'snaps'        => $snaps,
@@ -3283,12 +3318,12 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
                     gettext("Failed to reset VM."));
                 break;
             case 'poweroff':
-                $this->shutdownWeb($params['vncport'], $params['spiceport'], $params['hostport'], $params['hostport2']);
+                $this->stopConsole($vmname);
                 $this->virshCommand(array_merge($conn, ['shutdown', $this->escapeName($vmname)]),
                     gettext("Failed to power off VM."));
                 break;
             case 'force':
-                $this->shutdownWeb($params['vncport'], $params['spiceport'], $params['hostport'], $params['hostport2']);
+                $this->stopConsole($vmname);
                 $this->virshCommand(array_merge($conn, ['destroy', $this->escapeName($vmname)]),
                     gettext("Failed to force stop VM."));
                 break;
@@ -3301,7 +3336,7 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
                     gettext("Failed to resume VM."));
                 break;
             case 'undefine': {
-                $this->shutdownWeb($params['vncport'], $params['spiceport'], $params['hostport'], $params['hostport2']);
+                $this->stopConsole($vmname);
                 $cmdArgs = array_merge($conn, ['undefine']);
                 if (!$lxc && $hasNvram) {
                     $cmdArgs[] = '--nvram';
@@ -3316,7 +3351,7 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
                 break;
             }
             case 'undefineplus': {
-                $this->shutdownWeb($params['vncport'], $params['spiceport'], $params['hostport'], $params['hostport2']);
+                $this->stopConsole($vmname);
                 if (!$this->deleteDisksByVm($vmname, $lxc)) {
                     throw new \OMV\Exception(gettext("Unable to delete disk(s) from VM."));
                 }
@@ -3344,209 +3379,32 @@ class OMVRpcServiceKvm extends \OMV\Rpc\ServiceAbstract
         }
     }
 
-    private function findFreePort($startPort)
-    {
-        for ($port = $startPort; $port <= 65535; $port++) {
-            $errno = 0;
-            $errstr = '';
-            $sock = @stream_socket_server(
-                sprintf('tcp://0.0.0.0:%d', $port),
-                $errno,
-                $errstr,
-                STREAM_SERVER_BIND | STREAM_SERVER_LISTEN
-            );
-            if ($sock !== false) {
-                fclose($sock);
-                return $port;
-            }
-        }
-        return -1;
-    }
-
     public function doWeb($params, $context)
     {
         // Validate the RPC caller context.
         $this->validateMethodContext($context, ['role' => OMV_ROLE_ADMINISTRATOR]);
-        $command = $params['command'];
-        $hostport = intval($params['hostport']);
-        if ($hostport < 1024) {
-            $hostport = $this->findFreePort(8081);
-            if ($hostport == -1) {
-                throw new \OMV\Exception("Failed to find an open port");
-            }
-        }
-        $hostport2 = intval($params['hostport2']);
-        if ($hostport2 < 1024) {
-            $hostport2 = $this->findFreePort(8091);
-            if ($hostport2 == -1) {
-                throw new \OMV\Exception("Failed to find an open port");
-            }
-        }
-        // shutdown existing consoles if running
-        $this->shutdownWeb($params['vncport'], $params['spiceport'], $hostport, $hostport2);
-        if ($command != "start") {
+        // Validate the parameters of the RPC service method.
+        $this->validateMethodParams($params, 'rpc.kvm.doweb');
+        $vmname = $this->decodeName($params['vmname']);
+        if ($params['command'] !== 'start') {
+            $this->runConsoleHelper(['stop', $vmname],
+                gettext("Failed to stop consoles."));
             return;
         }
-        // Get configuration data.
-        $db = \OMV\Config\Database::getInstance();
-        $webadmin = $db->get("conf.webadmin");
-        $ssl = boolval($webadmin->get("enablessl"));
-        $forcessl = boolval($webadmin->get("forcesslonly"));
-        $crt = '';
-        $key = '';
-        if ($ssl) {
-            $certref = $webadmin->get("sslcertificateref");
-            $crt = sprintf("/etc/ssl/certs/openmediavault-%s.crt", $certref);
-            $key = sprintf("/etc/ssl/private/openmediavault-%s.key", $certref);
+        // Use the ports libvirt reports now rather than the ones the
+        // workbench last saw: automatically assigned ports change on restart.
+        $xml = $this->virshDumpXml($params['vmname']);
+        if (!$xml) {
+            throw new \OMV\Exception(gettext("Failed to read the VM definition."));
         }
-        // create websockify process for noVNC
-        $this->startWebsockify($hostport, $params['vncport'],
-            '/usr/share/novnc/', $ssl, $forcessl, $crt, $key, 'noVNC');
-        // create websockify process for spice html5
-        $this->startWebsockify($hostport2, $params['spiceport'],
-            '/usr/share/spice-html5/', $ssl, $forcessl, $crt, $key, 'spice-html5');
-    }
-
-    private function startWebsockify($hostport, $vmport, $webRoot, $ssl, $forcessl, $crt, $key, $label)
-    {
-        if ($hostport < 1024) {
-            return;
+        $domXml = new SimpleXMLElement($xml);
+        [, $vncport] = $this->graphicsInfo($domXml, 'vnc');
+        [, $spiceport] = $this->graphicsInfo($domXml, 'spice');
+        if ($vncport === null && $spiceport === null) {
+            throw new \OMV\Exception(gettext("The VM is not running or has no VNC or SPICE display."));
         }
-        $vmport = intval($vmport);
-        $runDir = '/run/kvmweb';
-        if (!is_dir($runDir)) {
-            mkdir($runDir, 0755, true);
-            chown($runDir, 'openmediavault-kvmweb');
-        }
-        $output = [];
-        $cmdArgs = [];
-        $cmdArgs[] = "sudo ";
-        $cmdArgs[] = "--shell";
-        $cmdArgs[] = "--non-interactive";
-        if (!$ssl) {
-            $cmdArgs[] = "--user=openmediavault-kvmweb";
-        }
-        $cmdArgs[] = "--";
-        $cmdArgs[] = 'websockify';
-        $cmdArgs[] = '--daemon';
-        if ($ssl) {
-            if ($forcessl) {
-                $cmdArgs[] = '--ssl-only';
-            }
-            $cmdArgs[] = '--cert ' . $this->sh($crt);
-            $cmdArgs[] = '--key ' . $this->sh($key);
-        }
-        $cmdArgs[] = '--web ' . $this->sh($webRoot);
-        $cmdArgs[] = (int)$hostport;
-        $cmdArgs[] = sprintf('localhost:%d', $vmport);
-        $cmd = new \OMV\System\Process($cmdArgs);
-        $cmd->setQuiet(true);
-        $cmd->execute($output, $exitStatus);
-        if (0 !== $exitStatus) {
-            throw new \OMV\Exception(
-                gettext("Failed to start websockify for ") . $label
-            );
-        }
-        // Find the PID and write tracking file for this VM port
-        $pidOutput = [];
-        $pidCmd = new \OMV\System\Process(
-            sprintf('pgrep -u openmediavault-kvmweb,root -f "websockify.*localhost:%d"', $vmport)
-        );
-        $pidCmd->setQuiet(true);
-        $pidCmd->execute($pidOutput, $pidExit);
-        $pid = intval($pidOutput[0] ?? 0);
-        if ($pid > 0) {
-            file_put_contents(
-                sprintf('%s/ws-%d', $runDir, $vmport),
-                sprintf("%d\n%d", $pid, $hostport)
-            );
-        }
-    }
-
-    private function getWebsockifyInfo($vmport)
-    {
-        $trackFile = sprintf('/run/kvmweb/ws-%d', $vmport);
-        if (!file_exists($trackFile)) {
-            return null;
-        }
-        $lines = file($trackFile, FILE_IGNORE_NEW_LINES);
-        $pid = intval($lines[0] ?? 0);
-        $hostport = intval($lines[1] ?? 0);
-        if ($pid > 0 && file_exists(sprintf('/proc/%d', $pid)) && $hostport >= 1024) {
-            return ['pid' => $pid, 'hostport' => $hostport];
-        }
-        return null;
-    }
-
-    private function shutdownWeb($vncport, $spiceport, $vnchostport, $spicehostport)
-    {
-        // kill by VM port (the port websockify bridges to)
-        $this->killWebsockifyByPort($vncport);
-        $this->killWebsockifyByPort($spiceport);
-        // kill by host port (the port websockify listens on)
-        $this->killWebsockifyByHostPort($vnchostport);
-        $this->killWebsockifyByHostPort($spicehostport);
-    }
-
-    private function killWebsockifyByPort($vmport)
-    {
-        if (intval($vmport) < 1024) {
-            return;
-        }
-        // Try tracking file first
-        $trackFile = sprintf('/run/kvmweb/ws-%d', $vmport);
-        if (file_exists($trackFile)) {
-            $lines = file($trackFile, FILE_IGNORE_NEW_LINES);
-            $pid = intval($lines[0] ?? 0);
-            if ($pid > 0) {
-                $cmd = new \OMV\System\Process(sprintf('kill %d 2>/dev/null', $pid));
-                $cmd->setQuiet(true);
-                $cmd->execute($output, $exitStatus);
-            }
-            @unlink($trackFile);
-        }
-        // Fallback: kill by pattern match (handles processes without tracking files)
-        $output = [];
-        $cmdLine = sprintf(
-            'pgrep -u openmediavault-kvmweb,root -f "websockify.*localhost:%d" | xargs -r kill 2>/dev/null',
-            intval($vmport)
-        );
-        $cmd = new \OMV\System\Process($cmdLine);
-        $cmd->setQuiet(true);
-        $cmd->execute($output, $exitStatus);
-    }
-
-    private function killWebsockifyByHostPort($hostport)
-    {
-        if (intval($hostport) < 1024) {
-            return;
-        }
-        // Scan tracking files for matching host port
-        $runDir = '/run/kvmweb';
-        if (is_dir($runDir)) {
-            foreach (glob(sprintf('%s/ws-*', $runDir)) as $trackFile) {
-                $lines = file($trackFile, FILE_IGNORE_NEW_LINES);
-                $storedHostport = intval($lines[1] ?? 0);
-                if ($storedHostport === intval($hostport)) {
-                    $pid = intval($lines[0] ?? 0);
-                    if ($pid > 0) {
-                        $cmd = new \OMV\System\Process(sprintf('kill %d 2>/dev/null', $pid));
-                        $cmd->setQuiet(true);
-                        $cmd->execute($output, $exitStatus);
-                    }
-                    @unlink($trackFile);
-                }
-            }
-        }
-        // Fallback: kill by pattern match (handles processes without tracking files)
-        $output = [];
-        $cmdLine = sprintf(
-            'pgrep -u openmediavault-kvmweb,root -f "websockify.* %d localhost:" | xargs -r kill 2>/dev/null',
-            intval($hostport)
-        );
-        $cmd = new \OMV\System\Process($cmdLine);
-        $cmd->setQuiet(true);
-        $cmd->execute($output, $exitStatus);
+        $this->runConsoleHelper(['start', $vmname, (int)$vncport, (int)$spiceport],
+            gettext("Failed to start consoles."));
     }
 
     public function doChangeCpuMemory($params, $context)

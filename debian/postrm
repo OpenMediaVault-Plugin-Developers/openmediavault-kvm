@@ -16,6 +16,16 @@ remove_action() {
     systemctl disable omv-kvm-monitor 2>/dev/null || true
     rm -f /etc/systemd/system/omv-kvm-monitor.service
     rm -f /etc/nginx/openmediavault-webgui.d/kvm-monitor.conf
+    # Web consoles
+    systemctl disable --now omv-kvm-console-expire.timer 2>/dev/null || true
+    systemctl disable --now omv-kvm-console 2>/dev/null || true
+    rm -f /etc/systemd/system/omv-kvm-console.service
+    rm -f /etc/systemd/system/omv-kvm-console-expire.service
+    rm -f /etc/systemd/system/omv-kvm-console-expire.timer
+    rm -f /etc/nginx/openmediavault-webgui.d/kvm-console.conf
+    rm -f /etc/libvirt/hooks/qemu.d/omv-kvm-console
+    rm -f /etc/tmpfiles.d/omv-kvm-console.conf
+    rm -rf /run/omv-kvm-console
     systemctl daemon-reload 2>/dev/null || true
     # Reload nginx if running
     systemctl reload nginx 2>/dev/null || true

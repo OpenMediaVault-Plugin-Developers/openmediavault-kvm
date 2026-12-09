@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+# @license   http://www.gnu.org/licenses/gpl.html GPL Version 3
+# @author    OpenMediaVault Plugin Developers <plugins@omv-extras.org>
+# @copyright Copyright (c) 2026 openmediavault plugin developers
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# Web console (noVNC / spice-html5) bookkeeping for openmediavault-kvm.
+#
+# One websockify service (omv-kvm-console.service) listens on a unix socket
+# behind the openmediavault nginx, which checks the web UI session. It finds
+# the VM to connect to with the TokenFileName plugin: a file in TOKEN_DIR
+# named after the token, containing "127.0.0.1:<port>". Starting a console
+# writes token files, stopping it removes them and ends open sessions.
+#
+#   start <vm> <vncport> <spiceport>  start (or restart) the VM's consoles,
+#                                     print {"vnc": token, "spice": token}
+#   stop <vm>                         stop the VM's consoles
+#   expire <minutes>                  stop consoles idle for that long
+#   csp-hash <file>                   print the CSP hash of each inline script
+#
+# The state of each running console is in STATE_DIR/<sha256 of vm>.json and
+# is read by the KVM RPC service to build the console links.
+
+import base64
+import fcntl
+import hashlib
+import json
+import os
+import pwd
+import re
+import secrets
+import signal
+import sys
+import time
+
+BASE_DIR = '/run/omv-kvm-console'
+TOKEN_DIR = os.path.join(BASE_DIR, 'tokens')
+STATE_DIR = os.path.join(BASE_DIR, 'vms')
+LOCK_FILE = os.path.join(BASE_DIR, 'lock')
+WEB_USER = 'openmediavault-kvmweb'
+TARGET_HOST = '127.0.0.1'
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def state_path(vm):
+    return os.path.join(STATE_DIR, hashlib.sha256(vm.encode()).hexdigest() + '.json')
+
+
+def read_state(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def write_state(path, state):
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(state, f)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+
+
+def web_ids():
+    pw = pwd.getpwnam(WEB_USER)
+    return pw.pw_uid, pw.pw_gid
+
+
+def valid_port(port):
+    return 1024 <= port <= 65535
+
+
+def write_token(port):
+    token = secrets.token_hex(16)
+    path = os.path.join(TOKEN_DIR, token)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640)
+    with os.fdopen(fd, 'w') as f:
+        f.write('%s:%d\n' % (TARGET_HOST, port))
+    _, gid = web_ids()
+    os.chown(path, 0, gid)
+    return token
+
+
+def remove_token(token):
+    # Tokens are hex; never follow anything else out of TOKEN_DIR.
+    if isinstance(token, str) and re.fullmatch(r'[0-9a-f]{32}', token):
+        try:
+            os.unlink(os.path.join(TOKEN_DIR, token))
+        except FileNotFoundError:
+            pass
+
+
+def session_pids(ports):
+    """PIDs of websockify processes with an open connection to one of ports."""
+    ports = {p for p in ports if p}
+    if not ports:
+        return {}
+    wanted = {}  # socket inode -> port
+    try:
+        with open('/proc/net/tcp') as f:
+            next(f)
+            for line in f:
+                fields = line.split()
+                if fields[3] != '01':  # ESTABLISHED
+                    continue
+                rhost, rport = fields[2].split(':')
+                port = int(rport, 16)
+                # 127.0.0.1 in /proc/net/tcp byte order
+                if rhost == '0100007F' and port in ports:
+                    wanted[fields[9]] = port
+    except OSError:
+        return {}
+    if not wanted:
+        return {}
+    uid, _ = web_ids()
+    found = {}  # pid -> port
+    for pid in os.listdir('/proc'):
+        if not pid.isdigit():
+            continue
+        try:
+            if os.stat('/proc/' + pid).st_uid != uid:
+                continue
+            fd_dir = '/proc/%s/fd' % pid
+            for fd in os.listdir(fd_dir):
+                link = os.readlink(os.path.join(fd_dir, fd))
+                if link.startswith('socket:['):
+                    inode = link[8:-1]
+                    if inode in wanted:
+                        found[int(pid)] = wanted[inode]
+        except OSError:
+            continue
+    return found
+
+
+def console_ports(state):
+    return [state[k]['port'] for k in ('vnc', 'spice') if state.get(k)]
+
+
+def stop_state(path, state):
+    if state:
+        for kind in ('vnc', 'spice'):
+            if state.get(kind):
+                remove_token(state[kind].get('token'))
+        # Removing a token only stops new connections: end open sessions too.
+        for pid in session_pids(console_ports(state)):
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+    try:
+        os.unlink(path)
+    except FileNotFoundError:
+        pass
+
+
+def cmd_start(vm, vncport, spiceport):
+    path = state_path(vm)
+    stop_state(path, read_state(path))
+    state = {'name': vm, 'started': int(time.time()), 'lastactive': int(time.time()),
+             'vnc': None, 'spice': None}
+    for kind, port in (('vnc', vncport), ('spice', spiceport)):
+        if valid_port(port):
+            state[kind] = {'token': write_token(port), 'port': port}
+    if not state['vnc'] and not state['spice']:
+        die('VM has no VNC or SPICE port')
+    write_state(path, state)
+    print(json.dumps({'vnc': state['vnc'] and state['vnc']['token'],
+                      'spice': state['spice'] and state['spice']['token']}))
+
+
+def cmd_stop(vm):
+    path = state_path(vm)
+    stop_state(path, read_state(path))
+
+
+def cmd_expire(minutes):
+    if minutes <= 0:
+        return
+    now = int(time.time())
+    for name in os.listdir(STATE_DIR):
+        if not name.endswith('.json'):
+            continue
+        path = os.path.join(STATE_DIR, name)
+        state = read_state(path)
+        if not state:
+            stop_state(path, None)
+            continue
+        if session_pids(console_ports(state)):
+            state['lastactive'] = now
+            write_state(path, state)
+        elif now - int(state.get('lastactive', 0)) >= minutes * 60:
+            stop_state(path, state)
+
+
+def cmd_csp_hash(path):
+    with open(path, encoding='utf-8') as f:
+        html = f.read()
+    # Inline <script> elements only (no src attribute).
+    for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S | re.I):
+        if re.search(r'\bsrc\s*=', m.group(1), re.I):
+            continue
+        digest = hashlib.sha256(m.group(2).encode('utf-8')).digest()
+        print("'sha256-%s'" % base64.b64encode(digest).decode())
+
+
+def main(argv):
+    if len(argv) < 2:
+        die('usage: omv-kvm-console start|stop|expire|csp-hash ...')
+    cmd, args = argv[1], argv[2:]
+    if cmd == 'csp-hash' and len(args) == 1:
+        cmd_csp_hash(args[0])
+        return
+    if os.geteuid() != 0:
+        die('must be run as root')
+    for d in (TOKEN_DIR, STATE_DIR):
+        if not os.path.isdir(d):
+            die('%s does not exist' % d)
+    with open(LOCK_FILE, 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if cmd == 'start' and len(args) == 3:
+            try:
+                vncport, spiceport = int(args[1]), int(args[2])
+            except ValueError:
+                die('ports must be numbers')
+            cmd_start(args[0], vncport, spiceport)
+        elif cmd == 'stop' and len(args) == 1:
+            cmd_stop(args[0])
+        elif cmd == 'expire' and len(args) == 1:
+            cmd_expire(int(args[0]))
+        else:
+            die('invalid arguments')
+
+
+if __name__ == '__main__':
+    main(sys.argv)
