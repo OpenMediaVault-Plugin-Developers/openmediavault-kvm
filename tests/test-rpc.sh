@@ -573,7 +573,7 @@ for f in omv-backup-vm omv-linked-clone omv-lxc-snapshot omv-sync-vm-backups-lis
         _fail "bash -n $f" "$out"
     fi
 done
-for f in omv-kvm-monitor omv-move-vm omv-restore-vm; do
+for f in omv-kvm-monitor omv-kvm-console omv-move-vm omv-restore-vm; do
     if [ ! -f "/usr/sbin/$f" ]; then
         _skip "python syntax $f" "not installed"
     elif out=$(python3 -c "import ast, sys; ast.parse(open(sys.argv[1]).read())" "/usr/sbin/$f" 2>&1); then
@@ -1363,6 +1363,110 @@ print(next((d['id'] for d in json.load(sys.stdin) if d['id'].startswith('disk:')
     else
         info "Snapshots on $TARGET_VM: $SNAP_COUNT"
     fi
+fi
+
+# ===========================================================================
+section "Web consoles"
+# ===========================================================================
+# Consoles are served by nginx under /kvm-console/ after a web UI session
+# check; one websockify service picks the VM by token.
+
+if systemctl is-active --quiet omv-kvm-console; then
+    _pass "omv-kvm-console service is active"
+else
+    _fail "omv-kvm-console service is active" "$(systemctl is-active omv-kvm-console 2>&1)"
+fi
+if [ -S /run/omv-kvm-console/sock/websockify.sock ]; then
+    _pass "websockify unix socket exists"
+else
+    _fail "websockify unix socket exists" "/run/omv-kvm-console/sock/websockify.sock missing"
+fi
+if [ -x /etc/libvirt/hooks/qemu.d/omv-kvm-console ]; then
+    _pass "libvirt hook installed"
+else
+    _fail "libvirt hook installed" "/etc/libvirt/hooks/qemu.d/omv-kvm-console missing"
+fi
+if pgrep -f 'websockify --daemon .*--web /usr/share/(novnc|spice-html5)/' >/dev/null; then
+    _fail "no legacy per-console websockify processes" "$(pgrep -af 'websockify --daemon')"
+else
+    _pass "no legacy per-console websockify processes"
+fi
+
+# noVNC's inline script hash in the nginx CSP matches the installed vnc.html
+CONSOLE_CONF=/etc/nginx/openmediavault-webgui.d/kvm-console.conf
+novnc_hash=$(/usr/sbin/omv-kvm-console csp-hash /usr/share/novnc/vnc.html 2>/dev/null | head -1)
+if [ -n "$novnc_hash" ] && grep -qF -- "$novnc_hash" "$CONSOLE_CONF" 2>/dev/null; then
+    _pass "console CSP allows the installed noVNC inline script"
+else
+    _fail "console CSP allows the installed noVNC inline script" "hash '$novnc_hash' not in $CONSOLE_CONF"
+fi
+
+# nginx: nothing is served without a web UI session
+CONSOLE_BASE="http://127.0.0.1"
+if [ "$(curl -s -o /dev/null -w '%{http_code}' "$CONSOLE_BASE/" 2>/dev/null)" != "200" ]; then
+    CONSOLE_BASE="https://127.0.0.1"
+fi
+http_code() { curl -sk -o /dev/null -w '%{http_code}' "$CONSOLE_BASE$1" 2>/dev/null; }
+for p in /kvm-console/spice/spice.html /kvm-console/spice/main.js /kvm-console/novnc/vnc.html /kvm-monitor/; do
+    code=$(http_code "$p")
+    if [ "$code" = "302" ]; then
+        _pass "no session: $p redirects to login"
+    else
+        _fail "no session: $p redirects to login" "HTTP $code"
+    fi
+done
+code=$(http_code /kvm-console/websockify)
+if [ "$code" = "401" ]; then
+    _pass "no session: console websocket refused"
+else
+    _fail "no session: console websocket refused" "HTTP $code"
+fi
+for p in /kvm-console/spice/spice_auto.html /kvm-console/novnc/vnc_lite.html; do
+    code=$(http_code "$p")
+    if [ "$code" = "404" ]; then
+        _pass "Debian page not served: $p"
+    else
+        _fail "Debian page not served: $p" "HTTP $code"
+    fi
+done
+code=$(curl -sk -o /dev/null -w '%{http_code}' -X POST "$CONSOLE_BASE/kvm-monitor/api/db/clear" 2>/dev/null)
+if [ "$code" != "200" ]; then
+    _pass "no session: monitor POST refused (HTTP $code)"
+else
+    _fail "no session: monitor POST refused" "HTTP 200"
+fi
+
+# omv-kvm-console: tokens are created for the given ports and removed on stop
+CONSOLE_TEST_VM="omvtest console 'vm' \$x"
+if out=$(/usr/sbin/omv-kvm-console start "$CONSOLE_TEST_VM" 5999 0 2>&1); then
+    tok=$(echo "$out" | python3 -c 'import json,sys; print(json.load(sys.stdin)["vnc"] or "")' 2>/dev/null)
+    tfile="/run/omv-kvm-console/tokens/$tok"
+    if [ -n "$tok" ] && [ "$(cat "$tfile" 2>/dev/null)" = "127.0.0.1:5999" ] &&
+       [ "$(stat -c '%a %G' "$tfile" 2>/dev/null)" = "640 openmediavault-kvmweb" ]; then
+        _pass "omv-kvm-console start writes the token file"
+    else
+        _fail "omv-kvm-console start writes the token file" "output: $out; file: $(ls -l "$tfile" 2>&1)"
+    fi
+    /usr/sbin/omv-kvm-console stop "$CONSOLE_TEST_VM" >/dev/null 2>&1
+    if [ -n "$tok" ] && [ ! -e "$tfile" ]; then
+        _pass "omv-kvm-console stop removes the token file"
+    else
+        _fail "omv-kvm-console stop removes the token file" "$tfile still exists"
+    fi
+else
+    _fail "omv-kvm-console start writes the token file" "$out"
+fi
+
+# doWeb on the test VM, which has no display
+if $VM_CREATED; then
+    assert_rpc_fails "doWeb start — VM without VNC/SPICE refused" "Kvm" "doWeb" \
+        "$(jp vmname="$TEST_VM_NAME" command=start)"
+    assert_rpc "doWeb stop — no console running" "Kvm" "doWeb" \
+        "$(jp vmname="$TEST_VM_NAME" command=stop)"
+    assert_rpc "getVmList — consoleactive reported" "Kvm" "getVmList" \
+        '{"start":0,"limit":25,"sortfield":"vmname","sortdir":"ASC"}' '"consoleactive"'
+else
+    _skip "doWeb tests" "test VM not created"
 fi
 
 # ===========================================================================
