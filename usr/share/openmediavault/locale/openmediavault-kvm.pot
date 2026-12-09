@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:41+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -357,6 +357,12 @@ msgid "Compression"
 msgstr ""
 
 msgid "Console"
+msgstr ""
+
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
 msgstr ""
 
 msgid "Consoles have been started."
@@ -713,6 +719,9 @@ msgstr ""
 msgid "Failed to power on VM."
 msgstr ""
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr ""
 
@@ -761,10 +770,13 @@ msgstr ""
 msgid "Failed to set pool autostart."
 msgstr ""
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr ""
 
-msgid "Failed to start websockify for "
+msgid "Failed to stop consoles."
 msgstr ""
 
 msgid "Failed to stop pool."
@@ -1424,6 +1436,9 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
+msgid "Stop a web console after it has had no viewer for this many minutes. 0 keeps consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr ""
 
@@ -1467,6 +1482,9 @@ msgid "Terabytes"
 msgstr ""
 
 msgid "Terminal Link"
+msgstr ""
+
+msgid "The VM is not running or has no VNC or SPICE display."
 msgstr ""
 
 msgid "The migratable setting only applies to VMs with a host-passthrough CPU. VM '%s' does not use one."
@@ -1712,9 +1730,6 @@ msgstr ""
 msgid "noVNC URL"
 msgstr ""
 
-msgid "noVNC port"
-msgstr ""
-
 msgid "pcnet"
 msgstr ""
 
@@ -1734,9 +1749,6 @@ msgid "scsi"
 msgstr ""
 
 msgid "spice-html5 URL"
-msgstr ""
-
-msgid "spice-html5 port"
 msgstr ""
 
 msgid "vCPU"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/zh_TW/)\n"
@@ -33,19 +33,19 @@ msgid ""
 msgstr "'%s' 含有一個 virt-install 無法處理的字元 (& ' \" < >)。請將它重新命名。"
 
 msgid "1st boot device"
-msgstr ""
+msgstr "第一啟動裝置"
 
 msgid "2nd boot device"
-msgstr ""
+msgstr "第二啟動裝置"
 
 msgid "3rd boot device"
-msgstr ""
+msgstr "第三啟動裝置"
 
 msgid "4th boot device"
-msgstr ""
+msgstr "第四啟動裝置"
 
 msgid "A boot device can only be selected once."
-msgstr ""
+msgstr "一個啟動裝置只能被選擇一次。"
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
@@ -246,13 +246,13 @@ msgid "Boot"
 msgstr "啟動"
 
 msgid "Boot device '%s' not found in VM."
-msgstr ""
+msgstr "無法於 VM 中找到啟動裝置 '%s'。"
 
 msgid "Boot order"
-msgstr ""
+msgstr "啟動順序"
 
 msgid "Boot order."
-msgstr ""
+msgstr "啟動順序。"
 
 msgid "Bridge"
 msgstr "橋接器"
@@ -267,7 +267,7 @@ msgid "Bus"
 msgstr "匯流排"
 
 msgid "CD-ROM"
-msgstr ""
+msgstr "CD-ROM"
 
 msgid "CPU"
 msgstr "CPU"
@@ -279,10 +279,10 @@ msgid "CPU count has been changed."
 msgstr "CPU 數目已被改變。"
 
 msgid "CPU migratable"
-msgstr ""
+msgstr "CPU 可遷徙"
 
 msgid "CPU migratable has been changed."
-msgstr ""
+msgstr "CPU 可遷徙已被改變。"
 
 msgid "CPUs"
 msgstr "CPUs"
@@ -303,7 +303,7 @@ msgid "Chain"
 msgstr "備份鏈"
 
 msgid "Change CPU migratable"
-msgstr ""
+msgstr "變更 CPU 可遷徙"
 
 msgid "Change disc"
 msgstr "變更磁碟"
@@ -315,7 +315,7 @@ msgid "Change vCPU"
 msgstr "改變 vCPU"
 
 msgid "Changing CPU migratable ..."
-msgstr ""
+msgstr "變更 CPU 可遷徙中 ..."
 
 msgid "Changing memory amount ..."
 msgstr "改變記憶體大小中 ..."
@@ -383,6 +383,12 @@ msgstr "壓縮"
 
 msgid "Console"
 msgstr "控制台"
+
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
 
 msgid "Consoles have been started."
 msgstr "控制台已被啟動。"
@@ -761,6 +767,9 @@ msgstr "關機 VM 失敗。"
 msgid "Failed to power on VM."
 msgstr "開機 VM 失敗。"
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr "重啟 VM 失敗。"
 
@@ -809,11 +818,14 @@ msgstr "設定最大值失敗。"
 msgid "Failed to set pool autostart."
 msgstr "設定集用場自動啟動失敗。"
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr "啟動集用場失敗 - "
 
-msgid "Failed to start websockify for "
-msgstr "啟動 websockify 失敗，用於 "
+msgid "Failed to stop consoles."
+msgstr ""
 
 msgid "Failed to stop pool."
 msgstr "停用集用場失敗 - "
@@ -905,6 +917,7 @@ msgid ""
 "Hide host CPU features that block live migration and snapshots of running "
 "VMs, such as invtsc. Leave off to pass every host CPU feature to the VM."
 msgstr ""
+"隱藏那些會阻礙運行中 VM 進行熱遷移及快照操作的主機 CPU 功能，例如：invtsc。若不啟用此選項，則會將所有主機 CPU 功能傳給 VM。"
 
 msgid "Host disk has been added."
 msgstr "主機磁碟已被加入。"
@@ -942,6 +955,9 @@ msgstr "若未勾選，LXC 網路橋接將被停用。"
 
 msgid "Image"
 msgstr "映像"
+
+msgid "Incompatible cpu and architecture!"
+msgstr "不相容的 CPU 及 架構！"
 
 msgid "Incremental"
 msgstr "增量式"
@@ -1154,7 +1170,7 @@ msgid "No image - use existing image path"
 msgstr "無映像 - 使用現存的映像路徑"
 
 msgid "None"
-msgstr ""
+msgstr "無"
 
 msgid "Notes"
 msgstr "註釋"
@@ -1414,6 +1430,8 @@ msgid ""
 "from disk and then CD-ROM. Changes take effect after the VM is shut down and"
 " started again."
 msgstr ""
+"選擇一個網路介面卡來從網路 (PXE) 啟動。未被選取的裝置將不會用於啟動。如果未選擇任何裝置，VM 將依序嘗試從磁碟和光碟機 (CD-ROM) "
+"啟動。所做變更會在 VM 關閉並重新啟動後才會生效。"
 
 msgid "Select a snapshot ..."
 msgstr "選擇一個快照 ..."
@@ -1428,7 +1446,7 @@ msgid "Show advanced options"
 msgstr "顯示進階選項"
 
 msgid "Show boot menu"
-msgstr ""
+msgstr "顯示啟動選單"
 
 msgid "Size"
 msgstr "大小"
@@ -1456,6 +1474,7 @@ msgid ""
 " VM '%s' and create the snapshot again to convert it automatically. This is "
 "only needed once."
 msgstr ""
+"要做 UEFI VM 的快照，韌體和 NVRAM 需要是 qcow2 格式。關機 VM '%s' 並再次建立快照以自動轉換。這僅需要做一次。"
 
 msgid "Source VM"
 msgstr "來源 VM"
@@ -1502,6 +1521,11 @@ msgstr "狀態"
 msgid "Stop"
 msgstr "停止"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "已停止。"
 
@@ -1547,10 +1571,13 @@ msgstr "TB"
 msgid "Terminal Link"
 msgstr "終端機連結"
 
+msgid "The VM is not running or has no VNC or SPICE display."
+msgstr ""
+
 msgid ""
 "The migratable setting only applies to VMs with a host-passthrough CPU. VM "
 "'%s' does not use one."
-msgstr ""
+msgstr "可遷徙設定僅適用於採用主機直通 (host-passthrough) CPU 的 VM。VM '%s' 並未採用此設定。"
 
 msgid ""
 "This reconciles the backup list against what actually exists on disk, "
@@ -1597,15 +1624,15 @@ msgid "Unable to change notes for VM."
 msgstr "無法改變 VM 的註釋。"
 
 msgid "Unable to convert NVRAM to qcow2"
-msgstr ""
+msgstr "無法將 NVRAM 轉換為 qcow2 格式"
 
 msgid "Unable to convert UEFI firmware to qcow2"
-msgstr ""
+msgstr "無法將 UEFI 韌體轉換為 qcow2 格式"
 
 msgid ""
 "Unable to convert the UEFI firmware of VM '%s' to qcow2: firmware image not "
 "found."
-msgstr ""
+msgstr "無法將 '%s' 的 UEFI 韌體轉換為 qcow2 格式：找不到韌體映像。"
 
 msgid "Unable to create snapshot"
 msgstr "無法建立快照 "
@@ -1641,7 +1668,7 @@ msgid "Unable to get network adapter type - "
 msgstr "無法取得網路卡型式 -"
 
 msgid "Unable to read XML of VM '%s'."
-msgstr ""
+msgstr "無法讀取 VM '%s' 的 XML。"
 
 msgid "Unable to revert to snapshot"
 msgstr "無法復原快照 "
@@ -1675,6 +1702,8 @@ msgid ""
 "migratable features (host-passthrough with migratable=off). Power off the VM"
 " to take the snapshot, or turn on CPU migratable in the Advanced menu."
 msgstr ""
+"VM '%s' 無法在運作狀態下建立快照，因為其 CPU 顯露有不可遷移的功能 (主機直通且 migratable=off）。請先關閉該 VM "
+"再建立快照，或在 進階 選單中啟用 CPU 可遷徙移選項。"
 
 msgid "VM Name"
 msgstr "VM 名稱"
@@ -1790,7 +1819,7 @@ msgid "e1000e"
 msgstr "e1000e"
 
 msgid "empty"
-msgstr ""
+msgstr "空白"
 
 msgid "iSCSI"
 msgstr "iSCSI"
@@ -1813,9 +1842,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "noVNC URL"
 
-msgid "noVNC port"
-msgstr "noVNC 連接埠"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1836,9 +1862,6 @@ msgstr "scsi"
 
 msgid "spice-html5 URL"
 msgstr "spice-html5 URL"
-
-msgid "spice-html5 port"
-msgstr "spice-html5 連接埠"
 
 msgid "vCPU"
 msgstr "vCPU"

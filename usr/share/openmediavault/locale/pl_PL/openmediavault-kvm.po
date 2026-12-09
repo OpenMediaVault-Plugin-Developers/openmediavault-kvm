@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Rysiek Jurczy, 2023\n"
 "Language-Team: Polish (Poland) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/pl_PL/)\n"
@@ -381,6 +381,12 @@ msgstr "Kompresja"
 
 msgid "Console"
 msgstr "Konsola"
+
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
 
 msgid "Consoles have been started."
 msgstr "Konsole uruchomione."
@@ -753,6 +759,9 @@ msgstr ""
 msgid "Failed to power on VM."
 msgstr ""
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr ""
 
@@ -801,10 +810,13 @@ msgstr "Maksimum nie zostało ustawione."
 msgid "Failed to set pool autostart."
 msgstr "Pula autostartu nie ustawiona."
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr "Nie udało się uruchomić puli."
 
-msgid "Failed to start websockify for "
+msgid "Failed to stop consoles."
 msgstr ""
 
 msgid "Failed to stop pool."
@@ -937,6 +949,9 @@ msgstr "Jeśli odznaczone, most sieciowy LXC zostanie wyłączony."
 
 msgid "Image"
 msgstr "Obraz"
+
+msgid "Incompatible cpu and architecture!"
+msgstr ""
 
 msgid "Incremental"
 msgstr ""
@@ -1498,6 +1513,11 @@ msgstr "Stan"
 msgid "Stop"
 msgstr "Stop"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "Zatrzymany."
 
@@ -1541,6 +1561,9 @@ msgid "Terabytes"
 msgstr "Terabajty"
 
 msgid "Terminal Link"
+msgstr ""
+
+msgid "The VM is not running or has no VNC or SPICE display."
 msgstr ""
 
 msgid ""
@@ -1808,9 +1831,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "Brak URL VNC"
 
-msgid "noVNC port"
-msgstr "Brak portu VNC"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1831,9 +1851,6 @@ msgstr "scsi"
 
 msgid "spice-html5 URL"
 msgstr "Spice-html5 URL"
-
-msgid "spice-html5 port"
-msgstr "Spice-html5 port"
 
 msgid "vCPU"
 msgstr "vCPU"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/sv/)\n"
@@ -402,6 +402,12 @@ msgstr "Kompression"
 msgid "Console"
 msgstr "Konsol"
 
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
+
 msgid "Consoles have been started."
 msgstr "Konsolerna har startats."
 
@@ -786,6 +792,9 @@ msgstr "Det gick inte att stänga av den virtuella maskinen."
 msgid "Failed to power on VM."
 msgstr "Det gick inte att starta den virtuella maskinen."
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr "Det gick inte att starta om den virtuella maskinen."
 
@@ -834,11 +843,14 @@ msgstr "Det gick inte att ange maxvärdet."
 msgid "Failed to set pool autostart."
 msgstr "Det gick inte att ange automatisk start för poolen."
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr "Det gick inte att starta poolen."
 
-msgid "Failed to start websockify for "
-msgstr "Det gick inte att starta websockify för "
+msgid "Failed to stop consoles."
+msgstr ""
 
 msgid "Failed to stop pool."
 msgstr "Det gick inte att stoppa poolen."
@@ -970,6 +982,9 @@ msgstr "Om alternativet avmarkeras inaktiveras LXC-nätverksbryggan."
 
 msgid "Image"
 msgstr "Avbild"
+
+msgid "Incompatible cpu and architecture!"
+msgstr ""
 
 msgid "Incremental"
 msgstr "Inkrementell"
@@ -1549,6 +1564,11 @@ msgstr "Tillstånd"
 msgid "Stop"
 msgstr "Stoppa"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "Stoppad."
 
@@ -1593,6 +1613,9 @@ msgstr "Terabyte"
 
 msgid "Terminal Link"
 msgstr "Terminallänk"
+
+msgid "The VM is not running or has no VNC or SPICE display."
+msgstr ""
 
 msgid ""
 "The migratable setting only applies to VMs with a host-passthrough CPU. VM "
@@ -1866,9 +1889,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "noVNC-URL"
 
-msgid "noVNC port"
-msgstr "noVNC-port"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1889,9 +1909,6 @@ msgstr "scsi"
 
 msgid "spice-html5 URL"
 msgstr "spice-html5-URL"
-
-msgid "spice-html5 port"
-msgstr "spice-html5-port"
 
 msgid "vCPU"
 msgstr "vCPU"

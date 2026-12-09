@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: BoneNI, 2026\n"
 "Language-Team: Lao (Laos) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/lo_LA/)\n"
@@ -388,6 +388,12 @@ msgstr "ການບີບອັດ"
 msgid "Console"
 msgstr "ຄອນໂຊລ (Console)"
 
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
+
 msgid "Consoles have been started."
 msgstr "ເລີ່ມການເຮັດວຽກຂອງຄອນໂຊລແລ້ວ."
 
@@ -757,6 +763,9 @@ msgstr "ບໍ່ສາມາດປິດເຄື່ອງ VM."
 msgid "Failed to power on VM."
 msgstr "ບໍ່ສາມາດເປີດເຄື່ອງ VM."
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr "ບໍ່ສາມາດຣີບູດ VM."
 
@@ -805,11 +814,14 @@ msgstr "ບໍ່ສາມາດຕັ້ງຄ່າສູງສຸດ."
 msgid "Failed to set pool autostart."
 msgstr "ບໍ່ສາມາດຕັ້ງຄ່າເລີ່ມພູນອັດຕະໂນມັດ."
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr "ບໍ່ສາມາດເລີ່ມພູນ (pool)."
 
-msgid "Failed to start websockify for "
-msgstr "ບໍ່ສາມາດເລີ່ມ websockify ສຳລັບ "
+msgid "Failed to stop consoles."
+msgstr ""
 
 msgid "Failed to stop pool."
 msgstr "ບໍ່ສາມາດຢຸດພູນ (pool)."
@@ -939,6 +951,9 @@ msgstr "ຫາກບໍ່ເລືອກ, ເຄືອຂ່າຍ bridge ຂ�
 
 msgid "Image"
 msgstr "Image"
+
+msgid "Incompatible cpu and architecture!"
+msgstr ""
 
 msgid "Incremental"
 msgstr ""
@@ -1502,6 +1517,11 @@ msgstr "ສະຖານະ"
 msgid "Stop"
 msgstr "ຢຸດ"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "ຢຸດແລ້ວ."
 
@@ -1546,6 +1566,9 @@ msgstr "ເຕຣາໄບທ໌"
 
 msgid "Terminal Link"
 msgstr "Terminal Link"
+
+msgid "The VM is not running or has no VNC or SPICE display."
+msgstr ""
 
 msgid ""
 "The migratable setting only applies to VMs with a host-passthrough CPU. VM "
@@ -1813,9 +1836,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "noVNC URL"
 
-msgid "noVNC port"
-msgstr "noVNC port"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1836,9 +1856,6 @@ msgstr "scsi"
 
 msgid "spice-html5 URL"
 msgstr "spice-html5 URL"
-
-msgid "spice-html5 port"
-msgstr "spice-html5 port"
 
 msgid "vCPU"
 msgstr "vCPU"

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>, 2026\n"
 "Language-Team: German (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/de/)\n"
@@ -384,6 +384,12 @@ msgstr "Kompression"
 msgid "Console"
 msgstr "Konsole"
 
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
+
 msgid "Consoles have been started."
 msgstr "Konsolen wurden gestartet."
 
@@ -753,6 +759,9 @@ msgstr ""
 msgid "Failed to power on VM."
 msgstr ""
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr ""
 
@@ -801,10 +810,13 @@ msgstr ""
 msgid "Failed to set pool autostart."
 msgstr ""
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr ""
 
-msgid "Failed to start websockify for "
+msgid "Failed to stop consoles."
 msgstr ""
 
 msgid "Failed to stop pool."
@@ -933,6 +945,9 @@ msgstr ""
 
 msgid "Image"
 msgstr "Abbild"
+
+msgid "Incompatible cpu and architecture!"
+msgstr ""
 
 msgid "Incremental"
 msgstr "Inkrementell"
@@ -1493,6 +1508,11 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Stopp"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "Gestoppt."
 
@@ -1536,6 +1556,9 @@ msgid "Terabytes"
 msgstr "Terabyte"
 
 msgid "Terminal Link"
+msgstr ""
+
+msgid "The VM is not running or has no VNC or SPICE display."
 msgstr ""
 
 msgid ""
@@ -1799,9 +1822,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "noVNC-URL"
 
-msgid "noVNC port"
-msgstr "noVNC-Port"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1821,9 +1841,6 @@ msgid "scsi"
 msgstr "scsi"
 
 msgid "spice-html5 URL"
-msgstr ""
-
-msgid "spice-html5 port"
 msgstr ""
 
 msgid "vCPU"

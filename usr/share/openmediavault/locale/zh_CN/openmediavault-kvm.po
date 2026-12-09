@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:30+0000\n"
+"POT-Creation-Date: 2026-12-09 12:53+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: songming <by@songming.me>, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/zh_CN/)\n"
@@ -30,22 +30,22 @@ msgstr "网络"
 msgid ""
 "'%s' contains a character virt-install cannot handle (& ' \" < >). Please "
 "rename it."
-msgstr ""
+msgstr "‘%s’包含 virt-install 无法处理的字符（& ' \" < >）。请将其重命名。"
 
 msgid "1st boot device"
-msgstr ""
+msgstr "第一启动设备"
 
 msgid "2nd boot device"
-msgstr ""
+msgstr "第二启动设备"
 
 msgid "3rd boot device"
-msgstr ""
+msgstr "第三启动设备"
 
 msgid "4th boot device"
-msgstr ""
+msgstr "第四启动设备"
 
 msgid "A boot device can only be selected once."
-msgstr ""
+msgstr "引导设备只能选择一次。"
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
@@ -186,7 +186,7 @@ msgstr "您确定要清除监控数据库吗？所有已收集的指标将被永
 msgid ""
 "Are you sure you want to delete all collected metrics for this VM? If the VM"
 " still exists, it will reappear on the next collection."
-msgstr ""
+msgstr "您确定要删除此虚拟机的所有已收集指标吗？如果该虚拟机仍然存在，它将在下一次收集时重新出现。"
 
 msgid "Are you sure you want to delete all snapshots?"
 msgstr "您确定要删除全部快照吗？"
@@ -246,13 +246,13 @@ msgid "Boot"
 msgstr "启动"
 
 msgid "Boot device '%s' not found in VM."
-msgstr ""
+msgstr "在 VM 中未发现启动设备‘%s’。"
 
 msgid "Boot order"
-msgstr ""
+msgstr "启动顺序"
 
 msgid "Boot order."
-msgstr ""
+msgstr "启动顺序"
 
 msgid "Bridge"
 msgstr "桥"
@@ -267,7 +267,7 @@ msgid "Bus"
 msgstr "Bus"
 
 msgid "CD-ROM"
-msgstr ""
+msgstr "CD-ROM"
 
 msgid "CPU"
 msgstr "CPU"
@@ -279,10 +279,10 @@ msgid "CPU count has been changed."
 msgstr "CPU 数量已改变。"
 
 msgid "CPU migratable"
-msgstr ""
+msgstr "CPU 可迁移"
 
 msgid "CPU migratable has been changed."
-msgstr ""
+msgstr "CPU 可迁移性已发生变更。"
 
 msgid "CPUs"
 msgstr "CPUs"
@@ -303,7 +303,7 @@ msgid "Chain"
 msgstr "备份链"
 
 msgid "Change CPU migratable"
-msgstr ""
+msgstr "更改 CPU 可迁移性"
 
 msgid "Change disc"
 msgstr "变更光盘"
@@ -315,7 +315,7 @@ msgid "Change vCPU"
 msgstr "改变 vCPU"
 
 msgid "Changing CPU migratable ..."
-msgstr ""
+msgstr "变更 CPU 可迁移性中 ..."
 
 msgid "Changing memory amount ..."
 msgstr "改变内存大小中 ..."
@@ -338,7 +338,7 @@ msgid ""
 msgstr "请查看 github.com/home-assistant/operating-system/releases 了解最新版本。"
 
 msgid "Check github.com/siderolabs/talos/releases for the latest version."
-msgstr ""
+msgstr "请访问 github.com/siderolabs/talos/releases 查看最新版本。"
 
 msgid ""
 "Check sourceforge.net/projects/openmediavault/files/iso/ for the latest "
@@ -383,6 +383,12 @@ msgstr "压缩"
 
 msgid "Console"
 msgstr "控制台"
+
+msgid "Console idle timeout (minutes)"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
 
 msgid "Consoles have been started."
 msgstr "控制台已启动。"
@@ -481,7 +487,7 @@ msgid "Delete All"
 msgstr "删除全部"
 
 msgid "Delete from monitor database"
-msgstr ""
+msgstr "从监控数据库中删除"
 
 msgid "Deleted."
 msgstr "删除。"
@@ -490,7 +496,7 @@ msgid "Deleting ..."
 msgstr "删除中 ..."
 
 msgid "Deleting VM from monitor database ..."
-msgstr ""
+msgstr "正在从监控数据库中删除虚拟机 ..."
 
 msgid "Deleting a network ..."
 msgstr "删除网络中 ..."
@@ -605,6 +611,8 @@ msgid ""
 "talosctl from a workstation to apply a machine configuration and install "
 "Talos to the disk (/dev/vda)."
 msgstr ""
+"从 Talos Image Factory 下载 Talos Linux ISO（包含 QEMU Guest Agent "
+"扩展），并创建一个启动至维护模式的虚拟机。在工作站上使用 ‘talosctl’ 应用机器配置，并将 Talos 安装到磁盘（‘/dev/vda’）中。"
 
 msgid ""
 "Downloads the latest Redox OS disk image for your architecture and imports "
@@ -758,6 +766,9 @@ msgstr "VM 虚拟机关机失败。"
 msgid "Failed to power on VM."
 msgstr "VM 虚拟机开机失败。"
 
+msgid "Failed to read the VM definition."
+msgstr ""
+
 msgid "Failed to reboot VM."
 msgstr "VM 虚拟机重启失败。"
 
@@ -806,11 +817,14 @@ msgstr "设置最大值失败。"
 msgid "Failed to set pool autostart."
 msgstr "设置池自启动失败。"
 
+msgid "Failed to start consoles."
+msgstr ""
+
 msgid "Failed to start pool."
 msgstr "启动池失败。"
 
-msgid "Failed to start websockify for "
-msgstr "启动 websockify 失败"
+msgid "Failed to stop consoles."
+msgstr ""
 
 msgid "Failed to stop pool."
 msgstr "停止池失败。"
@@ -902,6 +916,7 @@ msgid ""
 "Hide host CPU features that block live migration and snapshots of running "
 "VMs, such as invtsc. Leave off to pass every host CPU feature to the VM."
 msgstr ""
+"隐藏会阻碍正在运行的虚拟机进行热迁移和快照操作的主机 CPU 特性（例如 invtsc）。若不启用此选项，则会将所有主机 CPU 特性透传给虚拟机。"
 
 msgid "Host disk has been added."
 msgstr "主机磁盘已添加。"
@@ -940,6 +955,9 @@ msgstr "如果不检查，LXC 网桥将关闭。"
 msgid "Image"
 msgstr "镜像"
 
+msgid "Incompatible cpu and architecture!"
+msgstr "CPU 与架构不兼容！"
+
 msgid "Incremental"
 msgstr "增量"
 
@@ -977,10 +995,10 @@ msgid "Install Redox OS ..."
 msgstr "安装 Redox OS ..."
 
 msgid "Install Talos Linux"
-msgstr ""
+msgstr "安装 Talos Linux"
 
 msgid "Install Talos Linux ..."
-msgstr ""
+msgstr "安装 Talos Linux ..."
 
 msgid "Installing Home Assistant OS ..."
 msgstr "安装 Home Assistant OS 中 ..."
@@ -995,7 +1013,7 @@ msgid "Installing Redox OS ..."
 msgstr "安装 Redox OS 中 ..."
 
 msgid "Installing Talos Linux ..."
-msgstr ""
+msgstr "安装 Talos Linux 中 ..."
 
 msgid "Isolated"
 msgstr "隔离"
@@ -1151,7 +1169,7 @@ msgid "No image - use existing image path"
 msgstr "无镜像 - 使用已有的镜像路径"
 
 msgid "None"
-msgstr ""
+msgstr "无"
 
 msgid "Notes"
 msgstr "注意"
@@ -1411,6 +1429,8 @@ msgid ""
 "from disk and then CD-ROM. Changes take effect after the VM is shut down and"
 " started again."
 msgstr ""
+"选择一个网络适配器以通过网络 (PXE) 启动。未被选中的设备将不会用于启动。如果未选择任何设备，虚拟机将依次尝试从磁盘和光盘 (CD-ROM) "
+"启动。所做更改需在虚拟机关闭并重新启动后才会生效。"
 
 msgid "Select a snapshot ..."
 msgstr "选择快照中 ..."
@@ -1425,7 +1445,7 @@ msgid "Show advanced options"
 msgstr "显示高级选项"
 
 msgid "Show boot menu"
-msgstr ""
+msgstr "显示启动菜单"
 
 msgid "Size"
 msgstr "大小"
@@ -1453,6 +1473,8 @@ msgid ""
 " VM '%s' and create the snapshot again to convert it automatically. This is "
 "only needed once."
 msgstr ""
+"UEFI 虚拟机（VM）的快照需要 qcow2 格式的固件和 "
+"NVRAM。请关闭虚拟机‘%s’，然后重新创建快照，系统会自动完成转换。此操作仅需执行一次。"
 
 msgid "Source VM"
 msgstr "VM 源"
@@ -1499,6 +1521,11 @@ msgstr "状态"
 msgid "Stop"
 msgstr "停止"
 
+msgid ""
+"Stop a web console after it has had no viewer for this many minutes. 0 keeps"
+" consoles running until they are stopped or the VM stops."
+msgstr ""
+
 msgid "Stopped."
 msgstr "停止。"
 
@@ -1536,7 +1563,7 @@ msgid "TPM"
 msgstr "TPM"
 
 msgid "Talos Version"
-msgstr ""
+msgstr "Talos 版本"
 
 msgid "Terabytes"
 msgstr "TB"
@@ -1544,10 +1571,13 @@ msgstr "TB"
 msgid "Terminal Link"
 msgstr "终端链接"
 
+msgid "The VM is not running or has no VNC or SPICE display."
+msgstr ""
+
 msgid ""
 "The migratable setting only applies to VMs with a host-passthrough CPU. VM "
 "'%s' does not use one."
-msgstr ""
+msgstr "“可迁移”设置仅适用于采用“主机直通”（host-passthrough）CPU 的虚拟机。虚拟机 '' 并未使用此类 CPU。"
 
 msgid ""
 "This reconciles the backup list against what actually exists on disk, "
@@ -1594,15 +1624,15 @@ msgid "Unable to change notes for VM."
 msgstr "无法改变 VM 注释。"
 
 msgid "Unable to convert NVRAM to qcow2"
-msgstr ""
+msgstr "无法将 NVRAM 转换为 qcow2"
 
 msgid "Unable to convert UEFI firmware to qcow2"
-msgstr ""
+msgstr "无法将 UEFI 固件转换为 qcow2 格式"
 
 msgid ""
 "Unable to convert the UEFI firmware of VM '%s' to qcow2: firmware image not "
 "found."
-msgstr ""
+msgstr "无法将虚拟机‘%s’的 UEFI 固件转换为 qcow2 格式：未找到固件镜像。"
 
 msgid "Unable to create snapshot"
 msgstr "无法创建快照"
@@ -1632,13 +1662,13 @@ msgid "Unable to determine pool path."
 msgstr "无法确定池路径。"
 
 msgid "Unable to determine volume group for pool :: "
-msgstr ""
+msgstr "无法确定存储池的卷组 ::"
 
 msgid "Unable to get network adapter type - "
 msgstr "不能设置网卡类型 -"
 
 msgid "Unable to read XML of VM '%s'."
-msgstr ""
+msgstr "无法读取虚拟机‘%s’的 XML。"
 
 msgid "Unable to revert to snapshot"
 msgstr "无法恢复到快照"
@@ -1647,7 +1677,7 @@ msgid "Unable to set VM XML :: "
 msgstr "无法设置 VM XML :: "
 
 msgid "Unable to set notes for VM."
-msgstr ""
+msgstr "无法为虚拟机设置备注。"
 
 msgid "Unable to start network"
 msgstr "无法启动网络"
@@ -1672,6 +1702,8 @@ msgid ""
 "migratable features (host-passthrough with migratable=off). Power off the VM"
 " to take the snapshot, or turn on CPU migratable in the Advanced menu."
 msgstr ""
+"虚拟机‘%s’在运行状态下无法创建快照，因为其 CPU 启用了不可迁移的特性（即配置为 ‘host-passthrough’ 且 "
+"‘migratable=off’）。请先关闭虚拟机再创建快照，或者在“高级”菜单中启用 CPU 的可迁移选项。"
 
 msgid "VM Name"
 msgstr "VM 名称"
@@ -1680,7 +1712,7 @@ msgid "VM does not have qemu guest agent installed!"
 msgstr "VM 没有安装 qemu 代理程序！"
 
 msgid "VM has been deleted from monitor database."
-msgstr ""
+msgstr "虚拟机已从监控数据库中删除。"
 
 msgid "VM info"
 msgstr "VM 信息"
@@ -1784,7 +1816,7 @@ msgid "e1000e"
 msgstr "e1000e"
 
 msgid "empty"
-msgstr ""
+msgstr "空"
 
 msgid "iSCSI"
 msgstr "iSCSI"
@@ -1807,9 +1839,6 @@ msgstr "ne2k_pci"
 msgid "noVNC URL"
 msgstr "noVNC 地址"
 
-msgid "noVNC port"
-msgstr "noVNC 端口"
-
 msgid "pcnet"
 msgstr "pcnet"
 
@@ -1829,9 +1858,6 @@ msgid "scsi"
 msgstr "scsi"
 
 msgid "spice-html5 URL"
-msgstr "spice-html5 地址"
-
-msgid "spice-html5 port"
 msgstr "spice-html5 地址"
 
 msgid "vCPU"
