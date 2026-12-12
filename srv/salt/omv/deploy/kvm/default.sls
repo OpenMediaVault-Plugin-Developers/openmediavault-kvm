@@ -388,6 +388,7 @@ configure_kvm_console_expire_service:
         [Service]
         Type=oneshot
         ExecStart=/usr/sbin/omv-kvm-console expire {{ console_idle_timeout }}
+        LogLevelMax=notice
     - user: root
     - group: root
     - mode: '0644'
