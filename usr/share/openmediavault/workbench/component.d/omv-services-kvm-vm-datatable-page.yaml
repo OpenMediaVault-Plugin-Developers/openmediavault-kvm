@@ -63,14 +63,17 @@ data:
         hidden: true
       - name: _("spice-html5 URL")
         prop: spicehtml5url
+        cellTemplateName: html
         flexGrow: 1
         sortable: true
       - name: _("noVNC URL")
         prop: novncurl
+        cellTemplateName: html
         flexGrow: 1
         sortable: true
       - name: _("Terminal Link")
         prop: termurl
+        cellTemplateName: html
         flexGrow: 1
         sortable: true
         hidden: true
@@ -81,6 +84,7 @@ data:
         hidden: true
       - name: _("Notes")
         prop: notes
+        cellTemplateName: html
         flexGrow: 2
         sortable: false
     actions:
