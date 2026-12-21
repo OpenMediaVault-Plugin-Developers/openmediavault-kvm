@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 12:53+0000\n"
+"POT-Creation-Date: 2026-12-21 18:52+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/sv/)\n"
@@ -44,7 +44,18 @@ msgstr ""
 msgid "4th boot device"
 msgstr ""
 
+msgid "9p (VirtIO-9p)"
+msgstr ""
+
 msgid "A boot device can only be selected once."
+msgstr ""
+
+msgid "A different name must be specified."
+msgstr ""
+
+msgid ""
+"ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
+"follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
 msgstr ""
 
 msgid ""
@@ -69,11 +80,17 @@ msgstr "Lägg till"
 msgid "Add PCI"
 msgstr "Lägg till PCI"
 
+msgid "Add PCI device ..."
+msgstr ""
+
 msgid "Add Spice"
 msgstr "Lägg till Spice"
 
 msgid "Add USB"
 msgstr "Lägg till USB"
+
+msgid "Add USB device ..."
+msgstr ""
 
 msgid "Add VNC"
 msgstr "Lägg till VNC"
@@ -81,23 +98,44 @@ msgstr "Lägg till VNC"
 msgid "Add bridge network"
 msgstr "Lägg till bryggnätverk"
 
+msgid "Add bridge network ..."
+msgstr ""
+
 msgid "Add disc"
 msgstr "Lägg till skiva"
 
 msgid "Add disk"
 msgstr "Lägg till disk"
 
+msgid "Add disk ..."
+msgstr ""
+
 msgid "Add host disk"
 msgstr "Lägg till värddisk"
+
+msgid "Add host disk ..."
+msgstr ""
 
 msgid "Add host drive"
 msgstr "Lägg till värdenhet"
 
+msgid "Add host optical drive ..."
+msgstr ""
+
 msgid "Add macvtap network"
 msgstr "Lägg till macvtap-nätverk"
 
+msgid "Add macvtap network ..."
+msgstr ""
+
 msgid "Add network"
 msgstr "Lägg till nätverk"
+
+msgid "Add network ..."
+msgstr ""
+
+msgid "Add network adapter ..."
+msgstr ""
 
 msgid "Add new"
 msgstr "Lägg till ny"
@@ -111,8 +149,20 @@ msgstr "Lägg till ny container"
 msgid "Add new pool"
 msgstr "Lägg till ny pool"
 
+msgid "Add new pool ..."
+msgstr ""
+
+msgid "Add new volume ..."
+msgstr ""
+
+msgid "Add optical disc ..."
+msgstr ""
+
 msgid "Add passthrough"
 msgstr "Lägg till vidarekoppling"
+
+msgid "Add passthrough filesystem ..."
+msgstr ""
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "Lägg till virtuell TPM 2.0-enhet"
@@ -171,8 +221,22 @@ msgstr "Allokering"
 msgid "Amount"
 msgstr "Mängd"
 
+msgid ""
+"An email message with the command output (if any produced) is send to the "
+"user who performs the job."
+msgstr ""
+
 msgid "Appliances"
 msgstr "Färdiga system"
+
+msgid "April"
+msgstr ""
+
+msgid ""
+"Arbitrary string that is used inside the guest to identify the shared file "
+"system to be mounted. It does not have to correspond to the desired mount "
+"point in the guest."
+msgstr ""
 
 msgid "Arch"
 msgstr "Arkitektur"
@@ -208,8 +272,14 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr "Vill du verkligen ta bort?"
 
+msgid "At reboot"
+msgstr ""
+
 msgid "Audio"
 msgstr "Ljud"
+
+msgid "August"
+msgstr ""
 
 msgid "Auto-generate a unique name based on the VM name."
 msgstr "Skapa automatiskt ett unikt namn utifrån VM-namnet."
@@ -309,8 +379,14 @@ msgstr "Det går inte att använda / som monteringspunkt."
 msgid "Capacity"
 msgstr "Kapacitet"
 
+msgid "Certain date"
+msgstr ""
+
 msgid "Chain"
 msgstr "Kedja"
+
+msgid "Change"
+msgstr ""
 
 msgid "Change CPU migratable"
 msgstr ""
@@ -320,6 +396,9 @@ msgstr "Byt skiva"
 
 msgid "Change memory"
 msgstr "Ändra minne"
+
+msgid "Change optical disc ..."
+msgstr ""
 
 msgid "Change vCPU"
 msgstr "Ändra vCPU"
@@ -376,6 +455,9 @@ msgstr "Rensar övervakningsdatabas…"
 msgid "Clone"
 msgstr "Klona"
 
+msgid "Clone VM"
+msgstr ""
+
 msgid "Clone name"
 msgstr "Klonnamn"
 
@@ -393,8 +475,14 @@ msgstr ""
 msgid "Collection interval (seconds)"
 msgstr "Insamlingsintervall (sekunder)"
 
+msgid "Comment"
+msgstr ""
+
 msgid "Component"
 msgstr "Komponent"
+
+msgid "Compress"
+msgstr ""
 
 msgid "Compression"
 msgstr "Kompression"
@@ -438,11 +526,20 @@ msgstr "Skapa (namngiven)"
 msgid "Create LXC"
 msgstr "Skapa LXC"
 
+msgid "Create Linked Clone VM"
+msgstr ""
+
 msgid "Create VM"
 msgstr "Skapa VM"
 
 msgid "Create backing file"
 msgstr "Skapa bakgrundsfil"
+
+msgid "Create backing file ..."
+msgstr ""
+
+msgid "Create snapshot"
+msgstr ""
 
 msgid "Created LXC."
 msgstr "LXC-containern har skapats."
@@ -483,6 +580,9 @@ msgstr "DHCP-slutadress"
 msgid "DHCP starting address"
 msgstr "DHCP-startadress"
 
+msgid "Daily"
+msgstr ""
+
 msgid "Database path"
 msgstr "Databassökväg"
 
@@ -495,6 +595,15 @@ msgstr "Datum"
 msgid "Date & Time"
 msgstr "Datum och tid"
 
+msgid "Day of month"
+msgstr ""
+
+msgid "Day of week"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -505,6 +614,9 @@ msgid "Delete All"
 msgstr "Ta bort alla"
 
 msgid "Delete from monitor database"
+msgstr ""
+
+msgid "Delete snapshot"
 msgstr ""
 
 msgid "Deleted."
@@ -530,6 +642,13 @@ msgstr "Tar bort ögonblicksbild…"
 
 msgid "Details"
 msgstr "Detaljer"
+
+msgid ""
+"Differential/incremental backups using libvirt checkpoints. Only changed "
+"blocks are copied, which is much faster. Requires a running VM with qcow2 "
+"disks; falls back to a full backup otherwise. Compression and same format "
+"options are ignored."
+msgstr ""
 
 msgid "Direct link to the .iso file."
 msgstr "Direktlänk till ISO-filen."
@@ -643,6 +762,9 @@ msgstr ""
 "importerar den som en virtuell maskin. Avbilden hämtas automatiskt från "
 "static.redox-os.org."
 
+msgid "Driver"
+msgstr ""
+
 msgid "Edit"
 msgstr "Redigera"
 
@@ -658,14 +780,23 @@ msgstr "Redigera VM-XML."
 msgid "Edit XML"
 msgstr "Redigera XML"
 
+msgid "Edit notes"
+msgstr ""
+
 msgid "Edit scheduled job."
 msgstr "Redigera schemalagt jobb."
 
 msgid "Edit settings."
 msgstr "Redigera inställningar."
 
+msgid "Eject"
+msgstr ""
+
 msgid "Eject disc"
 msgstr "Mata ut skiva"
+
+msgid "Eject optical disc ..."
+msgstr ""
 
 msgid "Ejecting optical disc ..."
 msgstr "Matar ut optisk skiva…"
@@ -676,8 +807,20 @@ msgstr "Aktivera"
 msgid "Enable monitoring service"
 msgstr "Aktivera övervakningstjänst"
 
+msgid "Enabled"
+msgstr ""
+
 msgid "Enabling autostart ..."
 msgstr "Aktiverar automatisk start…"
+
+msgid "Every N day of month"
+msgstr ""
+
+msgid "Every N hour"
+msgstr ""
+
+msgid "Every N minute"
+msgstr ""
 
 msgid "Execute backup using selected VM name and path ..."
 msgstr "Kör säkerhetskopiering med valt VM-namn och vald sökväg…"
@@ -693,6 +836,9 @@ msgstr "Kör schemalagt jobb…"
 
 msgid "Extend"
 msgstr "Utöka"
+
+msgid "Extend volume ..."
+msgstr ""
 
 msgid "Extending volume ..."
 msgstr "Utökar volym…"
@@ -855,6 +1001,9 @@ msgstr ""
 msgid "Failed to stop pool."
 msgstr "Det gick inte att stoppa poolen."
 
+msgid "February"
+msgstr ""
+
 msgid "File will be placed in same directory as the base image."
 msgstr "Filen placeras i samma mapp som basavbilden."
 
@@ -915,8 +1064,14 @@ msgstr "Format"
 msgid "Forwarding"
 msgstr "Vidarebefordran"
 
+msgid "Friday"
+msgstr ""
+
 msgid "Full Interval"
 msgstr "Intervall för fullständig säkerhetskopia"
+
+msgid "Full backup interval"
+msgstr ""
 
 msgid "Gateway IP"
 msgstr "Gateway-IP"
@@ -952,6 +1107,12 @@ msgstr "Värdenheten har lagts till."
 
 msgid "Host name"
 msgstr "Värdnamn"
+
+msgid "Hour"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
 
 msgid "How long to keep 1-minute summary samples."
 msgstr "Hur länge sammanfattningsvärden med en minuts intervall ska sparas."
@@ -1053,14 +1214,32 @@ msgstr ""
 "Isolerade nätverk har ingen vidarebefordran utåt; gästerna kan endast nå "
 "värden och varandra."
 
+msgid "January"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
 msgid "KVM"
 msgstr "KVM"
 
 msgid "KVM Backup"
 msgstr "KVM-säkerhetskopiering"
 
+msgid "Keep"
+msgstr ""
+
 msgid "Keep Recent"
 msgstr "Behåll senaste"
+
+msgid ""
+"Keep the most recent number of backups. 0 keeps all backups. In incremental "
+"mode this counts backup chains (a full plus its incrementals), not "
+"individual restore points, and an entire chain is removed at once."
+msgstr ""
 
 msgid "LXC"
 msgstr "LXC"
@@ -1096,6 +1275,12 @@ msgstr "Logisk storlek"
 msgid "MAC address"
 msgstr "MAC-adress"
 
+msgid "March"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
 msgid "Megabytes"
 msgstr "Megabyte"
 
@@ -1114,11 +1299,17 @@ msgstr "Meddelande"
 msgid "MiB"
 msgstr "MiB"
 
+msgid "Minute"
+msgstr ""
+
 msgid "Mode"
 msgstr "Läge"
 
 msgid "Model"
 msgstr "Modell"
+
+msgid "Monday"
+msgstr ""
 
 msgid "Monitor"
 msgstr "Övervakning"
@@ -1126,8 +1317,23 @@ msgstr "Övervakning"
 msgid "Monitor database has been cleared."
 msgstr "Övervakningsdatabasen har rensats."
 
+msgid "Month"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Mount point"
+msgstr ""
+
+msgid "Mount tag"
+msgstr ""
+
 msgid "Move"
 msgstr "Flytta"
+
+msgid "Move VM"
+msgstr ""
 
 msgid "Move VM ..."
 msgstr "Flytta virtuell maskin…"
@@ -1172,6 +1378,9 @@ msgstr "Nätverkstyp"
 msgid "Network XML"
 msgstr "Nätverks-XML"
 
+msgid "Network adapter"
+msgstr ""
+
 msgid "Network adapter has been added."
 msgstr "Nätverkskortet har lagts till."
 
@@ -1199,6 +1408,9 @@ msgstr "Nätverk"
 msgid "New name"
 msgstr "Nytt namn"
 
+msgid "New pool"
+msgstr ""
+
 msgid "No image - use existing image path"
 msgstr "Ingen avbild – använd befintlig avbildningssökväg"
 
@@ -1208,11 +1420,20 @@ msgstr ""
 msgid "Notes"
 msgstr "Anteckningar"
 
+msgid "November"
+msgstr ""
+
 msgid "OMV Version"
 msgstr "OMV-version"
 
 msgid "OS"
 msgstr "OS"
+
+msgid "October"
+msgstr ""
+
+msgid "Only send an email if the job exits with an error."
+msgstr ""
 
 msgid "Open"
 msgstr "Öppna"
@@ -1226,6 +1447,9 @@ msgstr "Optisk"
 msgid "Optical Drive"
 msgstr "Optisk enhet"
 
+msgid "Optical disc"
+msgstr ""
+
 msgid "Optical disc has been added."
 msgstr "Den optiska skivan har lagts till."
 
@@ -1237,6 +1461,15 @@ msgstr "Den optiska skivan har matats ut."
 
 msgid "Optical disc has been removed."
 msgstr "Den optiska skivan har tagits bort."
+
+msgid "Optical disk"
+msgstr ""
+
+msgid "Optical disk 2"
+msgstr ""
+
+msgid "Optical drive"
+msgstr ""
 
 msgid "Optimize/Shrink"
 msgstr "Optimera/krymp"
@@ -1266,6 +1499,9 @@ msgstr "Skriv över om den finns"
 
 msgid "PCI"
 msgstr "PCI"
+
+msgid "PCI device"
+msgstr ""
 
 msgid "PCI device has been added."
 msgstr "PCI-enheten har lagts till."
@@ -1338,8 +1574,16 @@ msgstr "Poolen har stoppats."
 msgid "Pools"
 msgstr "Pooler"
 
+msgid "Power off"
+msgstr ""
+
 msgid "Power off before move"
 msgstr "Stäng av före flytt"
+
+msgid ""
+"Power off the VM before backup if powered on. Power on after backup is "
+"complete."
+msgstr ""
 
 msgid ""
 "Power off the VM before moving if it is running. The VM will be powered back"
@@ -1366,14 +1610,23 @@ msgstr "Omstartad."
 msgid "Rebooting ..."
 msgstr "Startar om…"
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove PCI"
 msgstr "Ta bort PCI"
+
+msgid "Remove PCI device ..."
+msgstr ""
 
 msgid "Remove Spice"
 msgstr "Ta bort Spice"
 
 msgid "Remove USB"
 msgstr "Ta bort USB"
+
+msgid "Remove USB device ..."
+msgstr ""
 
 msgid "Remove VNC"
 msgstr "Ta bort VNC"
@@ -1384,11 +1637,23 @@ msgstr "Ta bort skivan"
 msgid "Remove disk"
 msgstr "Ta bort disken"
 
+msgid "Remove disk ..."
+msgstr ""
+
 msgid "Remove network"
 msgstr "Ta bort nätverk"
 
+msgid "Remove network adapter ..."
+msgstr ""
+
+msgid "Remove optical disc ..."
+msgstr ""
+
 msgid "Remove passthrough"
 msgstr "Ta bort vidarekoppling"
+
+msgid "Remove passthrough filesystem ..."
+msgstr ""
 
 msgid "Removing PCI device ..."
 msgstr "Tar bort PCI-enhet…"
@@ -1441,6 +1706,9 @@ msgstr "Återupptar…"
 msgid "Revert"
 msgstr "Återgå"
 
+msgid "Revert to snapshot"
+msgstr ""
+
 msgid "Reverting to snapshot ..."
 msgstr "Återgår till ögonblicksbild…"
 
@@ -1456,8 +1724,20 @@ msgstr "Körs"
 msgid "Same Format"
 msgstr "Samma format"
 
+msgid "Same format"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
 msgid "Schedule"
 msgstr "Schema"
+
+msgid "Scheduling"
+msgstr ""
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
@@ -1479,6 +1759,15 @@ msgstr ""
 
 msgid "Select a snapshot ..."
 msgstr "Välj en ögonblicksbild…"
+
+msgid "Send command output via email"
+msgstr ""
+
+msgid "Send email on error only"
+msgstr ""
+
+msgid "September"
+msgstr ""
 
 msgid "Serial"
 msgstr "Seriell"
@@ -1519,6 +1808,9 @@ msgid ""
 "only needed once."
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
 msgid "Source VM"
 msgstr "Käll-VM"
 
@@ -1539,6 +1831,11 @@ msgstr "Spice-visaren har tagits bort."
 
 msgid "Start"
 msgstr "Starta"
+
+msgid ""
+"Start a new full backup every N backups to cap the incremental chain length."
+" 0 means only one full backup, then incrementals."
+msgstr ""
 
 msgid "Start delay"
 msgstr "Startfördröjning"
@@ -1596,6 +1893,9 @@ msgstr "Subnätmask"
 msgid "Summary data retention (days)"
 msgstr "Lagringstid för sammanfattningsdata (dagar)"
 
+msgid "Sunday"
+msgstr ""
+
 msgid "Sync Backup List"
 msgstr ""
 
@@ -1623,6 +1923,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This disk is usually used for virtio-win.iso containing Windows virtio "
+"drivers. There is a button to download the virtio-win iso on the Pools tab."
+msgstr ""
+
+msgid ""
 "This reconciles the backup list against what actually exists on disk, "
 "removing entries left behind by prior retention pruning. A backup of the "
 "list file is kept as omv-backup-vm.list.bak. Continue?"
@@ -1637,6 +1942,15 @@ msgstr ""
 "libvirt-qemu kan passera dem. Befintliga behörigheter för mapparna ändras. "
 "Vill du fortsätta?"
 
+msgid "Thursday"
+msgstr ""
+
+msgid "Time of execution"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
 msgid "Type"
 msgstr "Typ"
 
@@ -1648,6 +1962,9 @@ msgstr "Webbadress"
 
 msgid "USB"
 msgstr "USB"
+
+msgid "USB device"
+msgstr ""
 
 msgid "USB device has been added."
 msgstr "USB-enheten har lagts till."
@@ -1741,6 +2058,11 @@ msgstr "Det gick inte att uppdatera domänens XML-konfiguration"
 msgid "Unit"
 msgstr "Enhet"
 
+msgid ""
+"Use same disk format as source.  Will use cp to backup disks.  Will ignore "
+"compression option if enabled"
+msgstr ""
+
 msgid "VEPA"
 msgstr "VEPA"
 
@@ -1795,6 +2117,9 @@ msgstr "Visa XML"
 msgid "Virtual Network"
 msgstr "Virtuellt nätverk"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Volume Count"
 msgstr "Antal volymer"
 
@@ -1837,6 +2162,15 @@ msgstr ""
 "bryter vidarekopplingen!<br />Användbart när värdsystemet har två eller "
 "flera enheter med samma leverantörs- och produkt-ID."
 
+msgid "Wednesday"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Will slow down backup significantly!"
+msgstr ""
+
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
 "0x500152d00015b374). Leave blank to omit."
@@ -1846,6 +2180,9 @@ msgstr ""
 
 msgid "XML"
 msgstr "XML"
+
+msgid "Yearly"
+msgstr ""
 
 msgid "ZFS"
 msgstr "ZFS"
@@ -1918,6 +2255,9 @@ msgstr "vCPU:er"
 
 msgid "virtio"
 msgstr "virtio"
+
+msgid "virtiofs (VirtIO-FS)"
+msgstr ""
 
 msgid "vmxnet3"
 msgstr "vmxnet3"

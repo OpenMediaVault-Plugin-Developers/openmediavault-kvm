@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 12:53+0000\n"
+"POT-Creation-Date: 2026-12-21 18:52+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: BoneNI, 2026\n"
 "Language-Team: Lao (Laos) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/lo_LA/)\n"
@@ -44,7 +44,18 @@ msgstr ""
 msgid "4th boot device"
 msgstr ""
 
+msgid "9p (VirtIO-9p)"
+msgstr ""
+
 msgid "A boot device can only be selected once."
+msgstr ""
+
+msgid "A different name must be specified."
+msgstr ""
+
+msgid ""
+"ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
+"follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
 msgstr ""
 
 msgid ""
@@ -67,16 +78,25 @@ msgstr "ເພີ່ມ"
 msgid "Add PCI"
 msgstr "ເພີ່ມ PCI"
 
+msgid "Add PCI device ..."
+msgstr ""
+
 msgid "Add Spice"
 msgstr "ເພີ່ມ Spice"
 
 msgid "Add USB"
 msgstr "ເພີ່ມ USB"
 
+msgid "Add USB device ..."
+msgstr ""
+
 msgid "Add VNC"
 msgstr "ເພີ່ມ VNC"
 
 msgid "Add bridge network"
+msgstr ""
+
+msgid "Add bridge network ..."
 msgstr ""
 
 msgid "Add disc"
@@ -85,17 +105,35 @@ msgstr "ເພີ່ມແຜ່ນ"
 msgid "Add disk"
 msgstr "ເພີ່ມດິສກ໌"
 
+msgid "Add disk ..."
+msgstr ""
+
 msgid "Add host disk"
 msgstr "ເພີ່ມດິສກ໌ຂອງໂຮສທ໌"
+
+msgid "Add host disk ..."
+msgstr ""
 
 msgid "Add host drive"
 msgstr "ເພີ່ມໄດຣຟ໌ຂອງໂຮສທ໌"
 
+msgid "Add host optical drive ..."
+msgstr ""
+
 msgid "Add macvtap network"
 msgstr "ເພີ່ມເຄືອຂ່າຍ macvtap"
 
+msgid "Add macvtap network ..."
+msgstr ""
+
 msgid "Add network"
 msgstr "ເພີ່ມເຄືອຂ່າຍ"
+
+msgid "Add network ..."
+msgstr ""
+
+msgid "Add network adapter ..."
+msgstr ""
 
 msgid "Add new"
 msgstr "ເພີ່ມໃໝ່"
@@ -109,8 +147,20 @@ msgstr "ເພີ່ມຄອນເທນເນີໃໝ່"
 msgid "Add new pool"
 msgstr "ເພີ່ມພູນ (Pool) ໃໝ່"
 
+msgid "Add new pool ..."
+msgstr ""
+
+msgid "Add new volume ..."
+msgstr ""
+
+msgid "Add optical disc ..."
+msgstr ""
+
 msgid "Add passthrough"
 msgstr "ເພີ່ມ passthrough"
+
+msgid "Add passthrough filesystem ..."
+msgstr ""
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "ເພີ່ມອຸປະກອນ virtual TPM 2.0"
@@ -169,7 +219,21 @@ msgstr "ການຈັດສັນ"
 msgid "Amount"
 msgstr "ຈຳນວນ"
 
+msgid ""
+"An email message with the command output (if any produced) is send to the "
+"user who performs the job."
+msgstr ""
+
 msgid "Appliances"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid ""
+"Arbitrary string that is used inside the guest to identify the shared file "
+"system to be mounted. It does not have to correspond to the desired mount "
+"point in the guest."
 msgstr ""
 
 msgid "Arch"
@@ -202,8 +266,14 @@ msgstr ""
 msgid "Are you sure you want to delete?"
 msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບ?"
 
+msgid "At reboot"
+msgstr ""
+
 msgid "Audio"
 msgstr "ສຽງ"
+
+msgid "August"
+msgstr ""
 
 msgid "Auto-generate a unique name based on the VM name."
 msgstr "ສ້າງຊື່ທີ່ບໍ່ຊ້ຳກັນໂດຍອັດຕະໂນມັດໂດຍອີງໃສ່ຊື່ VM."
@@ -303,7 +373,13 @@ msgstr "ບໍ່ສາມາດໃຊ້ / ສຳລັບຈຸດເຊື່
 msgid "Capacity"
 msgstr "ຄວາມຈຸ"
 
+msgid "Certain date"
+msgstr ""
+
 msgid "Chain"
+msgstr ""
+
+msgid "Change"
 msgstr ""
 
 msgid "Change CPU migratable"
@@ -314,6 +390,9 @@ msgstr "ປ່ຽນແຜ່ນ"
 
 msgid "Change memory"
 msgstr "ປ່ຽນໜ່ວຍຄວາມຈຳ"
+
+msgid "Change optical disc ..."
+msgstr ""
 
 msgid "Change vCPU"
 msgstr "ປ່ຽນ vCPU"
@@ -364,6 +443,9 @@ msgstr "ກຳລັງລຶບຖານຂໍ້ມູນການຕິດຕ
 msgid "Clone"
 msgstr "ໂຄລນ (Clone)"
 
+msgid "Clone VM"
+msgstr ""
+
 msgid "Clone name"
 msgstr "ຊື່ທີ່ໂຄລນ"
 
@@ -379,8 +461,14 @@ msgstr "ເກັບກຳຂໍ້ມູນ metrics ຂອງ ໂຮສທ໌ �
 msgid "Collection interval (seconds)"
 msgstr "ໄລຍະຫ່າງການເກັບກຳ (ວິນາທີ)"
 
+msgid "Comment"
+msgstr ""
+
 msgid "Component"
 msgstr "ສ່ວນປະກອບ"
+
+msgid "Compress"
+msgstr ""
 
 msgid "Compression"
 msgstr "ການບີບອັດ"
@@ -424,11 +512,20 @@ msgstr ""
 msgid "Create LXC"
 msgstr "ສ້າງ LXC"
 
+msgid "Create Linked Clone VM"
+msgstr ""
+
 msgid "Create VM"
 msgstr "ສ້າງ VM"
 
 msgid "Create backing file"
 msgstr "ສ້າງໄຟລ໌ backing"
+
+msgid "Create backing file ..."
+msgstr ""
+
+msgid "Create snapshot"
+msgstr ""
 
 msgid "Created LXC."
 msgstr "ສ້າງ LXC ແລ້ວ."
@@ -469,6 +566,9 @@ msgstr "ທີ່ຢູ່ສິ້ນສຸດ DHCP"
 msgid "DHCP starting address"
 msgstr "ທີ່ຢູ່ເລີ່ມຕົ້ນ DHCP"
 
+msgid "Daily"
+msgstr ""
+
 msgid "Database path"
 msgstr "ເສັ້ນທາງຖານຂໍ້ມູນ"
 
@@ -481,6 +581,15 @@ msgstr "ວັນທີ"
 msgid "Date & Time"
 msgstr "ວັນທີ ແລະ ເວລາ"
 
+msgid "Day of month"
+msgstr ""
+
+msgid "Day of week"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
 msgid "Delete"
 msgstr "ລຶບ"
 
@@ -491,6 +600,9 @@ msgid "Delete All"
 msgstr "ລຶບທັງໝົດ"
 
 msgid "Delete from monitor database"
+msgstr ""
+
+msgid "Delete snapshot"
 msgstr ""
 
 msgid "Deleted."
@@ -516,6 +628,13 @@ msgstr "ກຳລັງລຶບ snapshot ..."
 
 msgid "Details"
 msgstr "ລາຍລະອຽດ"
+
+msgid ""
+"Differential/incremental backups using libvirt checkpoints. Only changed "
+"blocks are copied, which is much faster. Requires a running VM with qcow2 "
+"disks; falls back to a full backup otherwise. Compression and same format "
+"options are ignored."
+msgstr ""
 
 msgid "Direct link to the .iso file."
 msgstr ""
@@ -616,6 +735,9 @@ msgid ""
 "it as a VM. The image is fetched automatically from static.redox-os.org."
 msgstr ""
 
+msgid "Driver"
+msgstr ""
+
 msgid "Edit"
 msgstr "ແກ້ໄຂ"
 
@@ -631,14 +753,23 @@ msgstr "ແກ້ໄຂ VM xml."
 msgid "Edit XML"
 msgstr "ແກ້ໄຂ XML"
 
+msgid "Edit notes"
+msgstr ""
+
 msgid "Edit scheduled job."
 msgstr "ແກ້ໄຂໜ້າວຽກທີ່ກຳນົດເວລາ."
 
 msgid "Edit settings."
 msgstr "ແກ້ໄຂການຕັ້ງຄ່າ."
 
+msgid "Eject"
+msgstr ""
+
 msgid "Eject disc"
 msgstr "ເອົາແຜ່ນອອກ"
+
+msgid "Eject optical disc ..."
+msgstr ""
 
 msgid "Ejecting optical disc ..."
 msgstr "ກຳລັງເອົາແຜ່ນອັອບຕິຄໍອອກ ..."
@@ -649,8 +780,20 @@ msgstr "ເປີດໃຊ້ງານ"
 msgid "Enable monitoring service"
 msgstr "ເປີດໃຊ້ງານບໍລິການຕິດຕາມ"
 
+msgid "Enabled"
+msgstr ""
+
 msgid "Enabling autostart ..."
 msgstr "ກຳລັງເປີດການເລີ່ມອັດຕະໂນມັດ ..."
+
+msgid "Every N day of month"
+msgstr ""
+
+msgid "Every N hour"
+msgstr ""
+
+msgid "Every N minute"
+msgstr ""
 
 msgid "Execute backup using selected VM name and path ..."
 msgstr "ດຳເນີນການສຳຮອງຂໍ້ມູນໂດຍໃຊ້ຊື່ VM ແລະ ເສັ້ນທາງທີ່ເລືອກ ..."
@@ -666,6 +809,9 @@ msgstr "ດຳເນີນການໜ້າວຽກທີ່ກຳນົດເ
 
 msgid "Extend"
 msgstr "ຂະຫຍາຍ"
+
+msgid "Extend volume ..."
+msgstr ""
 
 msgid "Extending volume ..."
 msgstr "ກຳລັງຂະຫຍາຍວໍລຸ່ມ ..."
@@ -826,6 +972,9 @@ msgstr ""
 msgid "Failed to stop pool."
 msgstr "ບໍ່ສາມາດຢຸດພູນ (pool)."
 
+msgid "February"
+msgstr ""
+
 msgid "File will be placed in same directory as the base image."
 msgstr "ໄຟລ໌ຈະຖືກຈັດວາງໄວ້ໃນໄດເຣັກທໍຣີດຽວກັນກັບ image ພື້ນຖານ."
 
@@ -886,7 +1035,13 @@ msgstr "ຟໍແມັດ"
 msgid "Forwarding"
 msgstr "ການສົ່ງຕໍ່"
 
+msgid "Friday"
+msgstr ""
+
 msgid "Full Interval"
+msgstr ""
+
+msgid "Full backup interval"
 msgstr ""
 
 msgid "Gateway IP"
@@ -923,6 +1078,12 @@ msgstr "ເພີ່ມໄດຣຟ໌ຂອງໂຮສທ໌ແລ້ວ."
 
 msgid "Host name"
 msgstr "ຊື່ໂຮສທ໌"
+
+msgid "Hour"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
 
 msgid "How long to keep 1-minute summary samples."
 msgstr "ໄລຍະເວລາທີ່ຈະເກັບຂໍ້ມູນຕົວຢ່າງສະຫຼຸບແບບ 1 ນາທີ."
@@ -1020,14 +1181,32 @@ msgid ""
 "and each other."
 msgstr ""
 
+msgid "January"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
 msgid "KVM"
 msgstr "KVM"
 
 msgid "KVM Backup"
 msgstr "ການສຳຮອງຂໍ້ມູນ KVM"
 
+msgid "Keep"
+msgstr ""
+
 msgid "Keep Recent"
 msgstr "ເກັບອັນຫຼ້າສຸດໄວ້"
+
+msgid ""
+"Keep the most recent number of backups. 0 keeps all backups. In incremental "
+"mode this counts backup chains (a full plus its incrementals), not "
+"individual restore points, and an entire chain is removed at once."
+msgstr ""
 
 msgid "LXC"
 msgstr "LXC"
@@ -1061,6 +1240,12 @@ msgstr ""
 msgid "MAC address"
 msgstr "ທີ່ຢູ່ MAC"
 
+msgid "March"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
 msgid "Megabytes"
 msgstr "ເມກາໄບທ໌"
 
@@ -1079,11 +1264,17 @@ msgstr "ຂໍ້ຄວາມ"
 msgid "MiB"
 msgstr "MiB"
 
+msgid "Minute"
+msgstr ""
+
 msgid "Mode"
 msgstr ""
 
 msgid "Model"
 msgstr "ຮຸ່ນ (Model)"
+
+msgid "Monday"
+msgstr ""
 
 msgid "Monitor"
 msgstr "ຕິດຕາມ"
@@ -1091,8 +1282,23 @@ msgstr "ຕິດຕາມ"
 msgid "Monitor database has been cleared."
 msgstr "ລຶບຖານຂໍ້ມູນການຕິດຕາມແລ້ວ."
 
+msgid "Month"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Mount point"
+msgstr ""
+
+msgid "Mount tag"
+msgstr ""
+
 msgid "Move"
 msgstr "ຍ້າຍ"
+
+msgid "Move VM"
+msgstr ""
 
 msgid "Move VM ..."
 msgstr "ຍ້າຍ VM ..."
@@ -1135,6 +1341,9 @@ msgstr ""
 msgid "Network XML"
 msgstr ""
 
+msgid "Network adapter"
+msgstr ""
+
 msgid "Network adapter has been added."
 msgstr "ເພີ່ມອະແດັບເຕີເຄືອຂ່າຍແລ້ວ."
 
@@ -1162,6 +1371,9 @@ msgstr "ເຄືອຂ່າຍ"
 msgid "New name"
 msgstr "ຊື່ໃໝ່"
 
+msgid "New pool"
+msgstr ""
+
 msgid "No image - use existing image path"
 msgstr "ບໍ່ມີ image - ໃຊ້ເສັ້ນທາງ image ທີ່ມີຢູ່ແລ້ວ"
 
@@ -1171,11 +1383,20 @@ msgstr ""
 msgid "Notes"
 msgstr "ບັນທຶກ"
 
+msgid "November"
+msgstr ""
+
 msgid "OMV Version"
 msgstr ""
 
 msgid "OS"
 msgstr "ລະບົບປະຕິບັດການ"
+
+msgid "October"
+msgstr ""
+
+msgid "Only send an email if the job exits with an error."
+msgstr ""
 
 msgid "Open"
 msgstr ""
@@ -1189,6 +1410,9 @@ msgstr "ອັອບຕິຄໍ"
 msgid "Optical Drive"
 msgstr "ໄດຣຟ໌ອັອບຕິຄໍ"
 
+msgid "Optical disc"
+msgstr ""
+
 msgid "Optical disc has been added."
 msgstr "ເພີ່ມແຜ່ນອັອບຕິຄໍແລ້ວ."
 
@@ -1200,6 +1424,15 @@ msgstr "ເອົາແຜ່ນອັອບຕິຄໍອອກແລ້ວ."
 
 msgid "Optical disc has been removed."
 msgstr "ລຶບແຜ່ນອັອບຕິຄໍອອກແລ້ວ."
+
+msgid "Optical disk"
+msgstr ""
+
+msgid "Optical disk 2"
+msgstr ""
+
+msgid "Optical drive"
+msgstr ""
 
 msgid "Optimize/Shrink"
 msgstr "ປັບແຕ່ງ/ຫຍໍ້ຂະໜາດ"
@@ -1227,6 +1460,9 @@ msgstr ""
 
 msgid "PCI"
 msgstr "PCI"
+
+msgid "PCI device"
+msgstr ""
 
 msgid "PCI device has been added."
 msgstr "ເພີ່ມອຸປະກອນ PCI ແລ້ວ."
@@ -1296,7 +1532,15 @@ msgstr "ຢຸດພູນແລ້ວ."
 msgid "Pools"
 msgstr "ພູນ (Pools)"
 
+msgid "Power off"
+msgstr ""
+
 msgid "Power off before move"
+msgstr ""
+
+msgid ""
+"Power off the VM before backup if powered on. Power on after backup is "
+"complete."
 msgstr ""
 
 msgid ""
@@ -1322,14 +1566,23 @@ msgstr "ຣີບູດແລ້ວ."
 msgid "Rebooting ..."
 msgstr "ກຳລັງຣີບູດ ..."
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove PCI"
 msgstr "ລຶບ PCI"
+
+msgid "Remove PCI device ..."
+msgstr ""
 
 msgid "Remove Spice"
 msgstr "ລຶບ Spice"
 
 msgid "Remove USB"
 msgstr "ລຶບ USB"
+
+msgid "Remove USB device ..."
+msgstr ""
 
 msgid "Remove VNC"
 msgstr "ລຶບ VNC"
@@ -1340,11 +1593,23 @@ msgstr "ລຶບແຜ່ນ"
 msgid "Remove disk"
 msgstr "ລຶບດິສກ໌"
 
+msgid "Remove disk ..."
+msgstr ""
+
 msgid "Remove network"
 msgstr "ລຶບເຄືອຂ່າຍ"
 
+msgid "Remove network adapter ..."
+msgstr ""
+
+msgid "Remove optical disc ..."
+msgstr ""
+
 msgid "Remove passthrough"
 msgstr "ລຶບ passthrough"
+
+msgid "Remove passthrough filesystem ..."
+msgstr ""
 
 msgid "Removing PCI device ..."
 msgstr "ກຳລັງລຶບອຸປະກອນ PCI ..."
@@ -1397,6 +1662,9 @@ msgstr "ກຳລັງກັບມາເຮັດວຽກຕໍ່ ..."
 msgid "Revert"
 msgstr "ຍ້ອນກັບ"
 
+msgid "Revert to snapshot"
+msgstr ""
+
 msgid "Reverting to snapshot ..."
 msgstr "ກຳລັງຍ້ອນກັບໄປຫາ snapshot ..."
 
@@ -1412,8 +1680,20 @@ msgstr "ກຳລັງເຮັດວຽກ"
 msgid "Same Format"
 msgstr "ຟໍແມັດດຽວກັນ"
 
+msgid "Same format"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
 msgid "Schedule"
 msgstr "ກຳນົດເວລາ"
+
+msgid "Scheduling"
+msgstr ""
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
@@ -1432,6 +1712,15 @@ msgstr ""
 
 msgid "Select a snapshot ..."
 msgstr "ເລືອກ snapshot ..."
+
+msgid "Send command output via email"
+msgstr ""
+
+msgid "Send email on error only"
+msgstr ""
+
+msgid "September"
+msgstr ""
 
 msgid "Serial"
 msgstr ""
@@ -1472,6 +1761,9 @@ msgid ""
 "only needed once."
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
 msgid "Source VM"
 msgstr "VM ຕົ້ນທາງ"
 
@@ -1492,6 +1784,11 @@ msgstr "ລຶບ Spice viewer ອອກແລ້ວ."
 
 msgid "Start"
 msgstr "ເລີ່ມ"
+
+msgid ""
+"Start a new full backup every N backups to cap the incremental chain length."
+" 0 means only one full backup, then incrementals."
+msgstr ""
 
 msgid "Start delay"
 msgstr ""
@@ -1549,6 +1846,9 @@ msgstr "Subnet mask"
 msgid "Summary data retention (days)"
 msgstr "ການເກັບຮັກສາຂໍ້ມູນສະຫຼຸບ (ມື້)"
 
+msgid "Sunday"
+msgstr ""
+
 msgid "Sync Backup List"
 msgstr ""
 
@@ -1576,6 +1876,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"This disk is usually used for virtio-win.iso containing Windows virtio "
+"drivers. There is a button to download the virtio-win iso on the Pools tab."
+msgstr ""
+
+msgid ""
 "This reconciles the backup list against what actually exists on disk, "
 "removing entries left behind by prior retention pruning. A backup of the "
 "list file is kept as omv-backup-vm.list.bak. Continue?"
@@ -1589,6 +1894,15 @@ msgstr ""
 "ນີ້ຈະລັນ 'chmod o+x' ໃນທຸກໆໄດເຣັກທໍຣີຫຼັກຂອງເສັ້ນທາງພູນ, ເພື່ອໃຫ້ libvirt-"
 "qemu ສາມາດເຂົ້າເຖິງໄດ້. ສິດທີ່ມີຢູ່ເດີມຈະຖືກແກ້ໄຂ. ຕ້ອງການສືບຕໍ່ບໍ່?"
 
+msgid "Thursday"
+msgstr ""
+
+msgid "Time of execution"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
 msgid "Type"
 msgstr "ປະເພດ"
 
@@ -1600,6 +1914,9 @@ msgstr ""
 
 msgid "USB"
 msgstr "USB"
+
+msgid "USB device"
+msgstr ""
 
 msgid "USB device has been added."
 msgstr "ເພີ່ມອຸປະກອນ USB ແລ້ວ."
@@ -1690,6 +2007,11 @@ msgstr "ບໍ່ສາມາດອັບເດດ domain XML"
 msgid "Unit"
 msgstr "ຫົວໜ່ວຍ"
 
+msgid ""
+"Use same disk format as source.  Will use cp to backup disks.  Will ignore "
+"compression option if enabled"
+msgstr ""
+
 msgid "VEPA"
 msgstr ""
 
@@ -1744,6 +2066,9 @@ msgstr ""
 msgid "Virtual Network"
 msgstr ""
 
+msgid "Volume"
+msgstr ""
+
 msgid "Volume Count"
 msgstr "ຈຳນວນວໍລຸ່ມ"
 
@@ -1786,6 +2111,15 @@ msgstr ""
 "ເຮັດວຽກບໍ່ໄດ້!<br />ມີປະໂຫຍດເມື່ອລະບົບໂຮສທ໌ມີອຸປະກອນສອງຢ່າງຂຶ້ນໄປທີ່ມີ "
 "vendor ແລະ product IDs ຄືກັນ."
 
+msgid "Wednesday"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Will slow down backup significantly!"
+msgstr ""
+
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
 "0x500152d00015b374). Leave blank to omit."
@@ -1793,6 +2127,9 @@ msgstr ""
 
 msgid "XML"
 msgstr "XML"
+
+msgid "Yearly"
+msgstr ""
 
 msgid "ZFS"
 msgstr "ZFS"
@@ -1865,6 +2202,9 @@ msgstr "vCPU"
 
 msgid "virtio"
 msgstr "virtio"
+
+msgid "virtiofs (VirtIO-FS)"
+msgstr ""
 
 msgid "vmxnet3"
 msgstr "vmxnet3"

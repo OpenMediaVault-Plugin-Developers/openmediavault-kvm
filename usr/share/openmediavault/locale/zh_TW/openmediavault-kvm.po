@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:12+0000\n"
+"POT-Creation-Date: 2026-12-21 18:52+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/zh_TW/)\n"
@@ -44,8 +44,19 @@ msgstr "第三啟動裝置"
 msgid "4th boot device"
 msgstr "第四啟動裝置"
 
+msgid "9p (VirtIO-9p)"
+msgstr ""
+
 msgid "A boot device can only be selected once."
 msgstr "一個啟動裝置只能被選擇一次。"
+
+msgid "A different name must be specified."
+msgstr ""
+
+msgid ""
+"ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
+"follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
+msgstr ""
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
@@ -67,11 +78,17 @@ msgstr "新增"
 msgid "Add PCI"
 msgstr "新增 PCI"
 
+msgid "Add PCI device ..."
+msgstr ""
+
 msgid "Add Spice"
 msgstr "新增 Spice"
 
 msgid "Add USB"
 msgstr "新增 USB"
+
+msgid "Add USB device ..."
+msgstr ""
 
 msgid "Add VNC"
 msgstr "新增 VNC"
@@ -79,23 +96,44 @@ msgstr "新增 VNC"
 msgid "Add bridge network"
 msgstr "新增橋接網路"
 
+msgid "Add bridge network ..."
+msgstr ""
+
 msgid "Add disc"
 msgstr "新增光碟"
 
 msgid "Add disk"
 msgstr "新增磁碟"
 
+msgid "Add disk ..."
+msgstr ""
+
 msgid "Add host disk"
 msgstr "新增主機磁碟"
+
+msgid "Add host disk ..."
+msgstr ""
 
 msgid "Add host drive"
 msgstr "新增主機驅動器"
 
+msgid "Add host optical drive ..."
+msgstr ""
+
 msgid "Add macvtap network"
 msgstr "新增 Macvtap 網路"
 
+msgid "Add macvtap network ..."
+msgstr ""
+
 msgid "Add network"
 msgstr "新增網路"
+
+msgid "Add network ..."
+msgstr ""
+
+msgid "Add network adapter ..."
+msgstr ""
 
 msgid "Add new"
 msgstr "新增"
@@ -109,8 +147,20 @@ msgstr "新增容器"
 msgid "Add new pool"
 msgstr "新增集用場"
 
+msgid "Add new pool ..."
+msgstr ""
+
+msgid "Add new volume ..."
+msgstr ""
+
+msgid "Add optical disc ..."
+msgstr ""
+
 msgid "Add passthrough"
 msgstr "新增直通"
+
+msgid "Add passthrough filesystem ..."
+msgstr ""
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "加入虛擬 TPM 2.0 裝置"
@@ -169,8 +219,22 @@ msgstr "配置"
 msgid "Amount"
 msgstr "數量"
 
+msgid ""
+"An email message with the command output (if any produced) is send to the "
+"user who performs the job."
+msgstr ""
+
 msgid "Appliances"
 msgstr "虛擬設備"
+
+msgid "April"
+msgstr ""
+
+msgid ""
+"Arbitrary string that is used inside the guest to identify the shared file "
+"system to be mounted. It does not have to correspond to the desired mount "
+"point in the guest."
+msgstr ""
 
 msgid "Arch"
 msgstr "硬體架構"
@@ -200,8 +264,14 @@ msgstr "您確定要删除此備份？對於增量式備份，這將移除整個
 msgid "Are you sure you want to delete?"
 msgstr "您確定要刪除嗎？"
 
+msgid "At reboot"
+msgstr ""
+
 msgid "Audio"
 msgstr "聲頻"
+
+msgid "August"
+msgstr ""
 
 msgid "Auto-generate a unique name based on the VM name."
 msgstr "根據 VM 名稱自動產生一個獨特名稱。"
@@ -299,8 +369,14 @@ msgstr "無法使用 / 做為掛載點。"
 msgid "Capacity"
 msgstr "容量"
 
+msgid "Certain date"
+msgstr ""
+
 msgid "Chain"
 msgstr "備份鏈"
+
+msgid "Change"
+msgstr ""
 
 msgid "Change CPU migratable"
 msgstr "變更 CPU 可遷徙"
@@ -310,6 +386,9 @@ msgstr "變更磁碟"
 
 msgid "Change memory"
 msgstr "改變記憶體"
+
+msgid "Change optical disc ..."
+msgstr ""
 
 msgid "Change vCPU"
 msgstr "改變 vCPU"
@@ -360,6 +439,9 @@ msgstr "清除監測資料庫中 …"
 msgid "Clone"
 msgstr "複製"
 
+msgid "Clone VM"
+msgstr ""
+
 msgid "Clone name"
 msgstr "複製名稱"
 
@@ -375,8 +457,14 @@ msgstr "收集給監測分頁與儀表板用的主機和 VM/LXC 量度。"
 msgid "Collection interval (seconds)"
 msgstr "收集時間間隔(秒)"
 
+msgid "Comment"
+msgstr ""
+
 msgid "Component"
 msgstr "組件"
+
+msgid "Compress"
+msgstr ""
 
 msgid "Compression"
 msgstr "壓縮"
@@ -420,11 +508,20 @@ msgstr "創建 (命名)"
 msgid "Create LXC"
 msgstr "創建 LXC"
 
+msgid "Create Linked Clone VM"
+msgstr ""
+
 msgid "Create VM"
 msgstr "創建 VM"
 
 msgid "Create backing file"
 msgstr "創建基墊檔案"
+
+msgid "Create backing file ..."
+msgstr ""
+
+msgid "Create snapshot"
+msgstr ""
 
 msgid "Created LXC."
 msgstr "已建立 LXC。"
@@ -465,6 +562,9 @@ msgstr "DHCP 結束地址"
 msgid "DHCP starting address"
 msgstr "DHCP 開始地址"
 
+msgid "Daily"
+msgstr ""
+
 msgid "Database path"
 msgstr "資料庫路徑"
 
@@ -477,6 +577,15 @@ msgstr "日期"
 msgid "Date & Time"
 msgstr "日期 & 時間"
 
+msgid "Day of month"
+msgstr ""
+
+msgid "Day of week"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
 msgid "Delete"
 msgstr "刪除"
 
@@ -488,6 +597,9 @@ msgstr "刪除全部"
 
 msgid "Delete from monitor database"
 msgstr "從監測資料庫中刪除"
+
+msgid "Delete snapshot"
+msgstr ""
 
 msgid "Deleted."
 msgstr "已刪除。"
@@ -512,6 +624,13 @@ msgstr "刪除快照中 ..."
 
 msgid "Details"
 msgstr "詳情"
+
+msgid ""
+"Differential/incremental backups using libvirt checkpoints. Only changed "
+"blocks are copied, which is much faster. Requires a running VM with qcow2 "
+"disks; falls back to a full backup otherwise. Compression and same format "
+"options are ignored."
+msgstr ""
 
 msgid "Direct link to the .iso file."
 msgstr "直接連結到 .iso 檔案。"
@@ -620,6 +739,9 @@ msgid ""
 msgstr ""
 "下載針對所用架構的最新 Redox OS 磁碟映像， 並將它匯入成為一個 VM。該映像是直接從 static.redox-os.org 自動取得。"
 
+msgid "Driver"
+msgstr ""
+
 msgid "Edit"
 msgstr "編輯"
 
@@ -635,14 +757,23 @@ msgstr "編輯 VM xml。"
 msgid "Edit XML"
 msgstr "編輯 XML"
 
+msgid "Edit notes"
+msgstr ""
+
 msgid "Edit scheduled job."
 msgstr "編輯預定工作。"
 
 msgid "Edit settings."
 msgstr "編輯設定。"
 
+msgid "Eject"
+msgstr ""
+
 msgid "Eject disc"
 msgstr "退出磁碟"
+
+msgid "Eject optical disc ..."
+msgstr ""
 
 msgid "Ejecting optical disc ..."
 msgstr "退出光碟中 ..."
@@ -653,8 +784,20 @@ msgstr "啟用"
 msgid "Enable monitoring service"
 msgstr "啟用監測服務"
 
+msgid "Enabled"
+msgstr ""
+
 msgid "Enabling autostart ..."
 msgstr "啟用自動啟動中 ..."
+
+msgid "Every N day of month"
+msgstr ""
+
+msgid "Every N hour"
+msgstr ""
+
+msgid "Every N minute"
+msgstr ""
 
 msgid "Execute backup using selected VM name and path ..."
 msgstr "使用所選的 VM 名稱與路徑來執行備份 ..."
@@ -670,6 +813,9 @@ msgstr "執行預定工作 ..."
 
 msgid "Extend"
 msgstr "延展"
+
+msgid "Extend volume ..."
+msgstr ""
 
 msgid "Extending volume ..."
 msgstr "延展儲存卷中 ..."
@@ -830,6 +976,9 @@ msgstr "停止控制台失敗。"
 msgid "Failed to stop pool."
 msgstr "停用集用場失敗 - "
 
+msgid "February"
+msgstr ""
+
 msgid "File will be placed in same directory as the base image."
 msgstr "檔案將被放置於基礎映像的相同目錄中。"
 
@@ -889,8 +1038,14 @@ msgstr "格式"
 msgid "Forwarding"
 msgstr "轉接"
 
+msgid "Friday"
+msgstr ""
+
 msgid "Full Interval"
 msgstr "完整備份間隔"
+
+msgid "Full backup interval"
+msgstr ""
 
 msgid "Gateway IP"
 msgstr "閘道器 IP"
@@ -927,6 +1082,12 @@ msgstr "主機已被加入。"
 
 msgid "Host name"
 msgstr "主機名稱"
+
+msgid "Hour"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
 
 msgid "How long to keep 1-minute summary samples."
 msgstr "要保留每 1 分鐘的摘要樣本多久？"
@@ -1024,14 +1185,32 @@ msgid ""
 "and each other."
 msgstr "隔離網路不做向外轉送；客體只能與主機及互相之間聯繫。"
 
+msgid "January"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
 msgid "KVM"
 msgstr "KVM"
 
 msgid "KVM Backup"
 msgstr "KVM 備份"
 
+msgid "Keep"
+msgstr ""
+
 msgid "Keep Recent"
 msgstr "保留最近"
+
+msgid ""
+"Keep the most recent number of backups. 0 keeps all backups. In incremental "
+"mode this counts backup chains (a full plus its incrementals), not "
+"individual restore points, and an entire chain is removed at once."
+msgstr ""
 
 msgid "LXC"
 msgstr "LXC"
@@ -1065,6 +1244,12 @@ msgstr "邏輯大小"
 msgid "MAC address"
 msgstr "MAC 地址"
 
+msgid "March"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
 msgid "Megabytes"
 msgstr "MB"
 
@@ -1083,11 +1268,17 @@ msgstr "訊息"
 msgid "MiB"
 msgstr "MiB"
 
+msgid "Minute"
+msgstr ""
+
 msgid "Mode"
 msgstr "模式"
 
 msgid "Model"
 msgstr "型號"
+
+msgid "Monday"
+msgstr ""
 
 msgid "Monitor"
 msgstr "監測"
@@ -1095,8 +1286,23 @@ msgstr "監測"
 msgid "Monitor database has been cleared."
 msgstr "監測資料庫已被清除。"
 
+msgid "Month"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Mount point"
+msgstr ""
+
+msgid "Mount tag"
+msgstr ""
+
 msgid "Move"
 msgstr "搬移"
+
+msgid "Move VM"
+msgstr ""
 
 msgid "Move VM ..."
 msgstr "搬移 VM ..."
@@ -1139,6 +1345,9 @@ msgstr "網路類型"
 msgid "Network XML"
 msgstr "網路 XML"
 
+msgid "Network adapter"
+msgstr ""
+
 msgid "Network adapter has been added."
 msgstr "網路卡已被加入。"
 
@@ -1166,6 +1375,9 @@ msgstr "網路"
 msgid "New name"
 msgstr "新名稱"
 
+msgid "New pool"
+msgstr ""
+
 msgid "No image - use existing image path"
 msgstr "無映像 - 使用現存的映像路徑"
 
@@ -1175,11 +1387,20 @@ msgstr "無"
 msgid "Notes"
 msgstr "註釋"
 
+msgid "November"
+msgstr ""
+
 msgid "OMV Version"
 msgstr "OMV 版本"
 
 msgid "OS"
 msgstr "作業系統"
+
+msgid "October"
+msgstr ""
+
+msgid "Only send an email if the job exits with an error."
+msgstr ""
 
 msgid "Open"
 msgstr "開放"
@@ -1193,6 +1414,9 @@ msgstr "光碟"
 msgid "Optical Drive"
 msgstr "光碟機"
 
+msgid "Optical disc"
+msgstr ""
+
 msgid "Optical disc has been added."
 msgstr "光碟已被加入。"
 
@@ -1204,6 +1428,15 @@ msgstr "光碟已被退出。"
 
 msgid "Optical disc has been removed."
 msgstr "光碟已被移除。"
+
+msgid "Optical disk"
+msgstr ""
+
+msgid "Optical disk 2"
+msgstr ""
+
+msgid "Optical drive"
+msgstr ""
 
 msgid "Optimize/Shrink"
 msgstr "最佳化/缩減"
@@ -1229,6 +1462,9 @@ msgstr "若存在則覆寫過去"
 
 msgid "PCI"
 msgstr "PCI"
+
+msgid "PCI device"
+msgstr ""
 
 msgid "PCI device has been added."
 msgstr "PCI 裝置已被加入。"
@@ -1297,8 +1533,16 @@ msgstr "集用場已被停止。"
 msgid "Pools"
 msgstr "集用場"
 
+msgid "Power off"
+msgstr ""
+
 msgid "Power off before move"
 msgstr "搬移前先關機"
+
+msgid ""
+"Power off the VM before backup if powered on. Power on after backup is "
+"complete."
+msgstr ""
 
 msgid ""
 "Power off the VM before moving if it is running. The VM will be powered back"
@@ -1323,14 +1567,23 @@ msgstr "已重新啟動。"
 msgid "Rebooting ..."
 msgstr "重新啟動中 ..."
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove PCI"
 msgstr "移除 PCI"
+
+msgid "Remove PCI device ..."
+msgstr ""
 
 msgid "Remove Spice"
 msgstr "移除 Spice"
 
 msgid "Remove USB"
 msgstr "移除 USB"
+
+msgid "Remove USB device ..."
+msgstr ""
 
 msgid "Remove VNC"
 msgstr "移除 VNC"
@@ -1341,11 +1594,23 @@ msgstr "移除光碟"
 msgid "Remove disk"
 msgstr "移除磁碟"
 
+msgid "Remove disk ..."
+msgstr ""
+
 msgid "Remove network"
 msgstr "移除網路"
 
+msgid "Remove network adapter ..."
+msgstr ""
+
+msgid "Remove optical disc ..."
+msgstr ""
+
 msgid "Remove passthrough"
 msgstr "移除直通"
+
+msgid "Remove passthrough filesystem ..."
+msgstr ""
 
 msgid "Removing PCI device ..."
 msgstr "移除 PCI 裝置中 ..."
@@ -1398,6 +1663,9 @@ msgstr "恢復中 ..."
 msgid "Revert"
 msgstr "還原"
 
+msgid "Revert to snapshot"
+msgstr ""
+
 msgid "Reverting to snapshot ..."
 msgstr "還原回快照中 ..."
 
@@ -1413,8 +1681,20 @@ msgstr "執行中 ..."
 msgid "Same Format"
 msgstr "相同格式"
 
+msgid "Same format"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
 msgid "Schedule"
 msgstr "預定"
+
+msgid "Scheduling"
+msgstr ""
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
@@ -1435,6 +1715,15 @@ msgstr ""
 
 msgid "Select a snapshot ..."
 msgstr "選擇一個快照 ..."
+
+msgid "Send command output via email"
+msgstr ""
+
+msgid "Send email on error only"
+msgstr ""
+
+msgid "September"
+msgstr ""
 
 msgid "Serial"
 msgstr "序號"
@@ -1476,6 +1765,9 @@ msgid ""
 msgstr ""
 "要做 UEFI VM 的快照，韌體和 NVRAM 需要是 qcow2 格式。關機 VM '%s' 並再次建立快照以自動轉換。這僅需要做一次。"
 
+msgid "Source"
+msgstr ""
+
 msgid "Source VM"
 msgstr "來源 VM"
 
@@ -1496,6 +1788,11 @@ msgstr "Spice 檢視器已被移除。"
 
 msgid "Start"
 msgstr "啟動"
+
+msgid ""
+"Start a new full backup every N backups to cap the incremental chain length."
+" 0 means only one full backup, then incrementals."
+msgstr ""
 
 msgid "Start delay"
 msgstr "啟動延遲"
@@ -1553,6 +1850,9 @@ msgstr "子網遮罩"
 msgid "Summary data retention (days)"
 msgstr "摘要資料留存(日數)"
 
+msgid "Sunday"
+msgstr ""
+
 msgid "Sync Backup List"
 msgstr "同步備份列表"
 
@@ -1580,6 +1880,11 @@ msgid ""
 msgstr "可遷徙設定僅適用於採用主機直通 (host-passthrough) CPU 的 VM。VM '%s' 並未採用此設定。"
 
 msgid ""
+"This disk is usually used for virtio-win.iso containing Windows virtio "
+"drivers. There is a button to download the virtio-win iso on the Pools tab."
+msgstr ""
+
+msgid ""
 "This reconciles the backup list against what actually exists on disk, "
 "removing entries left behind by prior retention pruning. A backup of the "
 "list file is kept as omv-backup-vm.list.bak. Continue?"
@@ -1593,6 +1898,15 @@ msgid ""
 msgstr ""
 "這將在集用場路徑的每個父目錄執行 'chmod o+x'，使得 libvirt-qemu 能進入它們。在那些目錄上的現存權限將被變更。要繼續嗎？"
 
+msgid "Thursday"
+msgstr ""
+
+msgid "Time of execution"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
 msgid "Type"
 msgstr "型式"
 
@@ -1604,6 +1918,9 @@ msgstr "URL"
 
 msgid "USB"
 msgstr "USB"
+
+msgid "USB device"
+msgstr ""
 
 msgid "USB device has been added."
 msgstr "USB 裝置已被加入。"
@@ -1694,6 +2011,11 @@ msgstr "無法更新虛擬機域 XML "
 msgid "Unit"
 msgstr "單位"
 
+msgid ""
+"Use same disk format as source.  Will use cp to backup disks.  Will ignore "
+"compression option if enabled"
+msgstr ""
+
 msgid "VEPA"
 msgstr "VEPA"
 
@@ -1750,6 +2072,9 @@ msgstr "檢視 XML"
 msgid "Virtual Network"
 msgstr "虛擬網路"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Volume Count"
 msgstr "儲存卷數目"
 
@@ -1790,6 +2115,15 @@ msgid ""
 msgstr ""
 "警告！在 VM 重新啟動後，地址可能會改變而破壞了直通！<br />此設定在主機系統上有兩個或多個裝置有重複的廠商和產品 IDs 時就很好用。"
 
+msgid "Wednesday"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Will slow down backup significantly!"
+msgstr ""
+
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
 "0x500152d00015b374). Leave blank to omit."
@@ -1799,6 +2133,9 @@ msgstr ""
 
 msgid "XML"
 msgstr "XML"
+
+msgid "Yearly"
+msgstr ""
 
 msgid "ZFS"
 msgstr "ZFS"
@@ -1871,6 +2208,9 @@ msgstr "vCPUs"
 
 msgid "virtio"
 msgstr "virtio"
+
+msgid "virtiofs (VirtIO-FS)"
+msgstr ""
 
 msgid "vmxnet3"
 msgstr "vmxnet3"
