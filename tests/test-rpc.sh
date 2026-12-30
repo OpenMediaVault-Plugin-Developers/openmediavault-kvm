@@ -65,7 +65,7 @@ assert_rpc() {
         _fail "$desc" "$(echo "$out" | tail -3)"
         return 1
     fi
-    if [ -n "$pattern" ] && ! echo "$out" | grep -q "$pattern"; then
+    if [ -n "$pattern" ] && ! echo "$out" | match -q "$pattern"; then
         _fail "$desc" "Pattern '$pattern' not found in: ${out:0:300}"
         return 1
     fi
@@ -78,7 +78,7 @@ assert_rpc_fails() {
     local desc=$1 svc=$2 method=$3 params=${4:-'{}'}
     local out ec=0
     out=$(omv-rpc -u admin "$svc" "$method" "$params" 2>&1) || ec=$?
-    if [ $ec -eq 0 ] && ! echo "$out" | grep -qi "exception"; then
+    if [ $ec -eq 0 ] && ! echo "$out" | match -qi "exception"; then
         _fail "$desc" "Expected failure but RPC succeeded: ${out:0:200}"
         return 1
     fi
@@ -106,7 +106,7 @@ assert_rpc_bg() {
             "{\"filename\":\"$filename\",\"pos\":0}" 2>&1)
         poll_ec=$?
         [ $poll_ec -ne 0 ] && break
-        echo "$poll_out" | grep -q '"running":true\|"running": true' || break
+        echo "$poll_out" | match -q '"running":true\|"running": true' || break
         sleep 2; ((elapsed += 2)) || true
     done
     if [ $elapsed -ge $timeout ]; then
@@ -126,11 +126,11 @@ assert_rpc_bg() {
         "import sys,json; d=json.load(sys.stdin); print(d.get('output',''))" \
         2>/dev/null || echo "")
     BG_OUT="$content"
-    if echo "$content" | grep -q "Exception"; then
+    if echo "$content" | match -q "Exception"; then
         _fail "$desc" "$(echo "$content" | grep "Exception" | head -2)"
         return 1
     fi
-    if [ -n "$pattern" ] && ! echo "$content" | grep -q "$pattern"; then
+    if [ -n "$pattern" ] && ! echo "$content" | match -q "$pattern"; then
         _fail "$desc" "Pattern '$pattern' not found in output"
         return 1
     fi
@@ -182,7 +182,7 @@ assert_rpc_bg_fails() {
                 "{\"filename\":\"$filename\",\"pos\":0}" 2>&1)
             poll_ec=$?
             [ $poll_ec -ne 0 ] && break
-            echo "$poll_out" | grep -q '"running":true\|"running": true' || break
+            echo "$poll_out" | match -q '"running":true\|"running": true' || break
             sleep 2; ((elapsed += 2)) || true
         done
         if [ $elapsed -ge $timeout ]; then
@@ -197,13 +197,13 @@ assert_rpc_bg_fails() {
             BG_OUT=$(echo "$poll_out" | python3 -c \
                 "import sys,json; d=json.load(sys.stdin); print(d.get('output',''))" \
                 2>/dev/null || echo "")
-            if ! echo "$BG_OUT" | grep -q "Exception"; then
+            if ! echo "$BG_OUT" | match -q "Exception"; then
                 _fail "$desc" "Expected failure but task succeeded: ${BG_OUT: -200}"
                 return 1
             fi
         fi
     fi
-    if [ -n "$pattern" ] && ! echo "$BG_OUT" | grep -q "$pattern"; then
+    if [ -n "$pattern" ] && ! echo "$BG_OUT" | match -q "$pattern"; then
         _fail "$desc" "Failed, but without '$pattern': ${BG_OUT: -300}"
         return 1
     fi
@@ -261,6 +261,15 @@ for d in root.findall('./devices/disk'):
         print(el.get('$3', '') if el is not None else '')
         break
 " 2>/dev/null
+}
+
+# Quiet grep for the end of a pipeline: `cmd | match PATTERN`. Unlike grep -q,
+# which exits at the first match, this reads all input first; otherwise cmd can
+# die of SIGPIPE and pipefail turns a successful match into a failure.
+match() {
+    local input
+    input=$(cat)
+    grep -q "$@" <<<"$input"
 }
 
 # Format reported by qemu-img for an image
@@ -779,7 +788,7 @@ fi
 assert_rpc "enumerateBridges"  "Kvm" "enumerateBridges"  '{}'
 NET_BRIDGE=$(json_list_first "$RPC_OUT" "bridge")
 # Docker-managed bridges (br-<12 hex>) must be filtered out.
-if echo "$RPC_OUT" | grep -Eq 'br-[0-9a-f]{12}'; then
+if echo "$RPC_OUT" | match -Eq 'br-[0-9a-f]{12}'; then
     _fail "enumerateBridges — Docker bridges hidden" \
         "found a br-<hex> bridge in: ${RPC_OUT:0:200}"
 elif ls -d /sys/class/net/br-[0-9a-f]* &>/dev/null 2>&1; then
@@ -792,7 +801,7 @@ fi
 if [ -n "$FIRST_NET" ]; then
     assert_rpc "getNetworkXml" "Kvm" "getNetworkXml" \
         "$(python3 -c "import json; print(json.dumps({'name':'$FIRST_NET'}))")" '"netxml"'
-    if echo "$RPC_OUT" | grep -q "<network"; then
+    if echo "$RPC_OUT" | match -q "<network"; then
         _pass "getNetworkXml — returns network XML"
     else
         _fail "getNetworkXml — returns network XML" "no <network> element in: ${RPC_OUT:0:200}"
@@ -814,7 +823,7 @@ assert_net_xml() {
     local desc=$1 name=$2 pattern=$3
     if assert_rpc "$desc" "Kvm" "getNetworkXml" \
         "$(python3 -c "import json,sys; print(json.dumps({'name':sys.argv[1]}))" "$name")"; then
-        if echo "$RPC_OUT" | grep -q "$pattern"; then
+        if echo "$RPC_OUT" | match -q "$pattern"; then
             _pass "$desc — XML matches '$pattern'"
         else
             _fail "$desc — XML matches '$pattern'" "got: ${RPC_OUT:0:200}"
@@ -856,7 +865,7 @@ if assert_rpc "setNetwork (isolated)" "Kvm" "setNetwork" "$ISO_PARAMS"; then
     CREATED_NETS+=("$NET_ISO")
     assert_rpc "getNetworkXml (isolated)" "Kvm" "getNetworkXml" \
         "$(python3 -c "import json; print(json.dumps({'name':'$NET_ISO'}))")" '"netxml"'
-    if echo "$RPC_OUT" | grep -q "<forward"; then
+    if echo "$RPC_OUT" | match -q "<forward"; then
         _fail "isolated network has no <forward> element" "found <forward> in XML"
     else
         _pass "isolated network has no <forward> element"
@@ -1179,7 +1188,7 @@ print(json.dumps({
             assert_rpc "getVmList (test VM present)" "Kvm" "getVmList" \
                 '{"start":0,"limit":100,"sortfield":"vmname","sortdir":"ASC"}' \
                 "\"$TEST_VM_NAME\""
-            if echo "$RPC_OUT" | grep -q "\"$TEST_VM_NAME\""; then
+            if echo "$RPC_OUT" | match -q "\"$TEST_VM_NAME\""; then
                 _pass "getVmList — '$TEST_VM_NAME' present after create"
             else
                 _fail "getVmList — '$TEST_VM_NAME' present after create" \
@@ -1237,7 +1246,7 @@ else
     VM_PARAMS=$(python3 -c "import json; print(json.dumps({'vmname':'$TARGET_VM','virttype':'vm'}))")
 
     assert_rpc "getVmXml" "Kvm" "getVmXml" "$VM_PARAMS" '"vmxml"'
-    if echo "$RPC_OUT" | grep -q "$TARGET_VM"; then
+    if echo "$RPC_OUT" | match -q "$TARGET_VM"; then
         _pass "getVmXml — vmname present in XML"
     else
         _fail "getVmXml — vmname present in XML" "name '$TARGET_VM' not in vmxml"
@@ -1287,8 +1296,8 @@ print(next((d['id'] for d in json.load(sys.stdin) if d['id'].startswith('disk:')
                     _fail "getBootOrder — returns the saved order and boot menu" "${RPC_OUT:0:300}"
                 fi
                 boot_xml=$(virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null)
-                if echo "$boot_xml" | grep -q "<boot order='1'/>" && \
-                   ! echo "$boot_xml" | grep -q "<boot dev="; then
+                if echo "$boot_xml" | match -q "<boot order='1'/>" && \
+                   ! echo "$boot_xml" | match -q "<boot dev="; then
                     _pass "setBootOrder — per-device order replaces <os><boot dev>"
                 else
                     _fail "setBootOrder — per-device order replaces <os><boot dev>" \
@@ -1303,9 +1312,9 @@ print(next((d['id'] for d in json.load(sys.stdin) if d['id'].startswith('disk:')
             if assert_rpc "setBootOrder (clear)" "Kvm" "setBootOrder" \
                     "$(jp vmname="$TARGET_VM" bootmenu=@false boot1= boot2= boot3= boot4=)"; then
                 boot_xml=$(virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null)
-                if echo "$boot_xml" | grep -q "<boot dev='hd'/>" && \
-                   ! echo "$boot_xml" | grep -q "<boot order=" && \
-                   ! echo "$boot_xml" | grep -q "<bootmenu"; then
+                if echo "$boot_xml" | match -q "<boot dev='hd'/>" && \
+                   ! echo "$boot_xml" | match -q "<boot order=" && \
+                   ! echo "$boot_xml" | match -q "<bootmenu"; then
                     _pass "setBootOrder (clear) — default <os><boot dev> restored"
                 else
                     _fail "setBootOrder (clear) — default <os><boot dev> restored" \
@@ -1316,7 +1325,7 @@ print(next((d['id'] for d in json.load(sys.stdin) if d['id'].startswith('disk:')
             _skip "setBootOrder" "test VM has no NIC or disk"
         fi
         # host-passthrough VMs default to migratable=off; toggle it on and back
-        if virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null | grep -q "migratable='off'"; then
+        if virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null | match -q "migratable='off'"; then
             _pass "setVm — host-passthrough defaults to migratable=off"
         else
             _fail "setVm — host-passthrough defaults to migratable=off" \
@@ -1325,7 +1334,7 @@ print(next((d['id'] for d in json.load(sys.stdin) if d['id'].startswith('disk:')
         for mig in on off; do
             if assert_rpc "setCpuMigratable ($mig)" "Kvm" "setCpuMigratable" \
                     "$(jp vmname="$TARGET_VM" migratable=@$([ $mig = on ] && echo true || echo false))"; then
-                if virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null | grep -q "migratable='$mig'"; then
+                if virsh dumpxml --inactive "$TARGET_VM" 2>/dev/null | match -q "migratable='$mig'"; then
                     _pass "setCpuMigratable ($mig) — <cpu migratable='$mig'>"
                 else
                     _fail "setCpuMigratable ($mig) — <cpu migratable='$mig'>" \
@@ -1499,12 +1508,12 @@ print(json.dumps({'vmname':'$TEST_VM_NAME','virttype':'vm','snapname':'$NAMED_SN
 
     assert_rpc "addSnapshot (named)" "Kvm" "addSnapshot" "$NAMED_SNAP_PARAMS"
     assert_rpc "enumerateSnapshots (after named add)" "Kvm" "enumerateSnapshots" "$SNAP_PARAMS"
-    if echo "$RPC_OUT" | grep -q "\"$NAMED_SNAP\""; then
+    if echo "$RPC_OUT" | match -q "\"$NAMED_SNAP\""; then
         _pass "addSnapshot — named snapshot '$NAMED_SNAP' created"
     else
         _fail "addSnapshot — expected snapshot named '$NAMED_SNAP'" "$RPC_OUT"
     fi
-    if qemu-img snapshot -l -U "$SNAP_DISK" 2>/dev/null | grep -qw "$NAMED_SNAP"; then
+    if qemu-img snapshot -l -U "$SNAP_DISK" 2>/dev/null | match -qw "$NAMED_SNAP"; then
         _pass "addSnapshot — '$NAMED_SNAP' stored in the qcow2"
     else
         _fail "addSnapshot — '$NAMED_SNAP' stored in the qcow2" \
@@ -1512,7 +1521,7 @@ print(json.dumps({'vmname':'$TEST_VM_NAME','virttype':'vm','snapname':'$NAMED_SN
     fi
     # Clean up the named snapshot before exercising the auto-named flow
     assert_rpc "deleteSnapshot (named)" "Kvm" "deleteSnapshot" "$NAMED_SNAP_PARAMS"
-    if qemu-img snapshot -l -U "$SNAP_DISK" 2>/dev/null | grep -qw "$NAMED_SNAP"; then
+    if qemu-img snapshot -l -U "$SNAP_DISK" 2>/dev/null | match -qw "$NAMED_SNAP"; then
         _fail "deleteSnapshot — snapshot data removed from the qcow2" \
             "'$NAMED_SNAP' still listed by qemu-img snapshot -l"
     else
@@ -1634,8 +1643,8 @@ _assert_uefi_qcow2() {
     loader=$(echo "$x" | sed -n 's/^loader=//p')
     nvram=$(echo "$x" | sed -n 's/^nvram=//p')
     template=$(echo "$x" | sed -n 's/^template=//p')
-    if echo "$x" | grep -qx 'loader_format=qcow2' && echo "$x" | grep -qx 'nvram_format=qcow2' \
-        && echo "$x" | grep -qx 'template_format=qcow2' && echo "$x" | grep -qx 'firmware=' \
+    if echo "$x" | match -qx 'loader_format=qcow2' && echo "$x" | match -qx 'nvram_format=qcow2' \
+        && echo "$x" | match -qx 'template_format=qcow2' && echo "$x" | match -qx 'firmware=' \
         && [ "$(dirname "$loader")" = "$FW_QCOW2_DIR" ] && [ "$(img_format "$loader")" = "qcow2" ] \
         && [ "$(img_format "$template")" = "qcow2" ] && [[ "$nvram" == *_VARS.qcow2 ]]; then
         _pass "$label — firmware, template and NVRAM are qcow2"
@@ -1801,7 +1810,7 @@ print(ET.tostring(root, encoding='unicode'))
             # 3. running: refused with a clear message, nothing changed
             if virsh start "$TEST_UEFI_VM" >/dev/null 2>&1 && _wait_running "$TEST_UEFI_VM"; then
                 snap_out=$(omv-rpc -u admin "Kvm" "addSnapshot" "$UEFI_PARAMS" 2>&1)
-                if echo "$snap_out" | grep -q "Power off VM"; then
+                if echo "$snap_out" | match -q "Power off VM"; then
                     _pass "addSnapshot (running raw UEFI VM) — asks to power off"
                 else
                     _fail "addSnapshot (running raw UEFI VM) — asks to power off" "${snap_out:0:300}"
@@ -1912,7 +1921,7 @@ else
     # in "VM lifecycle — create"). If it's defined but inactive, virsh start
     # fails immediately with a network-not-active error. Start it ourselves
     # if needed and restore it to inactive afterwards.
-    if [ -n "$FIRST_NET" ] && ! virsh net-info "$FIRST_NET" 2>/dev/null | grep -qi '^Active:[[:space:]]*yes'; then
+    if [ -n "$FIRST_NET" ] && ! virsh net-info "$FIRST_NET" 2>/dev/null | match -qi '^Active:[[:space:]]*yes'; then
         info "Network '$FIRST_NET' is inactive; starting it for the backup tests"
         if virsh net-start "$FIRST_NET" >/dev/null 2>&1; then
             FIRST_NET_STARTED_BY_TEST=true
@@ -1991,12 +2000,12 @@ print(json.dumps({
 }))
 ")
         if assert_rpc_bg "doBackup (incremental, happy path)" "Kvm" "doBackup" "$DOBACKUP1_PARAMS" "Done"; then
-            if echo "$BG_OUT" | grep -q "Backup job completed\."; then
+            if echo "$BG_OUT" | match -q "Backup job completed\."; then
                 _pass "doBackup — _wait_backup reported Completed"
             else
                 _fail "doBackup — _wait_backup reported Completed" "${BG_OUT: -400}"
             fi
-            if find "$TEST_BACKUP_DIR1/$TEST_VM_NAME" -name '*.qcow2' 2>/dev/null | grep -q .; then
+            if find "$TEST_BACKUP_DIR1/$TEST_VM_NAME" -name '*.qcow2' 2>/dev/null | match -q .; then
                 _pass "doBackup — backup chain files present on disk"
             else
                 _fail "doBackup — backup chain files present on disk" \
@@ -2037,7 +2046,7 @@ print(json.dumps({
                     "{\"filename\":\"$cancel_filename\",\"pos\":0}" 2>&1)
                 poll_ec=$?
                 [ $poll_ec -ne 0 ] && break
-                echo "$poll_out" | grep -q '"running":true\|"running": true' || break
+                echo "$poll_out" | match -q '"running":true\|"running": true' || break
                 sleep 2; ((elapsed += 2)) || true
             done
             if [ $poll_ec -ne 0 ]; then
@@ -2050,30 +2059,30 @@ print(json.dumps({
                     2>/dev/null || echo "")
             fi
 
-            if echo "$cancel_content" | grep -qE "Backup completed with state '(Failed|Cancelled|Canceled)'"; then
+            if echo "$cancel_content" | match -qE "Backup completed with state '(Failed|Cancelled|Canceled)'"; then
                 _pass "doBackup (forced cancel) — _wait_backup reported failure state"
             else
                 _fail "doBackup (forced cancel) — _wait_backup reported failure state" "${cancel_content: -400}"
             fi
-            if echo "$cancel_content" | grep -q "Backup job reported failure!"; then
+            if echo "$cancel_content" | match -q "Backup job reported failure!"; then
                 _pass "doBackup (forced cancel) — script reported failure"
             else
                 _fail "doBackup (forced cancel) — script reported failure" "${cancel_content: -400}"
             fi
             # a failed incremental must fail the task instead of silently
             # falling back to a full backup
-            if [ $poll_ec -ne 0 ] || echo "$cancel_content" | grep -q "Exception"; then
+            if [ $poll_ec -ne 0 ] || echo "$cancel_content" | match -q "Exception"; then
                 _pass "doBackup (forced cancel) — task reported as failed"
             else
                 _fail "doBackup (forced cancel) — task reported as failed" "${cancel_content: -400}"
             fi
-            if echo "$cancel_content" | grep -q "Copy disks to backup directory"; then
+            if echo "$cancel_content" | match -q "Copy disks to backup directory"; then
                 _fail "doBackup (forced cancel) — no fallback to full backup" \
                     "full backup path ran after the failed incremental"
             else
                 _pass "doBackup (forced cancel) — no fallback to full backup"
             fi
-            if find "$TEST_BACKUP_DIR2/$TEST_VM_NAME" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | grep -q .; then
+            if find "$TEST_BACKUP_DIR2/$TEST_VM_NAME" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | match -q .; then
                 _fail "doBackup (forced cancel) — partial chain removed" \
                     "$(find "$TEST_BACKUP_DIR2/$TEST_VM_NAME" | head -5 | tr '\n' ' ')"
             else
@@ -2120,13 +2129,13 @@ print(json.dumps({
             else
                 _pass "omv-backup-vm SIGTERM cleanup — no fallback to full backup"
             fi
-            if find "$TEST_BACKUP_DIR3/$TEST_VM_NAME" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | grep -q .; then
+            if find "$TEST_BACKUP_DIR3/$TEST_VM_NAME" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | match -q .; then
                 _fail "omv-backup-vm SIGTERM cleanup — partial chain removed" \
                     "$(find "$TEST_BACKUP_DIR3/$TEST_VM_NAME" | head -5 | tr '\n' ' ')"
             else
                 _pass "omv-backup-vm SIGTERM cleanup — partial chain removed"
             fi
-            if virsh checkpoint-list "$TEST_VM_NAME" --name 2>/dev/null | grep -q '^omvbak'; then
+            if virsh checkpoint-list "$TEST_VM_NAME" --name 2>/dev/null | match -q '^omvbak'; then
                 _fail "omv-backup-vm SIGTERM cleanup — no checkpoint left behind" \
                     "$(virsh checkpoint-list "$TEST_VM_NAME" --name 2>/dev/null | tr '\n' ' ')"
             else
@@ -2174,7 +2183,7 @@ print(json.dumps({
         else
             _fail "omv-backup-vm full backup (running VM)" "$(tail -5 "$FULL_LOG")"
         fi
-        if find "$TEST_BACKUP_DIR4/$TEST_VM_NAME" -name '*.bak' 2>/dev/null | grep -q .; then
+        if find "$TEST_BACKUP_DIR4/$TEST_VM_NAME" -name '*.bak' 2>/dev/null | match -q .; then
             _pass "full backup — .bak disk image written"
         else
             _fail "full backup — .bak disk image written" "no .bak under $TEST_BACKUP_DIR4"
@@ -2276,7 +2285,7 @@ for r in json.load(sys.stdin):
         if virsh suspend "$TEST_VM_NAME" >/dev/null 2>&1; then
             pause_out=$(/usr/sbin/omv-move-vm -v "$TEST_VM_NAME" -d "$TEST_VM_POOL_NAME" 2>&1)
             pause_ec=$?
-            if [ "$pause_ec" -ne 0 ] && echo "$pause_out" | grep -q "is paused"; then
+            if [ "$pause_ec" -ne 0 ] && echo "$pause_out" | match -q "is paused"; then
                 _pass "omv-move-vm — refuses a paused VM"
             else
                 _fail "omv-move-vm — refuses a paused VM" "exit $pause_ec :: $(echo "$pause_out" | tail -2)"
@@ -2333,7 +2342,7 @@ if virsh define "$broken_xml" >/dev/null 2>&1; then
         _fail "omv-backup-vm — incomplete backup directory removed" \
             "$(find "$TEST_BACKUP_DIR6/$TEST_BROKEN_VM" -mindepth 1 | head -3 | tr '\n' ' ')"
     fi
-    if ! grep -F ",${TEST_BROKEN_VM}," /etc/omv-backup-vm.list 2>/dev/null | grep -qF "$TEST_BACKUP_DIR6"; then
+    if ! grep -F ",${TEST_BROKEN_VM}," /etc/omv-backup-vm.list 2>/dev/null | match -qF "$TEST_BACKUP_DIR6"; then
         _pass "omv-backup-vm — no list entry for the failed backup"
     else
         _fail "omv-backup-vm — no list entry for the failed backup" "row found in /etc/omv-backup-vm.list"
@@ -2489,7 +2498,7 @@ else
             _fail "createLinkedClone — overlay driver type is qcow2" \
                 "got '$(vm_disk_attr "$TEST_CLONE_VM" driver type)'"
         fi
-        if vm_sources "$TEST_CLONE_VM" cdrom | grep -qxF "$TEST_ISO_PATH"; then
+        if vm_sources "$TEST_CLONE_VM" cdrom | match -qxF "$TEST_ISO_PATH"; then
             _pass "createLinkedClone — cdrom still points at the ISO"
         else
             _fail "createLinkedClone — cdrom still points at the ISO" \
@@ -2582,7 +2591,7 @@ print(json.dumps({'name': '$TEST_MOVE_POOL_NAME', 'path': '$TEST_MOVE_POOL_PATH'
                 keep_out=$(/usr/sbin/omv-move-vm -v "$TEST_VM_NAME" -d "$TEST_MOVE_POOL_NAME" --keep-old 2>&1)
                 keep_ec=$?
                 if [ "$keep_ec" -eq 0 ] && [ "$(vm_disk_path "$TEST_VM_NAME")" = "$MV_NEW" ] \
-                    && qemu-img snapshot -l -U "$MV_NEW" 2>/dev/null | grep -qw omvtest_move; then
+                    && qemu-img snapshot -l -U "$MV_NEW" 2>/dev/null | match -qw omvtest_move; then
                     _pass "omv-move-vm --keep-old — internal snapshot kept in the copy"
                 else
                     _fail "omv-move-vm --keep-old — internal snapshot kept in the copy" \
@@ -2723,7 +2732,7 @@ else
     else
         _fail "setVm (odd) — disk created in the odd pool" "disk '$ODD_DISK'"
     fi
-    if virsh domiflist "$ODD_VM" 2>/dev/null | grep -qF "$ODD_NET"; then
+    if virsh domiflist "$ODD_VM" 2>/dev/null | match -qF "$ODD_NET"; then
         _pass "setVm (odd) — NIC attached to the odd network"
     else
         _fail "setVm (odd) — NIC attached to the odd network" "$(virsh domiflist "$ODD_VM" 2>&1 | tail -2)"
@@ -2744,13 +2753,13 @@ sys.exit(0 if any(r.get('vmname') == sys.argv[1] for r in rows) else 1)" "$ODD_V
     assert_rpc "getVmXml (odd)"     "Kvm" "getVmXml"     "$ODD_VMP" '"vmxml"'
     assert_rpc "getVmDetails (odd)" "Kvm" "getVmDetails" "$(jp vmname="$ODD_VM")" 'State:'
     assert_rpc "enumerateVmNic (odd)" "Kvm" "enumerateVmNic" "$ODD_VMP"
-    if echo "$RPC_OUT" | grep -qF "$ODD_NET"; then
+    if echo "$RPC_OUT" | match -qF "$ODD_NET"; then
         _pass "enumerateVmNic (odd) — source shows the full network name"
     else
         _fail "enumerateVmNic (odd) — source shows the full network name" "${RPC_OUT:0:300}"
     fi
     assert_rpc "enumerateVolumesByVm (odd)" "Kvm" "enumerateVolumesByVm" "$(jp vmname="$ODD_VM" optical=@false)"
-    if echo "$RPC_OUT" | grep -qF "$(basename "$ODD_DISK")"; then
+    if echo "$RPC_OUT" | match -qF "$(basename "$ODD_DISK")"; then
         _pass "enumerateVolumesByVm (odd) — full disk path returned"
     else
         _fail "enumerateVolumesByVm (odd) — full disk path returned" "${RPC_OUT:0:300}"
@@ -2768,7 +2777,7 @@ sys.exit(0 if any(r.get('vmname') == sys.argv[1] for r in rows) else 1)" "$ODD_V
     # snapshot with an odd name
     ODD_SNAP='snap '\''one'\'' $x'
     assert_rpc "addSnapshot (odd names)" "Kvm" "addSnapshot" "$(jp vmname="$ODD_VM" virttype=vm snapname="$ODD_SNAP")"
-    if virsh snapshot-list "$ODD_VM" --name 2>/dev/null | grep -qxF "$ODD_SNAP"; then
+    if virsh snapshot-list "$ODD_VM" --name 2>/dev/null | match -qxF "$ODD_SNAP"; then
         _pass "addSnapshot (odd) — snapshot created under its exact name"
     else
         _fail "addSnapshot (odd) — snapshot created under its exact name" "$(virsh snapshot-list "$ODD_VM" --name 2>&1)"
@@ -2779,7 +2788,7 @@ sys.exit(0 if any(r.get('vmname') == sys.argv[1] for r in rows) else 1)" "$ODD_V
     ODD_ISO="$ODD_POOL_PATH/install disk,1.iso"
     truncate -s 1M "$ODD_ISO"
     assert_rpc "addOptical (ISO path with space and comma)" "Kvm" "addOptical" "$(jp vmname="$ODD_VM" voliso="$ODD_ISO")"
-    if virsh domblklist "$ODD_VM" --details --inactive 2>/dev/null | grep -qF "$ODD_ISO"; then
+    if virsh domblklist "$ODD_VM" --details --inactive 2>/dev/null | match -qF "$ODD_ISO"; then
         _pass "addOptical (odd) — cdrom points at the exact ISO path"
     else
         _fail "addOptical (odd) — cdrom points at the exact ISO path" \
@@ -2799,7 +2808,7 @@ sys.exit(0 if any(r.get('vmname') == sys.argv[1] for r in rows) else 1)" "$ODD_V
     if assert_rpc_bg "doBackup (odd VM and backup dir)" "Kvm" "doBackup" \
             "$(jp vmname="$ODD_VM" path="$ODD_BACKUP_DIR" compression=@false)" "Done"; then
         ODD_DATE=$(find "$ODD_BACKUP_DIR/$ODD_VM" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | head -1)
-        if [ -n "$ODD_DATE" ] && find "$ODD_BACKUP_DIR/$ODD_VM/$ODD_DATE" -name '*.bak' | grep -q .; then
+        if [ -n "$ODD_DATE" ] && find "$ODD_BACKUP_DIR/$ODD_VM/$ODD_DATE" -name '*.bak' | match -q .; then
             _pass "doBackup (odd) — backup written under the exact VM name"
         else
             _fail "doBackup (odd) — backup written under the exact VM name" \
@@ -2823,7 +2832,7 @@ sys.exit(0 if any(r.get('vmname') == sys.argv[1] for r in rows) else 1)" "$ODD_V
                 _fail "doRestore (odd) — restored VM defined, image matches" "restored disk '$r_disk'"
             fi
             # the restored VM keeps its cdrom; its ISO path has a comma
-            if virsh domblklist "$ODD_RESTORE_VM" --details --inactive 2>/dev/null | grep -qF "$ODD_ISO"; then
+            if virsh domblklist "$ODD_RESTORE_VM" --details --inactive 2>/dev/null | match -qF "$ODD_ISO"; then
                 _pass "doRestore (odd) — cdrom path kept"
             else
                 _fail "doRestore (odd) — cdrom path kept" "$(virsh domblklist "$ODD_RESTORE_VM" --details --inactive 2>&1 | tail -3)"
@@ -3025,7 +3034,7 @@ else
                 "{\"filename\":\"$sync_filename\",\"pos\":0}" 2>&1)
             poll_ec=$?
             [ $poll_ec -ne 0 ] && break
-            echo "$poll_out" | grep -q '"running":true\|"running": true' || break
+            echo "$poll_out" | match -q '"running":true\|"running": true' || break
             sleep 1; ((elapsed += 1)) || true
         done
         if [ $elapsed -ge $timeout ]; then
@@ -3040,7 +3049,7 @@ else
             sync_content=$(echo "$poll_out" | python3 -c \
                 "import sys,json; d=json.load(sys.stdin); print(d.get('output',''))" \
                 2>/dev/null || echo "")
-            if echo "$sync_content" | grep -q "Exception"; then
+            if echo "$sync_content" | match -q "Exception"; then
                 sync_failed=true
                 sync_err=$(echo "$sync_content" | grep "Exception" | head -2)
             fi
