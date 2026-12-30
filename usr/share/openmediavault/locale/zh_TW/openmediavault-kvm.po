@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/zh_TW/)\n"
@@ -679,6 +679,18 @@ msgstr "磁碟狀態"
 
 msgid "Disk(s)"
 msgstr "磁碟"
+
+msgid ""
+"Displays the live CPU usage of the busiest running VM or LXC container."
+msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid ""
+"Displays the live network throughput of the busiest running VM or LXC "
+"container."
+msgstr ""
 
 msgid "Dom stats"
 msgstr "Dom 狀態"
@@ -1558,6 +1570,9 @@ msgstr "RAM"
 msgid "Raw data retention (hours)"
 msgstr "原始資料留存(時數)"
 
+msgid "Read"
+msgstr ""
+
 msgid "Reboot"
 msgstr "重新啟動"
 
@@ -1566,6 +1581,9 @@ msgstr "已重新啟動。"
 
 msgid "Rebooting ..."
 msgstr "重新啟動中 ..."
+
+msgid "Received"
+msgstr ""
 
 msgid "Remove"
 msgstr ""
@@ -1720,6 +1738,9 @@ msgid "Send command output via email"
 msgstr ""
 
 msgid "Send email on error only"
+msgstr ""
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
@@ -2027,8 +2048,17 @@ msgstr ""
 "VM '%s' 無法在運作狀態下建立快照，因為其 CPU 顯露有不可遷移的功能 (主機直通且 migratable=off）。請先關閉該 VM "
 "再建立快照，或在 進階 選單中啟用 CPU 可遷徙移選項。"
 
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
+
 msgid "VM Name"
 msgstr "VM 名稱"
+
+msgid "VM Network Traffic"
+msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
 msgstr "VM 中沒有安裝 qemu 客體代理程式！"
@@ -2130,6 +2160,9 @@ msgid ""
 msgstr ""
 "世界廣用名稱 (World Wide Name)，須為正好 16 個十六進位數字，選擇地加 0x 前綴詞 "
 "(例如：0x500152d00015b374)。保留空白則略過。"
+
+msgid "Write"
+msgstr ""
 
 msgid "XML"
 msgstr "XML"

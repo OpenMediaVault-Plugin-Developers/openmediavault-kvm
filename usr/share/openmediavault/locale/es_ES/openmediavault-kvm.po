@@ -6,15 +6,16 @@
 # Translators:
 # Raul Fernandez Garcia <raulfg3@gmail.com>, 2024
 # Jorge Giménez, 2026
+# Heather Freelig, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
-"Last-Translator: Jorge Giménez, 2026\n"
+"Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,46 +24,53 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 msgid " already exists!"
-msgstr "¡ Ya existe !"
+msgstr "¡ya existe!"
 
 msgid " the network!"
-msgstr "¡La red!"
+msgstr "la red!"
 
 msgid ""
 "'%s' contains a character virt-install cannot handle (& ' \" < >). Please "
 "rename it."
 msgstr ""
+"'%s' contiene un carácter que virt-install no puede gestionar (& ' \" < >). "
+"Cámbiele el nombre."
 
 msgid "1st boot device"
-msgstr ""
+msgstr "1.er dispositivo de arranque"
 
 msgid "2nd boot device"
-msgstr ""
+msgstr "2.º dispositivo de arranque"
 
 msgid "3rd boot device"
-msgstr ""
+msgstr "3.er dispositivo de arranque"
 
 msgid "4th boot device"
-msgstr ""
+msgstr "4.º dispositivo de arranque"
 
 msgid "9p (VirtIO-9p)"
-msgstr ""
+msgstr "9p (VirtIO-9p)"
 
 msgid "A boot device can only be selected once."
-msgstr ""
+msgstr "Un dispositivo de arranque solo se puede seleccionar una vez."
 
 msgid "A different name must be specified."
-msgstr ""
+msgstr "Debe especificarse un nombre diferente."
 
 msgid ""
 "ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
 "follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
 msgstr ""
+"Solo ARM: No existe ninguna ISO de OMV para ARM64. En su lugar, instale una "
+"máquina virtual Debian 13 y siga la wiki: wiki.omv-"
+"extras.org/doku.php?id=omv8:armbian_trixie_install"
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
 "functional EFI partition and cannot boot under KVM."
 msgstr ""
+"ARM64 no es compatible. Las imágenes precompiladas de Redox OS para ARM64 no"
+" tienen una partición EFI funcional y no pueden arrancar bajo KVM."
 
 msgid "Action"
 msgstr "Acción"
@@ -71,7 +79,7 @@ msgid "Activity"
 msgstr "Actividad"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Tamaño real"
 
 msgid "Add"
 msgstr "Añadir"
@@ -80,88 +88,88 @@ msgid "Add PCI"
 msgstr "Añadir PCI"
 
 msgid "Add PCI device ..."
-msgstr ""
+msgstr "Añadir dispositivo PCI ..."
 
 msgid "Add Spice"
 msgstr "Añadir Spice"
 
 msgid "Add USB"
-msgstr "añadir USB"
+msgstr "Añadir USB"
 
 msgid "Add USB device ..."
-msgstr ""
+msgstr "Añadir dispositivo USB ..."
 
 msgid "Add VNC"
 msgstr "Añadir VNC"
 
 msgid "Add bridge network"
-msgstr ""
+msgstr "Añadir red puente"
 
 msgid "Add bridge network ..."
-msgstr ""
+msgstr "Añadir red puente ..."
 
 msgid "Add disc"
-msgstr "Añadir Disco"
+msgstr "Añadir disco óptico"
 
 msgid "Add disk"
 msgstr "Añadir disco"
 
 msgid "Add disk ..."
-msgstr ""
+msgstr "Añadir disco ..."
 
 msgid "Add host disk"
-msgstr "Añadir disco de host"
+msgstr "Añadir disco del host"
 
 msgid "Add host disk ..."
-msgstr ""
+msgstr "Añadir disco del host ..."
 
 msgid "Add host drive"
-msgstr "Añadir Unidad de host"
+msgstr "Añadir unidad del host"
 
 msgid "Add host optical drive ..."
-msgstr ""
+msgstr "Añadir unidad óptica del host ..."
 
 msgid "Add macvtap network"
 msgstr "Añadir red macvtap"
 
 msgid "Add macvtap network ..."
-msgstr ""
+msgstr "Añadir red macvtap ..."
 
 msgid "Add network"
-msgstr "Añadir Red"
+msgstr "Añadir red"
 
 msgid "Add network ..."
-msgstr ""
+msgstr "Añadir red ..."
 
 msgid "Add network adapter ..."
-msgstr ""
+msgstr "Añadir adaptador de red ..."
 
 msgid "Add new"
 msgstr "Añadir nuevo"
 
 msgid "Add new VM"
-msgstr "Añadir VM nueva"
+msgstr "Añadir nueva máquina virtual"
 
 msgid "Add new container"
 msgstr "Añadir nuevo contenedor"
 
 msgid "Add new pool"
-msgstr "Añadir pool nuevo"
+msgstr "Añadir nuevo pool"
 
 msgid "Add new pool ..."
-msgstr ""
+msgstr "Añadir nuevo pool ..."
 
 msgid "Add new volume ..."
-msgstr ""
+msgstr "Añadir nuevo volumen ..."
 
 msgid "Add optical disc ..."
-msgstr ""
+msgstr "Añadir disco óptico ..."
 
 msgid "Add passthrough"
 msgstr "Añadir passthrough"
 
 msgid "Add passthrough filesystem ..."
-msgstr ""
+msgstr "Añadir sistema de archivos passthrough ..."
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "Añadir dispositivo TPM 2.0 virtual"
@@ -173,13 +181,13 @@ msgid "Adding VNC viewer ..."
 msgstr "Añadiendo visor VNC ..."
 
 msgid "Adding a bridge network ..."
-msgstr ""
+msgstr "Añadiendo una red puente ..."
 
 msgid "Adding a disk ..."
 msgstr "Añadiendo un disco ..."
 
 msgid "Adding a host disk ..."
-msgstr "Añadiendo disco de host ..."
+msgstr "Añadiendo un disco del host ..."
 
 msgid "Adding a macvtap network ..."
 msgstr "Añadiendo una red macvtap ..."
@@ -191,16 +199,16 @@ msgid "Adding a pool ..."
 msgstr "Añadiendo un pool ..."
 
 msgid "Adding host drive ..."
-msgstr "Añadiendo disco de host ..."
+msgstr "Añadiendo unidad del host ..."
 
 msgid "Adding network adapter ..."
 msgstr "Añadiendo adaptador de red ..."
 
 msgid "Adding optical disc ..."
-msgstr "Añadiendo CD-ROM ..."
+msgstr "Añadiendo disco óptico ..."
 
 msgid "Adding passthrough filesystem ..."
-msgstr "Añadiendo sistema de archivos passthrough  ..."
+msgstr "Añadiendo sistema de archivos passthrough ..."
 
 msgid "Adding spice viewer ..."
 msgstr "Añadiendo visor spice ..."
@@ -212,10 +220,10 @@ msgid "All permissions have been fixed."
 msgstr "Todos los permisos han sido corregidos."
 
 msgid "All snapshots have been deleted."
-msgstr "Todos los snapshots han sido borrados."
+msgstr "Todas las instantáneas han sido eliminadas."
 
 msgid "Allocation"
-msgstr "Distribición"
+msgstr "Asignación"
 
 msgid "Amount"
 msgstr "Cantidad"
@@ -224,21 +232,26 @@ msgid ""
 "An email message with the command output (if any produced) is send to the "
 "user who performs the job."
 msgstr ""
+"Se envía un mensaje de correo electrónico con la salida del comando (si se "
+"produce alguna) al usuario que ejecuta la tarea."
 
 msgid "Appliances"
-msgstr ""
+msgstr "Dispositivos preconfigurados"
 
 msgid "April"
-msgstr ""
+msgstr "Abril"
 
 msgid ""
 "Arbitrary string that is used inside the guest to identify the shared file "
 "system to be mounted. It does not have to correspond to the desired mount "
 "point in the guest."
 msgstr ""
+"Cadena arbitraria que se utiliza dentro del invitado para identificar el "
+"sistema de archivos compartido que se va a montar. No tiene por qué "
+"corresponderse con el punto de montaje deseado en el invitado."
 
 msgid "Arch"
-msgstr "Arch"
+msgstr "Arq."
 
 msgid "Architecture"
 msgstr "Arquitectura"
@@ -247,64 +260,73 @@ msgid ""
 "Are you sure you want to clear the monitor database? All collected metrics "
 "will be permanently deleted."
 msgstr ""
-"¿Está seguro  que quiere limpiar la base de datos de monitorización?\n"
-"Todas las métricas recogidas serán borradas de forma permanente."
+"¿Está seguro de que desea borrar la base de datos de monitorización? Todas "
+"las métricas recopiladas se eliminarán de forma permanente."
 
 msgid ""
 "Are you sure you want to delete all collected metrics for this VM? If the VM"
 " still exists, it will reappear on the next collection."
 msgstr ""
+"¿Está seguro de que desea eliminar todas las métricas recopiladas para esta "
+"máquina virtual? Si la máquina virtual aún existe, volverá a aparecer en la "
+"próxima recopilación."
 
 msgid "Are you sure you want to delete all snapshots?"
-msgstr "¿Está seguro que quiere borrar todos los snapshots?"
+msgstr "¿Está seguro de que desea eliminar todas las instantáneas?"
 
 msgid ""
 "Are you sure you want to delete this backup? For an incremental backup this "
 "removes the entire chain (the full backup and all of its incrementals), "
 "since they cannot be restored without it."
 msgstr ""
+"¿Está seguro de que desea eliminar esta copia de seguridad? En el caso de "
+"una copia de seguridad incremental, esto elimina toda la cadena (la copia de"
+" seguridad completa y todas sus incrementales), ya que no se pueden "
+"restaurar sin ella."
 
 msgid "Are you sure you want to delete?"
-msgstr "¿Esta seguro de que desea borrar?"
+msgstr "¿Está seguro de que desea eliminar?"
 
 msgid "At reboot"
-msgstr ""
+msgstr "Al reiniciar"
 
 msgid "Audio"
-msgstr "Sonido"
+msgstr "Audio"
 
 msgid "August"
-msgstr ""
+msgstr "Agosto"
 
 msgid "Auto-generate a unique name based on the VM name."
-msgstr "Autogenerar un nombre único basado en el nombre de la VM."
+msgstr ""
+"Generar automáticamente un nombre único basado en el nombre de la máquina "
+"virtual."
 
 msgid "AutoStart"
-msgstr "AutoArranque"
+msgstr "Inicio automático"
 
 msgid "Autostart has been disabled."
-msgstr "El autoarranque se ha deshabilitado"
+msgstr "El inicio automático se ha deshabilitado."
 
 msgid "Autostart has been enabled."
-msgstr "El autoarranque se ha habilitado"
+msgstr "El inicio automático se ha habilitado."
 
 msgid "Available"
 msgstr "Disponible"
 
 msgid "Backing file"
-msgstr "respaldando archivo"
+msgstr "Archivo de respaldo"
 
 msgid "Backing file has been created."
-msgstr ""
+msgstr "Se ha creado el archivo de respaldo."
 
 msgid "Backup"
-msgstr "Backup"
+msgstr "Copia de seguridad"
 
 msgid "Backup with Compression"
-msgstr "Backup con Compresión"
+msgstr "Copia de seguridad con compresión"
 
 msgid "Base image"
-msgstr "Imagen Base"
+msgstr "Imagen base"
 
 msgid ""
 "Be very careful not to passthrough a device being used by the host operating"
@@ -312,61 +334,61 @@ msgid ""
 "change between reboots.<br/>It is recommended to use /dev/disk/by-id device "
 "names."
 msgstr ""
-"¡Tenga mucho cuidado de no hacer passthrought de un dispositivo utilizado "
-"por el sistema operativo host! <br/>Se sabe que el uso de /dev/sd* es menos "
-"confiable porque puede cambiar entre reinicios. <br/>Se recomienda usar "
-"nombres de dispositivo /dev/disk/by-id ."
+"¡Tenga mucho cuidado de no hacer passthrough de un dispositivo que esté "
+"siendo utilizado por el sistema operativo del host!<br/>Se sabe que usar "
+"/dev/sd* es menos fiable porque puede cambiar entre reinicios.<br/>Se "
+"recomienda utilizar nombres de dispositivo /dev/disk/by-id."
 
 msgid "Boot"
-msgstr ""
+msgstr "Arranque"
 
 msgid "Boot device '%s' not found in VM."
-msgstr ""
+msgstr "No se encontró el dispositivo de arranque '%s' en la máquina virtual."
 
 msgid "Boot order"
-msgstr ""
+msgstr "Orden de arranque"
 
 msgid "Boot order."
-msgstr ""
+msgstr "Orden de arranque."
 
 msgid "Bridge"
-msgstr ""
+msgstr "Puente"
 
 msgid "Bridge Model"
-msgstr ""
+msgstr "Modelo de puente"
 
 msgid "Bridge network has been added."
-msgstr ""
+msgstr "Se ha añadido la red puente."
 
 msgid "Bus"
 msgstr "Bus"
 
 msgid "CD-ROM"
-msgstr ""
+msgstr "CD-ROM"
 
 msgid "CPU"
 msgstr "CPU"
 
 msgid "CPU %"
-msgstr ""
+msgstr "% de CPU"
 
 msgid "CPU count has been changed."
-msgstr "Cambiado el número de CPUs."
+msgstr "Se ha cambiado el número de CPU."
 
 msgid "CPU migratable"
-msgstr ""
+msgstr "CPU migrable"
 
 msgid "CPU migratable has been changed."
-msgstr ""
+msgstr "Se ha cambiado el estado migrable de la CPU."
 
 msgid "CPUs"
-msgstr "CPUs"
+msgstr "CPU"
 
 msgid "Call"
 msgstr "Llamada"
 
 msgid "Cannot remove / from a container."
-msgstr "No se puede eliminar / del contenedor."
+msgstr "No se puede eliminar / de un contenedor."
 
 msgid "Cannot use / for mount point."
 msgstr "No se puede usar / como punto de montaje."
@@ -375,77 +397,84 @@ msgid "Capacity"
 msgstr "Capacidad"
 
 msgid "Certain date"
-msgstr ""
+msgstr "Fecha determinada"
 
 msgid "Chain"
-msgstr ""
+msgstr "Cadena"
 
 msgid "Change"
-msgstr ""
+msgstr "Cambiar"
 
 msgid "Change CPU migratable"
-msgstr ""
+msgstr "Cambiar CPU migrable"
 
 msgid "Change disc"
-msgstr "Cambiar Disco"
+msgstr "Cambiar disco óptico"
 
 msgid "Change memory"
 msgstr "Cambiar memoria"
 
 msgid "Change optical disc ..."
-msgstr ""
+msgstr "Cambiar disco óptico ..."
 
 msgid "Change vCPU"
 msgstr "Cambiar vCPU"
 
 msgid "Changing CPU migratable ..."
-msgstr ""
+msgstr "Cambiando CPU migrable ..."
 
 msgid "Changing memory amount ..."
-msgstr "Cambiando la cantidad de RAM ..."
+msgstr "Cambiando cantidad de memoria ..."
 
 msgid "Changing number of CPUs ..."
-msgstr "Cambiando el número de CPUs ..."
+msgstr "Cambiando el número de CPU ..."
 
 msgid "Changing optical disc ..."
-msgstr "Cambiando CD-ROM ..."
+msgstr "Cambiando disco óptico ..."
 
 msgid "Check"
-msgstr "comprobar"
+msgstr "Comprobar"
 
 msgid "Check downloads.ipfire.org for the latest core update number."
 msgstr ""
+"Consulte downloads.ipfire.org para obtener el último número de Core Update."
 
 msgid ""
 "Check github.com/home-assistant/operating-system/releases for the latest "
 "version."
 msgstr ""
+"Consulte github.com/home-assistant/operating-system/releases para obtener la"
+" última versión."
 
 msgid "Check github.com/siderolabs/talos/releases for the latest version."
 msgstr ""
+"Consulte github.com/siderolabs/talos/releases para obtener la última "
+"versión."
 
 msgid ""
 "Check sourceforge.net/projects/openmediavault/files/iso/ for the latest "
 "version."
 msgstr ""
+"Consulte sourceforge.net/projects/openmediavault/files/iso/ para obtener la "
+"última versión."
 
 msgid "Check volume ..."
-msgstr "Revisar volumen ..."
+msgstr "Comprobar volumen ..."
 
 msgid "Checksum"
-msgstr ""
+msgstr "Suma de comprobación"
 
 msgid "Clear monitor database"
-msgstr "Limpiar base de datos de monitorización"
+msgstr "Borrar base de datos de monitorización"
 
 msgid "Clearing monitor database ..."
-msgstr "Limpiando base de datos de monitorización ..."
+msgstr "Borrando base de datos de monitorización ..."
 
 msgid "Clone"
 msgstr "Clonar"
 
 msgid "Clone VM"
-msgstr ""
+msgstr "Clonar máquina virtual"
 
 msgid "Clone name"
 msgstr "Nombre del clon"
@@ -454,22 +483,24 @@ msgid "Cloning ..."
 msgstr "Clonando ..."
 
 msgid "Cloning complete."
-msgstr "Clonado completo"
+msgstr "Clonación completada."
 
 msgid "Collect host and VM/LXC metrics for the Monitor tab and dashboard."
 msgstr ""
+"Recopila métricas del host y de VM/LXC para la pestaña Monitorizar y el "
+"panel de control."
 
 msgid "Collection interval (seconds)"
-msgstr ""
+msgstr "Intervalo de recopilación (segundos)"
 
 msgid "Comment"
-msgstr ""
+msgstr "Comentario"
 
 msgid "Component"
 msgstr "Componente"
 
 msgid "Compress"
-msgstr ""
+msgstr "Comprimir"
 
 msgid "Compression"
 msgstr "Compresión"
@@ -478,73 +509,73 @@ msgid "Console"
 msgstr "Consola"
 
 msgid "Console idle timeout (minutes)"
-msgstr ""
+msgstr "Tiempo de espera de inactividad de la consola (minutos)"
 
 msgid "Consoles"
-msgstr ""
+msgstr "Consolas"
 
 msgid "Consoles have been started."
-msgstr "Consolas inicializadas."
+msgstr "Se han iniciado las consolas."
 
 msgid "Consoles have been stopped."
-msgstr "Consolas detenidas."
+msgstr "Se han detenido las consolas."
 
 msgid "Convert to qcow2"
-msgstr "convertir a qcow2"
+msgstr "Convertir a qcow2"
 
 msgid "Convert to raw"
-msgstr "convertir a raw"
+msgstr "Convertir a raw"
 
 msgid "Converting to qcow2 ..."
-msgstr "Convertir a qcow2 ..."
+msgstr "Convirtiendo a qcow2 ..."
 
 msgid "Converting to raw ..."
-msgstr "Convertir a raw ..."
+msgstr "Convirtiendo a raw ..."
 
 msgid "Core Update"
-msgstr ""
+msgstr "Core Update"
 
 msgid "Create"
 msgstr "Crear"
 
 msgid "Create (named)"
-msgstr ""
+msgstr "Crear (con nombre)"
 
 msgid "Create LXC"
-msgstr "Crear LCX"
+msgstr "Crear LXC"
 
 msgid "Create Linked Clone VM"
-msgstr ""
+msgstr "Crear clon enlazado de máquina virtual"
 
 msgid "Create VM"
-msgstr "Crear VM"
+msgstr "Crear máquina virtual"
 
 msgid "Create backing file"
 msgstr "Crear archivo de respaldo"
 
 msgid "Create backing file ..."
-msgstr ""
+msgstr "Crear archivo de respaldo ..."
 
 msgid "Create snapshot"
-msgstr ""
+msgstr "Crear instantánea"
 
 msgid "Created LXC."
-msgstr "LCX Creado."
+msgstr "LXC creado."
 
 msgid "Created VM."
-msgstr "VM Creada."
+msgstr "Máquina virtual creada."
 
 msgid "Created scheduled job."
 msgstr "Trabajo programado creado."
 
 msgid "Creating backing file ..."
-msgstr ""
+msgstr "Creando archivo de respaldo ..."
 
 msgid "Creating linked clone ..."
-msgstr "Creando un clon enlazado ..."
+msgstr "Creando clon enlazado ..."
 
 msgid "Creating snapshot ..."
-msgstr "Creando una instantánea ..."
+msgstr "Creando instantánea ..."
 
 msgid "Creating volume ..."
 msgstr "Creando volumen ..."
@@ -568,7 +599,7 @@ msgid "DHCP starting address"
 msgstr "Dirección inicial DHCP"
 
 msgid "Daily"
-msgstr ""
+msgstr "Diario"
 
 msgid "Database path"
 msgstr "Ruta de la base de datos"
@@ -580,52 +611,52 @@ msgid "Date"
 msgstr "Fecha"
 
 msgid "Date & Time"
-msgstr "Fecha / Hora"
+msgstr "Fecha y hora"
 
 msgid "Day of month"
-msgstr ""
+msgstr "Día del mes"
 
 msgid "Day of week"
-msgstr ""
+msgstr "Día de la semana"
 
 msgid "December"
-msgstr ""
+msgstr "Diciembre"
 
 msgid "Delete"
-msgstr "Borrar"
+msgstr "Eliminar"
 
 msgid "Delete + storage"
-msgstr "Borrado + almacenamiento"
+msgstr "Eliminar + almacenamiento"
 
 msgid "Delete All"
-msgstr "Borrar todo"
+msgstr "Eliminar todo"
 
 msgid "Delete from monitor database"
-msgstr ""
+msgstr "Eliminar de la base de datos de monitorización"
 
 msgid "Delete snapshot"
-msgstr ""
+msgstr "Eliminar instantánea"
 
 msgid "Deleted."
-msgstr "Borrado."
+msgstr "Eliminado."
 
 msgid "Deleting ..."
-msgstr "Borrando ..."
+msgstr "Eliminando ..."
 
 msgid "Deleting VM from monitor database ..."
-msgstr ""
+msgstr "Eliminando máquina virtual de la base de datos de monitorización ..."
 
 msgid "Deleting a network ..."
-msgstr "Borrando una red ..."
+msgstr "Eliminando una red ..."
 
 msgid "Deleting a pool ..."
-msgstr "Borrando un pool ..."
+msgstr "Eliminando un pool ..."
 
 msgid "Deleting all snapshots ..."
-msgstr "Borrando todos los snapshots ..."
+msgstr "Eliminando todas las instantáneas ..."
 
 msgid "Deleting snapshot ..."
-msgstr "Borrando una instantánea ..."
+msgstr "Eliminando instantánea ..."
 
 msgid "Details"
 msgstr "Detalles"
@@ -636,15 +667,20 @@ msgid ""
 "disks; falls back to a full backup otherwise. Compression and same format "
 "options are ignored."
 msgstr ""
+"Copias de seguridad diferenciales/incrementales mediante puntos de control "
+"de libvirt. Solo se copian los bloques modificados, lo que es mucho más "
+"rápido. Requiere una máquina virtual en ejecución con discos qcow2; de lo "
+"contrario, se recurre a una copia de seguridad completa. Se omiten las "
+"opciones de compresión y mismo formato."
 
 msgid "Direct link to the .iso file."
-msgstr ""
+msgstr "Enlace directo al archivo .iso."
 
 msgid "Directory"
 msgstr "Directorio"
 
 msgid "Directory is not empty!"
-msgstr "El directorio no está vacío!"
+msgstr "¡El directorio no está vacío!"
 
 msgid "Directory permissions have been fixed."
 msgstr "Los permisos del directorio han sido corregidos."
@@ -653,49 +689,61 @@ msgid "Disable"
 msgstr "Deshabilitar"
 
 msgid "Disabling autostart ..."
-msgstr "Deshabilitando el autoarranque ..."
+msgstr "Deshabilitando el inicio automático ..."
 
 msgid "Disk"
 msgstr "Disco"
 
 msgid "Disk (GB)"
-msgstr ""
+msgstr "Disco (GB)"
 
 msgid "Disk Read"
-msgstr "Lectura de Disco"
+msgstr "Lectura de disco"
 
 msgid "Disk Write"
-msgstr "Escritura de Disco"
+msgstr "Escritura de disco"
 
 msgid "Disk has been added."
-msgstr "El disco se ha añadido."
+msgstr "Se ha añadido el disco."
 
 msgid "Disk has been removed."
-msgstr "Disco eliminado"
+msgstr "Se ha eliminado el disco."
 
 msgid "Disk info"
-msgstr "Información del Disco"
+msgstr "Información del disco"
 
 msgid "Disk list"
-msgstr "Lista de Discos"
+msgstr "Lista de discos"
 
 msgid "Disk stats"
-msgstr "Estadísticas del Disco"
+msgstr "Estadísticas del disco"
 
 msgid "Disk(s)"
 msgstr "Disco(s)"
 
-msgid "Dom stats"
+msgid ""
+"Displays the live CPU usage of the busiest running VM or LXC container."
 msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid ""
+"Displays the live network throughput of the busiest running VM or LXC "
+"container."
+msgstr ""
+
+msgid "Dom stats"
+msgstr "Estadísticas del dominio"
 
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
 
 msgid "Download ISO"
-msgstr ""
+msgstr "Descargar ISO"
 
 msgid "Download ISO ..."
-msgstr ""
+msgstr "Descargar ISO ..."
 
 msgid "Download virtio iso"
 msgstr "Descargar ISO virtio"
@@ -704,25 +752,35 @@ msgid "Download virtio iso ..."
 msgstr "Descargar ISO virtio ..."
 
 msgid "Downloading ISO ..."
-msgstr ""
+msgstr "Descargando ISO ..."
 
 msgid ""
 "Downloads and installs Home Assistant OS as a KVM virtual machine. The image"
 " is several hundred MB — installation may take a few minutes. The VM is "
 "started automatically when finished."
 msgstr ""
+"Descarga e instala Home Assistant OS como una máquina virtual KVM. La imagen"
+" ocupa varios cientos de MB — la instalación puede tardar unos minutos. La "
+"máquina virtual se inicia automáticamente al finalizar."
 
 msgid ""
 "Downloads the IPFire ISO and creates a VM ready for installation. Connect "
 "via VNC to complete setup. IPFire is a firewall distribution — consider "
 "adding a second NIC after creation for RED/GREEN separation."
 msgstr ""
+"Descarga la ISO de IPFire y crea una máquina virtual lista para su "
+"instalación. Conéctese mediante VNC para completar la configuración. IPFire "
+"es una distribución de cortafuegos — considere añadir una segunda NIC tras "
+"la creación para la separación RED/GREEN."
 
 msgid ""
 "Downloads the OpenMediaVault 8 ISO (based on Debian 13) and creates a VM "
 "ready for installation. Connect via VNC to complete setup. The ISO is "
 "several hundred MB."
 msgstr ""
+"Descarga la ISO de OpenMediaVault 8 (basada en Debian 13) y crea una máquina"
+" virtual lista para su instalación. Conéctese mediante VNC para completar la"
+" configuración. La ISO ocupa varios cientos de MB."
 
 msgid ""
 "Downloads the Talos Linux ISO (with the QEMU guest agent extension) from the"
@@ -730,14 +788,21 @@ msgid ""
 "talosctl from a workstation to apply a machine configuration and install "
 "Talos to the disk (/dev/vda)."
 msgstr ""
+"Descarga la ISO de Talos Linux (con la extensión QEMU guest agent) desde "
+"Talos Image Factory y crea una máquina virtual que arranca en modo de "
+"mantenimiento. Utilice talosctl desde una estación de trabajo para aplicar "
+"una configuración de máquina e instalar Talos en el disco (/dev/vda)."
 
 msgid ""
 "Downloads the latest Redox OS disk image for your architecture and imports "
 "it as a VM. The image is fetched automatically from static.redox-os.org."
 msgstr ""
+"Descarga la última imagen de disco de Redox OS para su arquitectura y la "
+"importa como una máquina virtual. La imagen se obtiene automáticamente desde"
+" static.redox-os.org."
 
 msgid "Driver"
-msgstr ""
+msgstr "Controlador"
 
 msgid "Edit"
 msgstr "Editar"
@@ -746,275 +811,280 @@ msgid "Edit Notes"
 msgstr "Editar notas"
 
 msgid "Edit VM xml"
-msgstr "Editar VM xml"
+msgstr "Editar XML de la máquina virtual"
 
 msgid "Edit VM xml."
-msgstr "Editar VM xml."
+msgstr "Editar XML de la máquina virtual."
 
 msgid "Edit XML"
 msgstr "Editar XML"
 
 msgid "Edit notes"
-msgstr ""
+msgstr "Editar notas"
 
 msgid "Edit scheduled job."
-msgstr "Editar trabajo programado"
+msgstr "Editar trabajo programado."
 
 msgid "Edit settings."
-msgstr "Editar opciones."
+msgstr "Editar ajustes."
 
 msgid "Eject"
-msgstr ""
+msgstr "Expulsar"
 
 msgid "Eject disc"
-msgstr "Expulsar disco"
+msgstr "Expulsar disco óptico"
 
 msgid "Eject optical disc ..."
-msgstr ""
+msgstr "Expulsar disco óptico ..."
 
 msgid "Ejecting optical disc ..."
-msgstr "Expulsando CD-ROM ..."
+msgstr "Expulsando disco óptico ..."
 
 msgid "Enable"
 msgstr "Habilitar"
 
 msgid "Enable monitoring service"
-msgstr "Activar servicio de monitorización"
+msgstr "Habilitar servicio de monitorización"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Habilitado"
 
 msgid "Enabling autostart ..."
-msgstr "Habilitando el autoarranque ..."
+msgstr "Habilitando el inicio automático ..."
 
 msgid "Every N day of month"
-msgstr ""
+msgstr "Cada N días del mes"
 
 msgid "Every N hour"
-msgstr ""
+msgstr "Cada N horas"
 
 msgid "Every N minute"
-msgstr ""
+msgstr "Cada N minutos"
 
 msgid "Execute backup using selected VM name and path ..."
-msgstr "Ejecutar el Backup usando el nombre y ruta de VM ..."
+msgstr ""
+"Ejecutar copia de seguridad utilizando el nombre y la ruta de la máquina "
+"virtual seleccionados ..."
 
 msgid "Execute backup with compression using selected VM name and path ..."
 msgstr ""
-"Ejecutar el backup con compresión usando el nombre y la ruta de VM ..."
+"Ejecutar copia de seguridad con compresión utilizando el nombre y la ruta de"
+" la máquina virtual seleccionados ..."
 
 msgid "Execute incremental backup using selected VM name and path ..."
 msgstr ""
+"Ejecutar copia de seguridad incremental utilizando el nombre y la ruta de la"
+" máquina virtual seleccionados ..."
 
 msgid "Execute scheduled job ..."
-msgstr "Ejecute el trabajo programado ..."
+msgstr "Ejecutar trabajo programado ..."
 
 msgid "Extend"
-msgstr "Extendido"
+msgstr "Ampliar"
 
 msgid "Extend volume ..."
-msgstr ""
+msgstr "Ampliar volumen ..."
 
 msgid "Extending volume ..."
-msgstr "Extendiendo el volumen ...."
+msgstr "Ampliando volumen ..."
 
 msgid "Extension"
-msgstr "Extension"
+msgstr "Extensión"
 
 msgid "Failed to "
-msgstr "Fallo el "
+msgstr "Error al"
 
 msgid "Failed to add PCI device."
-msgstr "Error al añadir dispositivo PCI"
+msgstr "Error al añadir el dispositivo PCI."
 
 msgid "Failed to add USB device."
-msgstr "Fallo el añadir dispositivo USB"
+msgstr "Error al añadir el dispositivo USB."
 
 msgid "Failed to add VNC device."
-msgstr "Falló el añadir dispositivo VNC"
+msgstr "Error al añadir el dispositivo VNC."
 
 msgid "Failed to add disk."
 msgstr "Error al añadir el disco."
 
 msgid "Failed to add filesystem passthrough."
-msgstr "Fallo el añadir un sistema de archivos passthrough."
+msgstr "Error al añadir el sistema de archivos passthrough."
 
 msgid "Failed to add host disk."
-msgstr "error al añadir disco del host."
+msgstr "Error al añadir el disco del host."
 
 msgid "Failed to add host optical."
-msgstr "Fallo al añadir CD al host"
+msgstr "Error al añadir la unidad óptica del host."
 
 msgid "Failed to add optical."
-msgstr "Falló el añadir dispositivo óptico (CD/DVD)"
+msgstr "Error al añadir el dispositivo óptico."
 
 msgid "Failed to add spice device."
-msgstr "Falló el añadir dispositivo spice"
+msgstr "Error al añadir el dispositivo spice."
 
 msgid "Failed to add spicevmc channel."
-msgstr "Falló el añadir canal SpiceVNC"
+msgstr "Error al añadir el canal spicevmc."
 
 msgid "Failed to apply new XML, and unable to restore backup :: "
 msgstr ""
-"Falló al aplicar el XML nuevo, y no es posible restaurar la copia de "
+"Error al aplicar el XML nuevo, y no es posible restaurar la copia de "
 "seguridad ::"
 
 msgid "Failed to configure shared memory for virtiofs."
-msgstr "Falló al configurar la memoria compartida para virtiofs."
+msgstr "Error al configurar la memoria compartida para virtiofs."
 
 msgid "Failed to create VM XML."
-msgstr "Falló al crear XML VM."
+msgstr "Error al crear el XML de la máquina virtual."
 
 msgid "Failed to create VM."
-msgstr "Falló al crear una VM."
+msgstr "Error al crear la máquina virtual."
 
 msgid "Failed to create new disk :: "
-msgstr "Falló el crear un  nuevo disco."
+msgstr "Error al crear el nuevo disco ::"
 
 msgid "Failed to delete VM."
-msgstr "Falló el borrar una VM."
+msgstr "Error al eliminar la máquina virtual."
 
 msgid "Failed to delete snapshot: "
-msgstr "Falló al borrar el snapshot:"
+msgstr "Error al eliminar la instantánea:"
 
 msgid "Failed to delete the snapshot!"
-msgstr "¡Falló al borrar el snapshot!"
+msgstr "¡Error al eliminar la instantánea!"
 
 msgid "Failed to detach PCI device from host."
-msgstr "Error al expulsar un dispositivo PCI del host."
+msgstr "Error al desconectar el dispositivo PCI del host."
 
 msgid "Failed to disable autostart."
-msgstr "Falló al desactivar el autoarranque."
+msgstr "Error al deshabilitar el inicio automático."
 
 msgid "Failed to download image."
-msgstr "Falló al descargar la imagen."
+msgstr "Error al descargar la imagen."
 
 msgid "Failed to enable autostart."
-msgstr "Falló al activar el autoarranque."
+msgstr "Error al habilitar el inicio automático."
 
 msgid "Failed to fix permissions on parent directory: %s"
-msgstr ""
+msgstr " Error al corregir los permisos del directorio principal: %s"
 
 msgid "Failed to fix pool permissions."
-msgstr "Falló al reparar los permisos del pool."
+msgstr "Error al corregir los permisos del pool."
 
 msgid "Failed to force stop VM."
-msgstr "Falló el paro forzado de la VM."
+msgstr "Error al forzar la detención de la máquina virtual."
 
 msgid "Failed to generate a disk name!"
-msgstr "¡Falló al generar un nombre de disco!"
+msgstr "¡Error al generar un nombre de disco!"
 
 msgid "Failed to pause VM."
-msgstr "Falló al pausar la VM."
+msgstr "Error al pausar la máquina virtual."
 
 msgid "Failed to power off VM."
-msgstr "Falló apagar la VM."
+msgstr "Error al apagar la máquina virtual."
 
 msgid "Failed to power on VM."
-msgstr "Falló al encender la VM."
+msgstr "Error al encender la máquina virtual."
 
 msgid "Failed to read the VM definition."
-msgstr ""
+msgstr "Error al leer la definición de la máquina virtual."
 
 msgid "Failed to reboot VM."
-msgstr "Falló al reiniciar la VM."
+msgstr "Error al reiniciar la máquina virtual."
 
 msgid "Failed to remove PCI device."
 msgstr "Error al eliminar el dispositivo PCI."
 
 msgid "Failed to remove USB device."
-msgstr "Falló el remover un dispositivo USB."
+msgstr "Error al eliminar el dispositivo USB."
 
 msgid "Failed to remove VNC device."
-msgstr "Falló el eliminar un dispositivo VNC"
+msgstr "Error al eliminar el dispositivo VNC."
 
 msgid "Failed to remove disk."
-msgstr "Falló el remover un disco."
+msgstr "Error al eliminar el disco."
 
 msgid "Failed to remove filesystem passthrough."
-msgstr "Fallo el remover un sistema de archivos passthrough."
+msgstr "Error al eliminar el sistema de archivos passthrough."
 
 msgid "Failed to remove network."
-msgstr "Falló el remover una red."
+msgstr "Error al eliminar la red."
 
 msgid "Failed to remove spice device."
-msgstr "Falló el eliminar un dispositivo spice."
+msgstr "Error al eliminar el dispositivo spice."
 
 msgid "Failed to remove spicevmc channel."
-msgstr "Falló el eliminar un canal SpiceVNC"
+msgstr "Error al eliminar el canal spicevmc."
 
 msgid "Failed to remove spicevmc redirdev."
-msgstr "Falló el eliminar un picevmc redirdev."
+msgstr "Error al eliminar el dispositivo redirdev spicevmc."
 
 msgid "Failed to reset VM."
-msgstr "Falló el reiniciar una VM."
+msgstr "Error al restablecer la máquina virtual."
 
 msgid "Failed to resize disk!"
-msgstr "Falló el redimensionar un disco!"
+msgstr "¡Error al redimensionar el disco!"
 
 msgid "Failed to resume VM."
-msgstr ""
+msgstr "Error al reanudar la máquina virtual."
 
 msgid "Failed to set change."
-msgstr "Falló aplicar el cambio."
+msgstr "Error al establecer el cambio."
 
 msgid "Failed to set maximum."
-msgstr "Falló usar el máximo."
+msgstr "Error al establecer el máximo."
 
 msgid "Failed to set pool autostart."
-msgstr "Error al habilitar el autoarranque del pool."
+msgstr "Error al establecer el inicio automático del pool."
 
 msgid "Failed to start consoles."
-msgstr ""
+msgstr "Error al iniciar las consolas."
 
 msgid "Failed to start pool."
-msgstr "Error al arrancar el pool."
+msgstr "Error al iniciar el pool."
 
 msgid "Failed to stop consoles."
-msgstr ""
+msgstr "Error al detener las consolas."
 
 msgid "Failed to stop pool."
-msgstr "Falló al parar el pool."
+msgstr "Error al detener el pool."
 
 msgid "February"
-msgstr ""
+msgstr "Febrero"
 
 msgid "File will be placed in same directory as the base image."
-msgstr "El archivo se colocará en el mismo directorio que la imagen de base."
+msgstr "El archivo se colocará en el mismo directorio que la imagen base."
 
 msgid "Filename"
-msgstr ""
+msgstr "Nombre de archivo"
 
 msgid "Filesystem"
-msgstr "Sistema de Archivos"
+msgstr "Sistema de archivos"
 
 msgid "Fix all permissions"
-msgstr "Reparar todos los permisos"
+msgstr "Corregir todos los permisos"
 
 msgid "Fix directory permissions"
-msgstr "Reparar permisos del directorio"
+msgstr "Corregir permisos del directorio"
 
 msgid "Fix parent dir permissions"
-msgstr "Reparar permisos del directorio padre"
+msgstr "Corregir permisos del directorio padre"
 
 msgid "Fix permissions"
-msgstr "Reparar permisos"
+msgstr "Corregir permisos"
 
 msgid "Fixing all permissions ..."
-msgstr "Reparando todos los permisos ..."
+msgstr "Corrigiendo todos los permisos ..."
 
 msgid "Fixing directory permissions ..."
-msgstr "Reparando permisos del directorio ..."
+msgstr "Corrigiendo permisos del directorio ..."
 
 msgid "Fixing parent directory permissions ..."
-msgstr "Reparando permisos del directorio padre ..."
+msgstr "Corrigiendo permisos del directorio padre ..."
 
 msgid ""
 "For description of each type and how to configure <a "
 "href='https://libvirt.org/storage.html' "
 "target='_blank'>libvirt.org/storage.html</a>"
 msgstr ""
-"Para descripción de cada tipo o como configurar <a "
+"Para obtener una descripción de cada tipo y cómo configurarlo, consulte <a "
 "href='https://libvirt.org/storage.html' "
 "target='_blank'>libvirt.org/storage.html</a>"
 
@@ -1025,34 +1095,34 @@ msgid "Force eject"
 msgstr "Forzar expulsión"
 
 msgid "Force image list refresh"
-msgstr "Refrescar el listado de imágenes."
+msgstr "Forzar actualización de la lista de imágenes"
 
 msgid "Forced down."
-msgstr "Forzar apagado."
+msgstr "Apagado forzado."
 
 msgid "Forcing down ..."
 msgstr "Forzando apagado ..."
 
 msgid "Format"
-msgstr "Formatear"
+msgstr "Formato"
 
 msgid "Forwarding"
-msgstr "Seguir"
+msgstr "Reenvío"
 
 msgid "Friday"
-msgstr ""
+msgstr "Viernes"
 
 msgid "Full Interval"
-msgstr ""
+msgstr "Intervalo completo"
 
 msgid "Full backup interval"
-msgstr ""
+msgstr "Intervalo de copia de seguridad completa"
 
 msgid "Gateway IP"
-msgstr "IP del Gateway"
+msgstr "IP de puerta de enlace"
 
 msgid "Gateway IP address"
-msgstr "IP del gateway"
+msgstr "Dirección IP de puerta de enlace"
 
 msgid "GiB"
 msgstr "GiB"
@@ -1061,48 +1131,54 @@ msgid "Gigabytes"
 msgstr "Gigabytes"
 
 msgid "HA OS Version"
-msgstr ""
+msgstr "Versión de HA OS"
 
 msgid "Hands guests directly onto an existing host bridge."
-msgstr ""
+msgstr "Conecta los invitados directamente a un puente existente del host."
 
 msgid "Hard disk"
-msgstr "Disco Duro"
+msgstr "Disco duro"
 
 msgid ""
 "Hide host CPU features that block live migration and snapshots of running "
 "VMs, such as invtsc. Leave off to pass every host CPU feature to the VM."
 msgstr ""
+"Oculta las características de la CPU del host que bloquean la migración en "
+"vivo y las instantáneas de las máquinas virtuales en ejecución, como invtsc."
+" Déjelo desactivado para pasar todas las características de la CPU del host "
+"a la máquina virtual."
 
 msgid "Host disk has been added."
 msgstr "El disco del host ha sido añadido."
 
 msgid "Host drive has been added."
-msgstr "El Disco de Host ha sido añadido."
+msgstr "La unidad del host ha sido añadida."
 
 msgid "Host name"
 msgstr "Nombre de host"
 
 msgid "Hour"
-msgstr ""
+msgstr "Hora"
 
 msgid "Hourly"
-msgstr ""
+msgstr "Cada hora"
 
 msgid "How long to keep 1-minute summary samples."
-msgstr ""
+msgstr "Cuánto tiempo conservar las muestras resumidas de 1 minuto."
 
 msgid "How long to keep 10-second raw samples."
-msgstr ""
+msgstr "Cuánto tiempo conservar las muestras sin procesar de 10 segundos."
 
 msgid "How often to collect metrics. Lower values increase CPU usage."
 msgstr ""
+"Con qué frecuencia recopilar métricas. Los valores más bajos aumentan el uso"
+" de la CPU."
 
 msgid "IP Range"
-msgstr "Rango IP"
+msgstr "Rango de IP"
 
 msgid "IPFire Version"
-msgstr ""
+msgstr "Versión de IPFire"
 
 msgid "ISOs"
 msgstr "ISOs"
@@ -1110,126 +1186,134 @@ msgstr "ISOs"
 msgid ""
 "If unchecked, LXC Container Initialization and Autoboot will be disabled."
 msgstr ""
-"Si no está marcado, la inicialización del contenedor LXC y el arranque "
-"automático se desactivarán"
+"Si no está marcado, se deshabilitarán la inicialización y el inicio "
+"automático de contenedores LXC."
 
 msgid "If unchecked, LXC network bridge will be disabled."
-msgstr "Si no está marcado, el puente de red LXC se desactivará."
+msgstr "Si no está marcado, se deshabilitará el puente de red LXC."
 
 msgid "Image"
 msgstr "Imagen"
 
 msgid "Incompatible cpu and architecture!"
-msgstr ""
+msgstr "¡CPU y arquitectura incompatibles!"
 
 msgid "Incremental"
-msgstr ""
+msgstr "Incremental"
 
 msgid "Incremental Backup"
-msgstr ""
+msgstr "Copia de seguridad incremental"
 
 msgid "Info"
-msgstr "Info"
+msgstr "Información"
 
 msgid "Install"
-msgstr ""
+msgstr "Instalar"
 
 msgid "Install Home Assistant OS"
-msgstr ""
+msgstr "Instalar Home Assistant OS"
 
 msgid "Install Home Assistant OS ..."
-msgstr ""
+msgstr "Instalar Home Assistant OS ..."
 
 msgid "Install IPFire"
-msgstr ""
+msgstr "Instalar IPFire"
 
 msgid "Install IPFire ..."
-msgstr ""
+msgstr "Instalar IPFire ..."
 
 msgid "Install OpenMediaVault 8"
-msgstr ""
+msgstr "Instalar OpenMediaVault 8"
 
 msgid "Install OpenMediaVault 8 ..."
-msgstr ""
+msgstr "Instalar OpenMediaVault 8 ..."
 
 msgid "Install Redox OS"
-msgstr ""
+msgstr "Instalar Redox OS"
 
 msgid "Install Redox OS ..."
-msgstr ""
+msgstr "Instalar Redox OS ..."
 
 msgid "Install Talos Linux"
-msgstr ""
+msgstr "Instalar Talos Linux"
 
 msgid "Install Talos Linux ..."
-msgstr ""
+msgstr "Instalar Talos Linux ..."
 
 msgid "Installing Home Assistant OS ..."
-msgstr ""
+msgstr "Instalando Home Assistant OS ..."
 
 msgid "Installing IPFire ..."
-msgstr ""
+msgstr "Instalando IPFire ..."
 
 msgid "Installing OpenMediaVault 8 ..."
-msgstr ""
+msgstr "Instalando OpenMediaVault 8 ..."
 
 msgid "Installing Redox OS ..."
-msgstr ""
+msgstr "Instalando Redox OS ..."
 
 msgid "Installing Talos Linux ..."
-msgstr ""
+msgstr "Instalando Talos Linux ..."
 
 msgid "Isolated"
-msgstr ""
+msgstr "Aislada"
 
 msgid ""
 "Isolated networks have no outbound forwarding; guests reach only the host "
 "and each other."
 msgstr ""
+"Las redes aisladas no tienen reenvío saliente; los invitados solo pueden "
+"comunicarse con el host y entre sí."
 
 msgid "January"
-msgstr ""
+msgstr "Enero"
 
 msgid "July"
-msgstr ""
+msgstr "Julio"
 
 msgid "June"
-msgstr ""
+msgstr "Junio"
 
 msgid "KVM"
 msgstr "KVM"
 
 msgid "KVM Backup"
-msgstr "Backup KMV"
+msgstr "Copia de seguridad de KVM"
 
 msgid "Keep"
-msgstr ""
+msgstr "Conservar"
 
 msgid "Keep Recent"
-msgstr "Mantener recientes"
+msgstr "Conservar recientes"
 
 msgid ""
 "Keep the most recent number of backups. 0 keeps all backups. In incremental "
 "mode this counts backup chains (a full plus its incrementals), not "
 "individual restore points, and an entire chain is removed at once."
 msgstr ""
+"Conserva el número más reciente de copias de seguridad. 0 conserva todas las"
+" copias de seguridad. En modo incremental, esto cuenta las cadenas de copias"
+" de seguridad (una completa más sus incrementales), no los puntos de "
+"restauración individuales, y se elimina una cadena completa de una vez."
 
 msgid "LXC"
 msgstr "LXC"
 
 msgid "LXC name"
-msgstr "Nombre LCX"
+msgstr "Nombre de LXC"
 
 msgid "Leave blank for random address."
-msgstr "Dejar en blanco para dirección aleatoria."
+msgstr "Déjelo en blanco para una dirección aleatoria."
 
 msgid "Leave blank to omit."
-msgstr ""
+msgstr "Déjelo en blanco para omitir."
 
 msgid ""
 "Leave blank to use the filename from the URL. The .iso extension is added "
 "automatically."
 msgstr ""
+"Déjelo en blanco para utilizar el nombre de archivo de la URL. La extensión "
+".iso se añade automáticamente."
 
 msgid "Linked Clone"
 msgstr "Clon enlazado"
@@ -1241,16 +1325,16 @@ msgid "Logical"
 msgstr "Lógico"
 
 msgid "Logical Size"
-msgstr ""
+msgstr "Tamaño lógico"
 
 msgid "MAC address"
 msgstr "Dirección MAC"
 
 msgid "March"
-msgstr ""
+msgstr "Marzo"
 
 msgid "May"
-msgstr ""
+msgstr "Mayo"
 
 msgid "Megabytes"
 msgstr "Megabytes"
@@ -1259,10 +1343,10 @@ msgid "Memory"
 msgstr "Memoria"
 
 msgid "Memory (MiB)"
-msgstr ""
+msgstr "Memoria (MiB)"
 
 msgid "Memory amount has been changed."
-msgstr "Cambiada la cantidad de RAM."
+msgstr "Se ha cambiado la cantidad de memoria."
 
 msgid "Message"
 msgstr "Mensaje"
@@ -1271,63 +1355,65 @@ msgid "MiB"
 msgstr "MiB"
 
 msgid "Minute"
-msgstr ""
+msgstr "Minuto"
 
 msgid "Mode"
-msgstr ""
+msgstr "Modo"
 
 msgid "Model"
 msgstr "Modelo"
 
 msgid "Monday"
-msgstr ""
+msgstr "Lunes"
 
 msgid "Monitor"
-msgstr ""
+msgstr "Monitorizar"
 
 msgid "Monitor database has been cleared."
-msgstr "La base de datos de monitorización ha sido limpiada."
+msgstr "Se ha borrado la base de datos de monitorización."
 
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Mensual"
 
 msgid "Mount point"
-msgstr ""
+msgstr "Punto de montaje"
 
 msgid "Mount tag"
-msgstr ""
+msgstr "Etiqueta de montaje"
 
 msgid "Move"
-msgstr ""
+msgstr "Mover"
 
 msgid "Move VM"
-msgstr ""
+msgstr "Mover máquina virtual"
 
 msgid "Move VM ..."
-msgstr ""
+msgstr "Mover máquina virtual ..."
 
 msgid ""
 "Must be exactly 16 hexadecimal digits (with optional 0x prefix) or left "
 "blank."
 msgstr ""
+"Debe tener exactamente 16 dígitos hexadecimales (con el prefijo opcional 0x)"
+" o dejarse en blanco."
 
 msgid "NAT"
-msgstr ""
+msgstr "NAT"
 
 msgid "Name"
 msgstr "Nombre"
 
 msgid "Net In"
-msgstr ""
+msgstr "Entrada de red"
 
 msgid "Net Out"
-msgstr ""
+msgstr "Salida de red"
 
 msgid "Net info"
-msgstr "Informe de Red"
+msgstr "Información de red"
 
 msgid "Network"
 msgstr "Red"
@@ -1336,19 +1422,19 @@ msgid "Network Filesystem"
 msgstr "Sistema de archivos de red"
 
 msgid "Network Name"
-msgstr "Nombre de Red"
+msgstr "Nombre de red"
 
 msgid "Network State"
-msgstr "Estado de la Red"
+msgstr "Estado de la red"
 
 msgid "Network Type"
-msgstr ""
+msgstr "Tipo de red"
 
 msgid "Network XML"
-msgstr ""
+msgstr "XML de red"
 
 msgid "Network adapter"
-msgstr ""
+msgstr "Adaptador de red"
 
 msgid "Network adapter has been added."
 msgstr "El adaptador de red ha sido añadido."
@@ -1363,112 +1449,114 @@ msgid "Network has been deleted."
 msgstr "La red ha sido eliminada."
 
 msgid "Network has been started."
-msgstr "La red ha sido inicializada."
+msgstr "La red ha sido iniciada."
 
 msgid "Network has been stopped."
 msgstr "La red ha sido detenida."
 
 msgid "Network interface info"
-msgstr "Información del interfaz de Red"
+msgstr "Información de la interfaz de red"
 
 msgid "Networks"
 msgstr "Redes"
 
 msgid "New name"
-msgstr "Nuevo Nombre"
+msgstr "Nuevo nombre"
 
 msgid "New pool"
-msgstr ""
+msgstr "Nuevo pool"
 
 msgid "No image - use existing image path"
-msgstr "Sin Imagen - Usar la ruta a la imagen existente."
+msgstr "Sin imagen: usar la ruta de la imagen existente"
 
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 msgid "Notes"
 msgstr "Notas"
 
 msgid "November"
-msgstr ""
+msgstr "Noviembre"
 
 msgid "OMV Version"
-msgstr ""
+msgstr "Versión de OMV"
 
 msgid "OS"
-msgstr "OS"
+msgstr "SO"
 
 msgid "October"
-msgstr ""
+msgstr "Octubre"
 
 msgid "Only send an email if the job exits with an error."
-msgstr ""
+msgstr "Enviar un correo electrónico solo si la tarea finaliza con un error."
 
 msgid "Open"
-msgstr ""
+msgstr "Abrir"
 
 msgid "Open full monitoring dashboard"
-msgstr "Abre panel completo de monitorización"
+msgstr "Abrir panel de control de monitorización completo"
 
 msgid "Optical"
-msgstr "Optical"
+msgstr "Óptica"
 
 msgid "Optical Drive"
-msgstr "Optical Drive"
+msgstr "Unidad óptica"
 
 msgid "Optical disc"
-msgstr ""
+msgstr "Disco óptico"
 
 msgid "Optical disc has been added."
-msgstr "El CD-ROM ha sido añadido."
+msgstr "El disco óptico ha sido añadido."
 
 msgid "Optical disc has been changed."
-msgstr "El CD ha sido cambiado."
+msgstr "El disco óptico ha sido cambiado."
 
 msgid "Optical disc has been ejected."
-msgstr "El CD ha sido expulsado."
+msgstr "El disco óptico ha sido expulsado."
 
 msgid "Optical disc has been removed."
-msgstr "El CD-ROM ha sido eliminado."
+msgstr "El disco óptico ha sido eliminado."
 
 msgid "Optical disk"
-msgstr ""
+msgstr "Disco óptico"
 
 msgid "Optical disk 2"
-msgstr ""
+msgstr "Disco óptico 2"
 
 msgid "Optical drive"
-msgstr ""
+msgstr "Unidad óptica"
 
 msgid "Optimize/Shrink"
-msgstr "Optimizar/Encoger"
+msgstr "Optimizar/Reducir"
 
 msgid "Optimizing/shrinking qcow2 ..."
-msgstr "Optimizando/encogiendo qcow2 ..."
+msgstr "Optimizando/reduciendo qcow2 ..."
 
 msgid ""
 "Optional. Choose pool to restore VM to a different location. Leave blank for"
 " original location."
 msgstr ""
-"Opcional. Elija el pool para restaurar la VM a una ubicación diferente. Deje"
-" en blanco para la ubicación original."
+"Opcional. Elija el pool para restaurar la máquina virtual en una ubicación "
+"diferente. Déjelo en blanco para la ubicación original."
 
 msgid ""
 "Optional. MD5, SHA1, SHA256, or SHA512 — auto-detected by length. File is "
 "deleted if verification fails."
 msgstr ""
+"Opcional. MD5, SHA1, SHA256 o SHA512 — detectado automáticamente por "
+"longitud. El archivo se elimina si falla la verificación."
 
 msgid "Other CPU"
 msgstr "Otra CPU"
 
 msgid "Overwrite if exists"
-msgstr ""
+msgstr "Sobrescribir si existe"
 
 msgid "PCI"
 msgstr "PCI"
 
 msgid "PCI device"
-msgstr ""
+msgstr "Dispositivo PCI"
 
 msgid "PCI device has been added."
 msgstr "El dispositivo PCI ha sido añadido."
@@ -1480,13 +1568,13 @@ msgid "Parent directory permissions have been fixed."
 msgstr "Los permisos del directorio padre han sido corregidos."
 
 msgid "Passing through PCI device ..."
-msgstr "Pasando a través del dispositivo PCI..."
+msgstr "Realizando passthrough del dispositivo PCI ..."
 
 msgid "Passthrough"
-msgstr ""
+msgstr "Passthrough"
 
 msgid "Passthrough Filesystem"
-msgstr "Sistema de Archivos Passthrough "
+msgstr "Sistema de archivos passthrough"
 
 msgid "Passthrough by address instead of using vendor and product IDs"
 msgstr ""
@@ -1496,12 +1584,14 @@ msgid ""
 "Passthrough dedicates the adapter to a single guest at a time; use Bridge to"
 " share it among several guests."
 msgstr ""
+"El modo passthrough dedica el adaptador a un único invitado a la vez; "
+"utilice Puente para compartirlo entre varios invitados."
 
 msgid "Passthrough filesystem has been added."
 msgstr "El sistema de archivos Passthrough ha sido añadido."
 
 msgid "Passthrough filesystem has been removed."
-msgstr "El sistema de archivos Passthrough ha sido eliminado."
+msgstr "El sistema de archivos passthrough ha sido eliminado."
 
 msgid "Path"
 msgstr "Ruta"
@@ -1510,11 +1600,11 @@ msgid ""
 "Path to the SQLite metrics database. Service will restart if this is "
 "changed."
 msgstr ""
-"Ruta a la base de datos SQLite de métricas. El servicio se reiniciará si "
-"este valor se cambia."
+"Ruta a la base de datos SQLite de métricas. El servicio se reiniciará si se "
+"cambia este valor."
 
 msgid "Pause"
-msgstr "Pausa"
+msgstr "Pausar"
 
 msgid "Paused."
 msgstr "Pausado."
@@ -1526,47 +1616,54 @@ msgid "Pool"
 msgstr "Pool"
 
 msgid "Pool has been added."
-msgstr "El Pool ha sido añadido."
+msgstr "El pool ha sido añadido."
 
 msgid "Pool has been deleted."
-msgstr "El Pool ha sido borrado."
+msgstr "El pool ha sido eliminado."
 
 msgid "Pool has been started."
-msgstr "El Pool ha sido inicializado."
+msgstr "El pool ha sido iniciado."
 
 msgid "Pool has been stopped."
-msgstr "El Pool ha sido detenido."
+msgstr "El pool ha sido detenido."
 
 msgid "Pools"
 msgstr "Pools"
 
 msgid "Power off"
-msgstr ""
+msgstr "Apagar"
 
 msgid "Power off before move"
-msgstr ""
+msgstr "Apagar antes de mover"
 
 msgid ""
 "Power off the VM before backup if powered on. Power on after backup is "
 "complete."
 msgstr ""
+"Apague la máquina virtual antes de la copia de seguridad si está encendida. "
+"Enciéndala una vez finalizada la copia de seguridad."
 
 msgid ""
 "Power off the VM before moving if it is running. The VM will be powered back"
 " on after the move is complete."
 msgstr ""
+"Apague la máquina virtual antes de moverla si está en ejecución. La máquina "
+"virtual se volverá a encender una vez finalizado el traslado."
 
 msgid "Private"
-msgstr ""
+msgstr "Privada"
 
 msgid "RAM"
-msgstr ""
+msgstr "RAM"
 
 msgid "Raw data retention (hours)"
-msgstr "Retención de datos en crudo (horas)"
+msgstr "Retención de datos sin procesar (horas)"
+
+msgid "Read"
+msgstr ""
 
 msgid "Reboot"
-msgstr "Reinicio"
+msgstr "Reiniciar"
 
 msgid "Rebooted."
 msgstr "Reiniciado."
@@ -1574,50 +1671,53 @@ msgstr "Reiniciado."
 msgid "Rebooting ..."
 msgstr "Reiniciando ..."
 
-msgid "Remove"
+msgid "Received"
 msgstr ""
+
+msgid "Remove"
+msgstr "Eliminar"
 
 msgid "Remove PCI"
 msgstr "Eliminar PCI"
 
 msgid "Remove PCI device ..."
-msgstr ""
+msgstr "Eliminar dispositivo PCI ..."
 
 msgid "Remove Spice"
-msgstr "Eliminar spice"
+msgstr "Eliminar Spice"
 
 msgid "Remove USB"
-msgstr "Quitar USB"
+msgstr "Eliminar USB"
 
 msgid "Remove USB device ..."
-msgstr ""
+msgstr "Eliminar dispositivo USB ..."
 
 msgid "Remove VNC"
 msgstr "Eliminar VNC"
 
 msgid "Remove disc"
-msgstr "Eliminar Disco"
+msgstr "Eliminar disco óptico"
 
 msgid "Remove disk"
-msgstr "Eliminar Disco"
+msgstr "Eliminar disco"
 
 msgid "Remove disk ..."
-msgstr ""
+msgstr "Eliminar disco ..."
 
 msgid "Remove network"
-msgstr "Eliminar Red"
+msgstr "Eliminar red"
 
 msgid "Remove network adapter ..."
-msgstr ""
+msgstr "Eliminar adaptador de red ..."
 
 msgid "Remove optical disc ..."
-msgstr ""
+msgstr "Eliminar disco óptico ..."
 
 msgid "Remove passthrough"
-msgstr "Remover passthrough"
+msgstr "Eliminar passthrough"
 
 msgid "Remove passthrough filesystem ..."
-msgstr ""
+msgstr "Eliminar sistema de archivos passthrough ..."
 
 msgid "Removing PCI device ..."
 msgstr "Eliminando dispositivo PCI ..."
@@ -1629,34 +1729,34 @@ msgid "Removing VNC viewer ..."
 msgstr "Eliminando visor VNC ..."
 
 msgid "Removing disk ..."
-msgstr "Eliminando Disco ..."
+msgstr "Eliminando disco ..."
 
 msgid "Removing network adapter ..."
-msgstr "Eliminando adaptador de Red ..."
+msgstr "Eliminando adaptador de red ..."
 
 msgid "Removing optical disc ..."
-msgstr "Eliminando CD-ROM ..."
+msgstr "Eliminando disco óptico ..."
 
 msgid "Removing passthrough filesystem ..."
-msgstr "Eliminando Sistema de archivos passthrough ..."
+msgstr "Eliminando sistema de archivos passthrough ..."
 
 msgid "Removing spice viewer ..."
 msgstr "Eliminando visor spice ..."
 
 msgid "Reset"
-msgstr "Reset"
+msgstr "Restablecer"
 
 msgid "Reset."
-msgstr "Reset."
+msgstr "Restablecido."
 
 msgid "Resetting ..."
-msgstr "Reseteando ..."
+msgstr "Restableciendo ..."
 
 msgid "Restore"
 msgstr "Restaurar"
 
 msgid "Restore VM ..."
-msgstr "Restaurar una VM..."
+msgstr "Restaurar máquina virtual ..."
 
 msgid "Resume"
 msgstr "Reanudar"
@@ -1671,42 +1771,45 @@ msgid "Revert"
 msgstr "Revertir"
 
 msgid "Revert to snapshot"
-msgstr ""
+msgstr "Revertir a la instantánea"
 
 msgid "Reverting to snapshot ..."
-msgstr "Volviendo a una instantánea ..."
+msgstr "Revirtiendo a la instantánea ..."
 
 msgid "Routed"
-msgstr ""
+msgstr "Enrutada"
 
 msgid "Run"
 msgstr "Ejecutar"
 
 msgid "Running"
-msgstr "Ejecutandose"
+msgstr "En ejecución"
 
 msgid "Same Format"
-msgstr "Mismo Formato."
+msgstr "Mismo formato"
 
 msgid "Same format"
-msgstr ""
+msgstr "Mismo formato"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 msgid "Save"
-msgstr ""
+msgstr "Guardar"
 
 msgid "Schedule"
-msgstr "Tarea programada"
+msgstr "Programación"
 
 msgid "Scheduling"
-msgstr ""
+msgstr "Programación"
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
 "fail to autostart because the underlying storage is not ready in time."
 msgstr ""
+"Segundos de espera antes de que se inicie libvirtd en el arranque. Utilícelo"
+" si los pools o las máquinas virtuales no se inician automáticamente porque "
+"el almacenamiento subyacente no está listo a tiempo."
 
 msgid "Secure boot"
 msgstr "Arranque seguro"
@@ -1717,30 +1820,38 @@ msgid ""
 "from disk and then CD-ROM. Changes take effect after the VM is shut down and"
 " started again."
 msgstr ""
+"Seleccione un adaptador de red para arrancar desde la red (PXE). Los "
+"dispositivos no seleccionados no se utilizan para el arranque. Si no se "
+"selecciona ningún dispositivo, la máquina virtual arranca desde el disco y "
+"luego desde el CD-ROM. Los cambios surten efecto después de apagar y volver "
+"a iniciar la máquina virtual."
 
 msgid "Select a snapshot ..."
-msgstr "Seleccionar una Instantánea ..."
+msgstr "Seleccione una instantánea ..."
 
 msgid "Send command output via email"
-msgstr ""
+msgstr "Enviar la salida del comando por correo electrónico"
 
 msgid "Send email on error only"
+msgstr "Enviar correo electrónico solo en caso de error"
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
-msgstr ""
+msgstr "Septiembre"
 
 msgid "Serial"
-msgstr ""
+msgstr "Serie"
 
 msgid "Settings"
-msgstr "Opciones"
+msgstr "Ajustes"
 
 msgid "Show advanced options"
 msgstr "Mostrar opciones avanzadas"
 
 msgid "Show boot menu"
-msgstr ""
+msgstr "Mostrar menú de arranque"
 
 msgid "Size"
 msgstr "Tamaño"
@@ -1752,13 +1863,13 @@ msgid "Snapshot has been created."
 msgstr "La instantánea ha sido creada."
 
 msgid "Snapshot has been deleted."
-msgstr "La instantánea ha sido borrada."
+msgstr "La instantánea ha sido eliminada."
 
 msgid "Snapshot has been reverted."
 msgstr "La instantánea ha sido revertida."
 
 msgid "Snapshot name"
-msgstr ""
+msgstr "Nombre de la instantánea"
 
 msgid "Snapshots"
 msgstr "Instantáneas "
@@ -1768,21 +1879,25 @@ msgid ""
 " VM '%s' and create the snapshot again to convert it automatically. This is "
 "only needed once."
 msgstr ""
+"Las instantáneas de las máquinas virtuales UEFI necesitan el firmware y la "
+"NVRAM en formato qcow2. Apague la máquina virtual '%s' y cree de nuevo la "
+"instantánea para convertirla automáticamente. Esto solo es necesario una "
+"vez."
 
 msgid "Source"
-msgstr ""
+msgstr "Origen"
 
 msgid "Source VM"
-msgstr "VM origen"
+msgstr "Máquina virtual de origen"
 
 msgid "Source path"
-msgstr "Ruta origen"
+msgstr "Ruta de origen"
 
 msgid "Spice"
 msgstr "Spice"
 
 msgid "Spice port"
-msgstr "Spice port"
+msgstr "Puerto Spice"
 
 msgid "Spice viewer has been added."
 msgstr "El visor Spice ha sido añadido."
@@ -1791,41 +1906,47 @@ msgid "Spice viewer has been removed."
 msgstr "El visor Spice ha sido eliminado."
 
 msgid "Start"
-msgstr "Inicio"
+msgstr "Iniciar"
 
 msgid ""
 "Start a new full backup every N backups to cap the incremental chain length."
 " 0 means only one full backup, then incrementals."
 msgstr ""
+"Inicia una nueva copia de seguridad completa cada N copias de seguridad para"
+" limitar la longitud de la cadena incremental. 0 significa una única copia "
+"de seguridad completa y, a continuación, incrementales."
 
 msgid "Start delay"
-msgstr ""
+msgstr "Retardo de inicio"
 
 msgid "Started."
-msgstr "Arrancado."
+msgstr "Iniciado."
 
 msgid "Starting ..."
-msgstr "Arrancando ..."
+msgstr "Iniciando ..."
 
 msgid "Starting a pool ..."
-msgstr "Inicializando el Pool ..."
+msgstr "Iniciando un pool ..."
 
 msgid "Starting consoles ..."
-msgstr "Inicializando consolas ..."
+msgstr "Iniciando consolas ..."
 
 msgid "Starting network ..."
-msgstr "Inicializando Red ..."
+msgstr "Iniciando red ..."
 
 msgid "State"
 msgstr "Estado"
 
 msgid "Stop"
-msgstr "Parar"
+msgstr "Detener"
 
 msgid ""
 "Stop a web console after it has had no viewer for this many minutes. 0 keeps"
 " consoles running until they are stopped or the VM stops."
 msgstr ""
+"Detiene una consola web después de haber estado sin ningún visor durante "
+"esta cantidad de minutos. 0 mantiene las consolas en ejecución hasta que se "
+"detienen o se detiene la máquina virtual."
 
 msgid "Stopped."
 msgstr "Detenido."
@@ -1834,83 +1955,93 @@ msgid "Stopping ..."
 msgstr "Deteniendo ..."
 
 msgid "Stopping a pool ..."
-msgstr "Deteniendo el Pool ..."
+msgstr "Deteniendo un pool ..."
 
 msgid "Stopping consoles ..."
-msgstr "Deteniendo la consola ..."
+msgstr "Deteniendo consolas ..."
 
 msgid "Stopping network ..."
-msgstr "Deteniendo la red ..."
+msgstr "Deteniendo red ..."
 
 msgid "Storage Pool"
-msgstr ""
+msgstr "Pool de almacenamiento"
 
 msgid "Storage Volume"
-msgstr "Volumen de Almacenamiento"
+msgstr "Volumen de almacenamiento"
 
 msgid "Subnet mask"
-msgstr "Mascara de Red"
+msgstr "Máscara de subred"
 
 msgid "Summary data retention (days)"
-msgstr "Resumen de retención de datos (días)"
+msgstr "Retención de datos resumidos (días)"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 msgid "Sync Backup List"
-msgstr ""
+msgstr "Sincronizar lista de copias de seguridad"
 
 msgid "Syncing backup list ..."
-msgstr ""
+msgstr "Sincronizando lista de copias de seguridad ..."
 
 msgid "TPM"
 msgstr "TPM"
 
 msgid "Talos Version"
-msgstr ""
+msgstr "Versión de Talos"
 
 msgid "Terabytes"
 msgstr "Terabytes"
 
 msgid "Terminal Link"
-msgstr ""
+msgstr "Enlace de terminal"
 
 msgid "The VM is not running or has no VNC or SPICE display."
 msgstr ""
+"La máquina virtual no está en ejecución o no tiene una pantalla VNC o SPICE."
 
 msgid ""
 "The migratable setting only applies to VMs with a host-passthrough CPU. VM "
 "'%s' does not use one."
 msgstr ""
+"El ajuste migrable solo se aplica a las máquinas virtuales con una CPU host-"
+"passthrough. La máquina virtual '%s' no utiliza ninguna."
 
 msgid ""
 "This disk is usually used for virtio-win.iso containing Windows virtio "
 "drivers. There is a button to download the virtio-win iso on the Pools tab."
 msgstr ""
+"Este disco se utiliza habitualmente para virtio-win.iso, que contiene los "
+"controladores virtio de Windows. Hay un botón para descargar la ISO virtio-"
+"win en la pestaña Pools."
 
 msgid ""
 "This reconciles the backup list against what actually exists on disk, "
 "removing entries left behind by prior retention pruning. A backup of the "
 "list file is kept as omv-backup-vm.list.bak. Continue?"
 msgstr ""
+"Esto concilia la lista de copias de seguridad con lo que realmente existe en"
+" el disco, eliminando las entradas dejadas por la depuración de retención "
+"anterior. Se conserva una copia de seguridad del archivo de lista como omv-"
+"backup-vm.list.bak. ¿Desea continuar?"
 
 msgid ""
 "This will run 'chmod o+x' on every parent directory of the pool path, "
 "allowing libvirt-qemu to traverse them. Existing permissions on those "
 "directories will be modified. Continue?"
 msgstr ""
-"Esto ejecutará 'chmod o+x' on cada directorio padre de la ruta del pool, "
-"permitiendo libvirt-qemu que los recorra. Los permisos existentes en esos "
-"directorios serán modificados.¿Continuar?"
+"Esto ejecutará 'chmod o+x' en cada directorio padre de la ruta del pool, "
+"permitiendo que libvirt-qemu los recorra. Se modificarán los permisos "
+"existentes en esos directorios. ¿Desea continuar?"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Jueves"
 
 msgid "Time of execution"
-msgstr ""
+msgstr "Hora de ejecución"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Martes"
 
 msgid "Type"
 msgstr "Tipo"
@@ -1919,13 +2050,13 @@ msgid "UEFI"
 msgstr "UEFI"
 
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 msgid "USB"
 msgstr "USB"
 
 msgid "USB device"
-msgstr ""
+msgstr "Dispositivo USB"
 
 msgid "USB device has been added."
 msgstr "El dispositivo USB ha sido añadido."
@@ -1937,81 +2068,85 @@ msgid "UUID"
 msgstr "UUID"
 
 msgid "Unable to add network adapter to VM"
-msgstr "Imposible añadir adaptador de red a la VM"
+msgstr "No se puede añadir el adaptador de red a la máquina virtual"
 
 msgid "Unable to backup existing XML for VM :: "
 msgstr ""
+"No se puede hacer una copia de seguridad del XML existente para la máquina "
+"virtual ::"
 
 msgid "Unable to change notes for VM."
-msgstr "No es posible cambiar la nota de la MV"
+msgstr "No se pueden cambiar las notas de la máquina virtual."
 
 msgid "Unable to convert NVRAM to qcow2"
-msgstr ""
+msgstr "No se puede convertir la NVRAM a qcow2"
 
 msgid "Unable to convert UEFI firmware to qcow2"
-msgstr ""
+msgstr "No se puede convertir el firmware UEFI a qcow2"
 
 msgid ""
 "Unable to convert the UEFI firmware of VM '%s' to qcow2: firmware image not "
 "found."
 msgstr ""
+"No se puede convertir el firmware UEFI de la máquina virtual '%s' a qcow2: "
+"no se encontró la imagen del firmware."
 
 msgid "Unable to create snapshot"
-msgstr ""
+msgstr "No se puede crear la instantánea"
 
 msgid "Unable to create volume - "
-msgstr "Incapaz de crear un volumen -"
+msgstr "No se puede crear el volumen -"
 
 msgid "Unable to define network"
-msgstr ""
+msgstr "No se puede definir la red"
 
 msgid "Unable to define storage pool"
-msgstr ""
+msgstr "No se puede definir el pool de almacenamiento"
 
 msgid "Unable to delete disk(s) from VM."
-msgstr ""
+msgstr "No se pueden eliminar el/los disco(s) de la máquina virtual."
 
 msgid "Unable to delete network"
-msgstr ""
+msgstr "No se puede eliminar la red"
 
 msgid "Unable to delete pool"
-msgstr ""
+msgstr "No se puede eliminar el pool"
 
 msgid "Unable to delete volume - "
-msgstr "Incapaz de de borrar un volumen -"
+msgstr "No se puede eliminar el volumen -"
 
 msgid "Unable to determine pool path."
-msgstr ""
+msgstr "No se puede determinar la ruta del pool."
 
 msgid "Unable to determine volume group for pool :: "
-msgstr ""
+msgstr "No se puede determinar el grupo de volúmenes para el pool ::"
 
 msgid "Unable to get network adapter type - "
-msgstr "No es posible usar ese tipo de adaptador -"
+msgstr "No se puede obtener el tipo de adaptador de red -"
 
 msgid "Unable to read XML of VM '%s'."
-msgstr ""
+msgstr "No se puede leer el XML de la máquina virtual '%s'."
 
 msgid "Unable to revert to snapshot"
-msgstr ""
+msgstr "No se puede revertir a la instantánea"
 
 msgid "Unable to set VM XML :: "
-msgstr "No es posible VM XML :: "
+msgstr "No se puede establecer el XML de la máquina virtual ::"
 
 msgid "Unable to set notes for VM."
-msgstr ""
+msgstr "No se pueden establecer las notas de la máquina virtual."
 
 msgid "Unable to start network"
-msgstr ""
+msgstr "No se puede iniciar la red"
 
 msgid "Unable to stop network"
-msgstr ""
+msgstr "No se puede detener la red"
 
 msgid "Unable to undefine VM :: "
-msgstr "No es posible indefinir VM :: "
+msgstr "No se puede anular la definición de la máquina virtual ::"
 
 msgid "Unable to update domain XML"
-msgstr ""
+msgstr "No se puede actualizar el XML del dominio"
 
 msgid "Unit"
 msgstr "Unidad"
@@ -2020,42 +2155,59 @@ msgid ""
 "Use same disk format as source.  Will use cp to backup disks.  Will ignore "
 "compression option if enabled"
 msgstr ""
+"Utiliza el mismo formato de disco que el origen. Utilizará cp para hacer "
+"copia de seguridad de los discos. Omitirá la opción de compresión si está "
+"habilitada"
 
 msgid "VEPA"
-msgstr ""
+msgstr "VEPA"
 
 msgid ""
 "VM '%s' cannot be snapshotted while running because its CPU exposes non-"
 "migratable features (host-passthrough with migratable=off). Power off the VM"
 " to take the snapshot, or turn on CPU migratable in the Advanced menu."
 msgstr ""
+"No se puede crear una instantánea de la máquina virtual '%s' mientras está "
+"en ejecución porque su CPU expone características no migrables (host-"
+"passthrough con migratable=off). Apague la máquina virtual para tomar la "
+"instantánea o active «CPU migrable» en el menú Avanzado."
+
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
 
 msgid "VM Name"
-msgstr "Nombre de la VM"
+msgstr "Nombre de la máquina virtual"
+
+msgid "VM Network Traffic"
+msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
-msgstr "¡La MV no tiene instalado el agente qemu!"
+msgstr "¡La máquina virtual no tiene instalado el agente invitado de QEMU!"
 
 msgid "VM has been deleted from monitor database."
 msgstr ""
+"La máquina virtual ha sido eliminada de la base de datos de monitorización."
 
 msgid "VM info"
-msgstr "VM info"
+msgstr "Información de la máquina virtual"
 
 msgid "VM is not running!"
-msgstr "¡ No está corriendo la MV!"
+msgstr "¡La máquina virtual no está en ejecución!"
 
 msgid "VM must be powered off before deleting disks."
-msgstr ""
+msgstr "La máquina virtual debe estar apagada antes de eliminar los discos."
 
 msgid "VM name"
-msgstr "Nombre de la VM"
+msgstr "Nombre de la máquina virtual"
 
 msgid "VM name for restored VM"
-msgstr "Nombre para la VM restaurada"
+msgstr "Nombre para la máquina virtual restaurada"
 
 msgid "VMs"
-msgstr "VMs"
+msgstr "Máquinas virtuales"
 
 msgid "VNC"
 msgstr "VNC"
@@ -2070,96 +2222,102 @@ msgid "VNC viewer has been removed."
 msgstr "El visor VNC ha sido eliminado."
 
 msgid "View XML"
-msgstr ""
+msgstr "Ver XML"
 
 msgid "Virtual Network"
-msgstr ""
+msgstr "Red virtual"
 
 msgid "Volume"
-msgstr ""
+msgstr "Volumen"
 
 msgid "Volume Count"
-msgstr "Recuento de Volumen"
+msgstr "Número de volúmenes"
 
 msgid "Volume check complete."
-msgstr ""
+msgstr "Comprobación del volumen completada."
 
 msgid "Volume group"
-msgstr "Grupo del Volumen"
+msgstr "Grupo de volúmenes"
 
 msgid "Volume has been converted to qcow2."
-msgstr ""
+msgstr "El volumen ha sido convertido a qcow2."
 
 msgid "Volume has been converted to raw."
-msgstr ""
+msgstr "El volumen ha sido convertido a raw."
 
 msgid "Volume has been created."
-msgstr ""
+msgstr "El volumen ha sido creado."
 
 msgid "Volume has been extended."
-msgstr ""
+msgstr "El volumen ha sido ampliado."
 
 msgid "Volume has been optimized."
-msgstr ""
+msgstr "El volumen ha sido optimizado."
 
 msgid "Volume info ..."
 msgstr "Información del volumen ..."
 
 msgid "Volumes"
-msgstr "Volumenes"
+msgstr "Volúmenes"
 
 msgid "WWN"
-msgstr ""
+msgstr "WWN"
 
 msgid ""
 "Warning! Address can change after VM reboot breaking the passthrough!<br "
 "/>Useful when the host system has two or more devices with duplicate vendor "
 "and product IDs."
 msgstr ""
-"¡Advertencia! La dirección puede cambiar después de que el reinicio de la VM"
-" rompa el passthrough!. <br />Es útil cuando el sistema host tiene dos o más"
-" dispositivos con ID de producto y proveedor duplicados."
+"¡Advertencia! La dirección puede cambiar tras reiniciar la máquina virtual, "
+"lo que interrumpiría el passthrough.<br />Resulta útil cuando el sistema "
+"anfitrión tiene dos o más dispositivos con ID de proveedor y producto "
+"duplicados."
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Miércoles"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Semanal"
 
 msgid "Will slow down backup significantly!"
-msgstr ""
+msgstr "¡Ralentizará significativamente la copia de seguridad!"
 
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
 "0x500152d00015b374). Leave blank to omit."
+msgstr ""
+"World Wide Name, exactamente 16 dígitos hexadecimales, opcionalmente con el "
+"prefijo 0x (p. ej., 0x500152d00015b374). Déjelo en blanco para omitir."
+
+msgid "Write"
 msgstr ""
 
 msgid "XML"
 msgstr "XML"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Anual"
 
 msgid "ZFS"
 msgstr "ZFS"
 
 msgid "^win.*$"
-msgstr ""
+msgstr "^win.*$"
 
 msgid "bridge"
-msgstr "Puente"
+msgstr "puente"
 
 msgid "disabled"
-msgstr ""
+msgstr "deshabilitado"
 
 msgid "e1000"
 msgstr "e1000"
 
 msgid "e1000e"
-msgstr ""
+msgstr "e1000e"
 
 msgid "empty"
-msgstr ""
+msgstr "vacío"
 
 msgid "iSCSI"
 msgstr "iSCSI"
@@ -2168,10 +2326,10 @@ msgid "ide"
 msgstr "ide"
 
 msgid "lxc service"
-msgstr "servicio LCX"
+msgstr "servicio lxc"
 
 msgid "lxc-net service"
-msgstr "Servicio LCX-Net"
+msgstr "servicio lxc-net"
 
 msgid "macvtap network has been added."
 msgstr "La red macvtap ha sido añadida."
@@ -2180,7 +2338,7 @@ msgid "ne2k_pci"
 msgstr "ne2k_pci"
 
 msgid "noVNC URL"
-msgstr "noVNC URL"
+msgstr "URL de noVNC"
 
 msgid "pcnet"
 msgstr "pcnet"
@@ -2201,7 +2359,7 @@ msgid "scsi"
 msgstr "scsi"
 
 msgid "spice-html5 URL"
-msgstr "spice-html5 URL"
+msgstr "URL de spice-html5"
 
 msgid "vCPU"
 msgstr "vCPU"
@@ -2213,10 +2371,10 @@ msgid "virtio"
 msgstr "virtio"
 
 msgid "virtiofs (VirtIO-FS)"
-msgstr ""
+msgstr "virtiofs (VirtIO-FS)"
 
 msgid "vmxnet3"
 msgstr "vmxnet3"
 
 msgid "zPool name"
-msgstr "zPool nombre"
+msgstr "Nombre de zPool"

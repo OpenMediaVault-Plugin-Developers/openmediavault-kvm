@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/sv/)\n"
@@ -697,6 +697,18 @@ msgstr "Diskstatistik"
 
 msgid "Disk(s)"
 msgstr "Disk(ar)"
+
+msgid ""
+"Displays the live CPU usage of the busiest running VM or LXC container."
+msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid ""
+"Displays the live network throughput of the busiest running VM or LXC "
+"container."
+msgstr ""
 
 msgid "Dom stats"
 msgstr "Domänstatistik"
@@ -1601,6 +1613,9 @@ msgstr "RAM"
 msgid "Raw data retention (hours)"
 msgstr "Lagringstid för rådata (timmar)"
 
+msgid "Read"
+msgstr ""
+
 msgid "Reboot"
 msgstr "Starta om"
 
@@ -1609,6 +1624,9 @@ msgstr "Omstartad."
 
 msgid "Rebooting ..."
 msgstr "Startar om…"
+
+msgid "Received"
+msgstr ""
 
 msgid "Remove"
 msgstr ""
@@ -1764,6 +1782,9 @@ msgid "Send command output via email"
 msgstr ""
 
 msgid "Send email on error only"
+msgstr ""
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
@@ -2072,8 +2093,17 @@ msgid ""
 " to take the snapshot, or turn on CPU migratable in the Advanced menu."
 msgstr ""
 
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
+
 msgid "VM Name"
 msgstr "VM-namn"
+
+msgid "VM Network Traffic"
+msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
 msgstr "QEMU-gästagenten är inte installerad i den virtuella maskinen!"
@@ -2177,6 +2207,9 @@ msgid ""
 msgstr ""
 "World Wide Name med exakt 16 hexadecimala siffror och valfritt 0x-prefix "
 "(t.ex. 0x500152d00015b374). Lämna tomt för att utelämna."
+
+msgid "Write"
+msgstr ""
 
 msgid "XML"
 msgstr "XML"

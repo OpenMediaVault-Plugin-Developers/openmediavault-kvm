@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -642,6 +642,15 @@ msgid "Disk stats"
 msgstr ""
 
 msgid "Disk(s)"
+msgstr ""
+
+msgid "Displays the live CPU usage of the busiest running VM or LXC container."
+msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid "Displays the live network throughput of the busiest running VM or LXC container."
 msgstr ""
 
 msgid "Dom stats"
@@ -1469,6 +1478,9 @@ msgstr ""
 msgid "Raw data retention (hours)"
 msgstr ""
 
+msgid "Read"
+msgstr ""
+
 msgid "Reboot"
 msgstr ""
 
@@ -1476,6 +1488,9 @@ msgid "Rebooted."
 msgstr ""
 
 msgid "Rebooting ..."
+msgstr ""
+
+msgid "Received"
 msgstr ""
 
 msgid "Remove"
@@ -1623,6 +1638,9 @@ msgid "Send command output via email"
 msgstr ""
 
 msgid "Send email on error only"
+msgstr ""
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
@@ -1901,7 +1919,16 @@ msgstr ""
 msgid "VM '%s' cannot be snapshotted while running because its CPU exposes non-migratable features (host-passthrough with migratable=off). Power off the VM to take the snapshot, or turn on CPU migratable in the Advanced menu."
 msgstr ""
 
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
+
 msgid "VM Name"
+msgstr ""
+
+msgid "VM Network Traffic"
 msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
@@ -1995,6 +2022,9 @@ msgid "Will slow down backup significantly!"
 msgstr ""
 
 msgid "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. 0x500152d00015b374). Leave blank to omit."
+msgstr ""
+
+msgid "Write"
 msgstr ""
 
 msgid "XML"

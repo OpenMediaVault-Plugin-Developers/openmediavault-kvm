@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Дмитрий <bardimnik@rambler.ru>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/ru/)\n"
@@ -47,18 +47,21 @@ msgid "4th boot device"
 msgstr "4-е загрузочное устройство"
 
 msgid "9p (VirtIO-9p)"
-msgstr ""
+msgstr "9p (VirtIO-9p)"
 
 msgid "A boot device can only be selected once."
 msgstr "Загрузочное устройство можно выбрать только один раз."
 
 msgid "A different name must be specified."
-msgstr ""
+msgstr "Необходимо указать другое имя."
 
 msgid ""
 "ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
 "follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
 msgstr ""
+"Только ARM: для ARM64 нет ISO OMV. Вместо этого установите VM с Debian 13 и "
+"следуйте инструкции из вики: wiki.omv-"
+"extras.org/doku.php?id=omv8:armbian_trixie_install"
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
@@ -83,7 +86,7 @@ msgid "Add PCI"
 msgstr "Добавить PCI"
 
 msgid "Add PCI device ..."
-msgstr ""
+msgstr "Добавить устройство PCI…"
 
 msgid "Add Spice"
 msgstr "Добавить Spice"
@@ -92,7 +95,7 @@ msgid "Add USB"
 msgstr "Добавить USB"
 
 msgid "Add USB device ..."
-msgstr ""
+msgstr "Добавить USB-устройство…"
 
 msgid "Add VNC"
 msgstr "Добавить VNC"
@@ -101,7 +104,7 @@ msgid "Add bridge network"
 msgstr "Добавить мостовую сеть"
 
 msgid "Add bridge network ..."
-msgstr ""
+msgstr "Добавить мостовую сеть…"
 
 msgid "Add disc"
 msgstr "Добавить оптический диск"
@@ -110,34 +113,34 @@ msgid "Add disk"
 msgstr "Добавить диск"
 
 msgid "Add disk ..."
-msgstr ""
+msgstr "Добавить диск…"
 
 msgid "Add host disk"
 msgstr "Добавить диск хоста"
 
 msgid "Add host disk ..."
-msgstr ""
+msgstr "Добавить диск хоста…"
 
 msgid "Add host drive"
 msgstr "Добавить привод хоста"
 
 msgid "Add host optical drive ..."
-msgstr ""
+msgstr "Добавить оптический привод хоста…"
 
 msgid "Add macvtap network"
 msgstr "Добавить сеть macvtap"
 
 msgid "Add macvtap network ..."
-msgstr ""
+msgstr "Добавить сеть macvtap…"
 
 msgid "Add network"
 msgstr "Добавить сеть"
 
 msgid "Add network ..."
-msgstr ""
+msgstr "Добавить сеть…"
 
 msgid "Add network adapter ..."
-msgstr ""
+msgstr "Добавить сетевой адаптер…"
 
 msgid "Add new"
 msgstr "Добавить новый"
@@ -152,19 +155,19 @@ msgid "Add new pool"
 msgstr "Добавить новый пул"
 
 msgid "Add new pool ..."
-msgstr ""
+msgstr "Добавить новый пул…"
 
 msgid "Add new volume ..."
-msgstr ""
+msgstr "Добавить новый том…"
 
 msgid "Add optical disc ..."
-msgstr ""
+msgstr "Добавить оптический диск…"
 
 msgid "Add passthrough"
 msgstr "Добавить проброс"
 
 msgid "Add passthrough filesystem ..."
-msgstr ""
+msgstr "Добавить проброс файловой системы…"
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "Добавить виртуальное устройство TPM 2.0"
@@ -227,18 +230,23 @@ msgid ""
 "An email message with the command output (if any produced) is send to the "
 "user who performs the job."
 msgstr ""
+"Пользователю, выполняющему задачу, отправляется электронное сообщение с "
+"выводом команды (если он был)."
 
 msgid "Appliances"
 msgstr "Готовые образы"
 
 msgid "April"
-msgstr ""
+msgstr "Апрель"
 
 msgid ""
 "Arbitrary string that is used inside the guest to identify the shared file "
 "system to be mounted. It does not have to correspond to the desired mount "
 "point in the guest."
 msgstr ""
+"Произвольная строка, используемая внутри гостевой системы для идентификации "
+"монтируемой общей файловой системы. Она не обязана совпадать с желаемой "
+"точкой монтирования в гостевой системе."
 
 msgid "Arch"
 msgstr "Архитектура"
@@ -276,13 +284,13 @@ msgid "Are you sure you want to delete?"
 msgstr "Вы уверены, что хотите удалить?"
 
 msgid "At reboot"
-msgstr ""
+msgstr "При перезагрузке"
 
 msgid "Audio"
 msgstr "Аудио"
 
 msgid "August"
-msgstr ""
+msgstr "Август"
 
 msgid "Auto-generate a unique name based on the VM name."
 msgstr "Автоматически создавать уникальное имя на основе имени VM."
@@ -383,13 +391,13 @@ msgid "Capacity"
 msgstr "Объём"
 
 msgid "Certain date"
-msgstr ""
+msgstr "Определённая дата"
 
 msgid "Chain"
 msgstr "Цепочка"
 
 msgid "Change"
-msgstr ""
+msgstr "Изменить"
 
 msgid "Change CPU migratable"
 msgstr "Изменить мигрируемый ЦП"
@@ -401,7 +409,7 @@ msgid "Change memory"
 msgstr "Изменить память"
 
 msgid "Change optical disc ..."
-msgstr ""
+msgstr "Заменить оптический диск…"
 
 msgid "Change vCPU"
 msgstr "Изменить виртуальный процессор"
@@ -457,7 +465,7 @@ msgid "Clone"
 msgstr "Клонирование"
 
 msgid "Clone VM"
-msgstr ""
+msgstr "Клонировать VM"
 
 msgid "Clone name"
 msgstr "Имя клона"
@@ -475,13 +483,13 @@ msgid "Collection interval (seconds)"
 msgstr "Интервал сбора (в секундах)"
 
 msgid "Comment"
-msgstr ""
+msgstr "Комментарий"
 
 msgid "Component"
 msgstr "Компонент"
 
 msgid "Compress"
-msgstr ""
+msgstr "Сжимать"
 
 msgid "Compression"
 msgstr "Сжатие"
@@ -526,7 +534,7 @@ msgid "Create LXC"
 msgstr "Создать LXC"
 
 msgid "Create Linked Clone VM"
-msgstr ""
+msgstr "Создать связанный клон VM"
 
 msgid "Create VM"
 msgstr "Создать VM"
@@ -535,10 +543,10 @@ msgid "Create backing file"
 msgstr "Создать базовый файл"
 
 msgid "Create backing file ..."
-msgstr ""
+msgstr "Создать базовый файл…"
 
 msgid "Create snapshot"
-msgstr ""
+msgstr "Создать снимок"
 
 msgid "Created LXC."
 msgstr "Создан LXC."
@@ -580,7 +588,7 @@ msgid "DHCP starting address"
 msgstr "Начальный адрес DHCP"
 
 msgid "Daily"
-msgstr ""
+msgstr "Ежедневно"
 
 msgid "Database path"
 msgstr "Путь к базе данных"
@@ -595,13 +603,13 @@ msgid "Date & Time"
 msgstr "Дата и время"
 
 msgid "Day of month"
-msgstr ""
+msgstr "День месяца"
 
 msgid "Day of week"
-msgstr ""
+msgstr "День недели"
 
 msgid "December"
-msgstr ""
+msgstr "Декабрь"
 
 msgid "Delete"
 msgstr "Удалить"
@@ -616,7 +624,7 @@ msgid "Delete from monitor database"
 msgstr "Удалить из базы данных мониторинга"
 
 msgid "Delete snapshot"
-msgstr ""
+msgstr "Удалить снимок"
 
 msgid "Deleted."
 msgstr "Удалено."
@@ -648,6 +656,11 @@ msgid ""
 "disks; falls back to a full backup otherwise. Compression and same format "
 "options are ignored."
 msgstr ""
+"Дифференциальное/инкрементальное резервное копирование с использованием "
+"контрольных точек libvirt. Копируются только изменённые блоки, что "
+"значительно быстрее. Требуется работающая VM с дисками qcow2; в противном "
+"случае выполняется полное резервное копирование. Параметры сжатия и того же "
+"формата игнорируются."
 
 msgid "Direct link to the .iso file."
 msgstr "Прямая ссылка на файл .iso."
@@ -696,6 +709,18 @@ msgstr "Статистика диска"
 
 msgid "Disk(s)"
 msgstr "Диск(и)"
+
+msgid ""
+"Displays the live CPU usage of the busiest running VM or LXC container."
+msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid ""
+"Displays the live network throughput of the busiest running VM or LXC "
+"container."
+msgstr ""
 
 msgid "Dom stats"
 msgstr "Статистика домена"
@@ -765,7 +790,7 @@ msgstr ""
 " его как VM. Образ автоматически берётся с static.redox-os.org."
 
 msgid "Driver"
-msgstr ""
+msgstr "Драйвер"
 
 msgid "Edit"
 msgstr "Изменить"
@@ -783,7 +808,7 @@ msgid "Edit XML"
 msgstr "Изменить XML-файл"
 
 msgid "Edit notes"
-msgstr ""
+msgstr "Изменить примечания"
 
 msgid "Edit scheduled job."
 msgstr "Изменение запланированного задания."
@@ -792,13 +817,13 @@ msgid "Edit settings."
 msgstr "Изменение настроек."
 
 msgid "Eject"
-msgstr ""
+msgstr "Извлечь"
 
 msgid "Eject disc"
 msgstr "Извлечь оптический диск"
 
 msgid "Eject optical disc ..."
-msgstr ""
+msgstr "Извлечь оптический диск…"
 
 msgid "Ejecting optical disc ..."
 msgstr "Извлечение оптического диска…"
@@ -810,19 +835,19 @@ msgid "Enable monitoring service"
 msgstr "Включить службу мониторинга"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Включено"
 
 msgid "Enabling autostart ..."
 msgstr "Включение автозапуска…"
 
 msgid "Every N day of month"
-msgstr ""
+msgstr "Каждый N-й день месяца"
 
 msgid "Every N hour"
-msgstr ""
+msgstr "Каждый N-й час"
 
 msgid "Every N minute"
-msgstr ""
+msgstr "Каждую N-ю минуту"
 
 msgid "Execute backup using selected VM name and path ..."
 msgstr ""
@@ -845,7 +870,7 @@ msgid "Extend"
 msgstr "Расширить"
 
 msgid "Extend volume ..."
-msgstr ""
+msgstr "Расширить том…"
 
 msgid "Extending volume ..."
 msgstr "Расширение тома…"
@@ -1009,7 +1034,7 @@ msgid "Failed to stop pool."
 msgstr "Не удалось остановить пул."
 
 msgid "February"
-msgstr ""
+msgstr "Февраль"
 
 msgid "File will be placed in same directory as the base image."
 msgstr "Файл будет размещён в том же каталоге, что и базовый образ."
@@ -1072,13 +1097,13 @@ msgid "Forwarding"
 msgstr "Перенаправление"
 
 msgid "Friday"
-msgstr ""
+msgstr "Пятница"
 
 msgid "Full Interval"
 msgstr "Интервал полных копий"
 
 msgid "Full backup interval"
-msgstr ""
+msgstr "Интервал полного резервного копирования"
 
 msgid "Gateway IP"
 msgstr "IP шлюза"
@@ -1119,10 +1144,10 @@ msgid "Host name"
 msgstr "Имя хоста"
 
 msgid "Hour"
-msgstr ""
+msgstr "Час"
 
 msgid "Hourly"
-msgstr ""
+msgstr "Ежечасно"
 
 msgid "How long to keep 1-minute summary samples."
 msgstr "Сколько хранить 1-минутные сводные выборки."
@@ -1226,13 +1251,13 @@ msgstr ""
 "только хост и друг друга."
 
 msgid "January"
-msgstr ""
+msgstr "Январь"
 
 msgid "July"
-msgstr ""
+msgstr "Июль"
 
 msgid "June"
-msgstr ""
+msgstr "Июнь"
 
 msgid "KVM"
 msgstr "KVM"
@@ -1241,7 +1266,7 @@ msgid "KVM Backup"
 msgstr "Резервное копирование KVM"
 
 msgid "Keep"
-msgstr ""
+msgstr "Хранить"
 
 msgid "Keep Recent"
 msgstr "Хранить последних"
@@ -1251,6 +1276,10 @@ msgid ""
 "mode this counts backup chains (a full plus its incrementals), not "
 "individual restore points, and an entire chain is removed at once."
 msgstr ""
+"Хранить указанное число последних резервных копий. 0 — хранить все копии. В "
+"инкрементальном режиме учитываются цепочки резервных копий (полная копия и "
+"её инкременты), а не отдельные точки восстановления, и вся цепочка удаляется"
+" сразу."
 
 msgid "LXC"
 msgstr "LXC"
@@ -1287,10 +1316,10 @@ msgid "MAC address"
 msgstr "MAC-адрес"
 
 msgid "March"
-msgstr ""
+msgstr "Март"
 
 msgid "May"
-msgstr ""
+msgstr "Май"
 
 msgid "Megabytes"
 msgstr "Мегабайты"
@@ -1311,7 +1340,7 @@ msgid "MiB"
 msgstr "МиБ"
 
 msgid "Minute"
-msgstr ""
+msgstr "Минута"
 
 msgid "Mode"
 msgstr "Режим"
@@ -1320,7 +1349,7 @@ msgid "Model"
 msgstr "Модель"
 
 msgid "Monday"
-msgstr ""
+msgstr "Понедельник"
 
 msgid "Monitor"
 msgstr "Монитор"
@@ -1329,22 +1358,22 @@ msgid "Monitor database has been cleared."
 msgstr "База данных мониторинга очищена."
 
 msgid "Month"
-msgstr ""
+msgstr "Месяц"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Ежемесячно"
 
 msgid "Mount point"
-msgstr ""
+msgstr "Точка монтирования"
 
 msgid "Mount tag"
-msgstr ""
+msgstr "Тег монтирования"
 
 msgid "Move"
 msgstr "Переместить"
 
 msgid "Move VM"
-msgstr ""
+msgstr "Переместить VM"
 
 msgid "Move VM ..."
 msgstr "Переместить VM…"
@@ -1390,7 +1419,7 @@ msgid "Network XML"
 msgstr "XML сети"
 
 msgid "Network adapter"
-msgstr ""
+msgstr "Сетевой адаптер"
 
 msgid "Network adapter has been added."
 msgstr "Сетевой адаптер добавлен."
@@ -1420,7 +1449,7 @@ msgid "New name"
 msgstr "Новое имя"
 
 msgid "New pool"
-msgstr ""
+msgstr "Новый пул"
 
 msgid "No image - use existing image path"
 msgstr "Нет образа — используйте путь к существующему образу"
@@ -1432,7 +1461,7 @@ msgid "Notes"
 msgstr "Заметки"
 
 msgid "November"
-msgstr ""
+msgstr "Ноябрь"
 
 msgid "OMV Version"
 msgstr "Версия OMV"
@@ -1441,10 +1470,10 @@ msgid "OS"
 msgstr "ОС"
 
 msgid "October"
-msgstr ""
+msgstr "Октябрь"
 
 msgid "Only send an email if the job exits with an error."
-msgstr ""
+msgstr "Отправлять письмо, только если задание завершилось с ошибкой."
 
 msgid "Open"
 msgstr "Открыть"
@@ -1459,7 +1488,7 @@ msgid "Optical Drive"
 msgstr "Оптический привод"
 
 msgid "Optical disc"
-msgstr ""
+msgstr "Оптический диск"
 
 msgid "Optical disc has been added."
 msgstr "Оптический диск добавлен."
@@ -1474,13 +1503,13 @@ msgid "Optical disc has been removed."
 msgstr "Оптический диск удалён."
 
 msgid "Optical disk"
-msgstr ""
+msgstr "Оптический диск"
 
 msgid "Optical disk 2"
-msgstr ""
+msgstr "Оптический диск 2"
 
 msgid "Optical drive"
-msgstr ""
+msgstr "Оптический привод"
 
 msgid "Optimize/Shrink"
 msgstr "Оптимизация/сжатие"
@@ -1512,7 +1541,7 @@ msgid "PCI"
 msgstr "PCI"
 
 msgid "PCI device"
-msgstr ""
+msgstr "Устройство PCI"
 
 msgid "PCI device has been added."
 msgstr "Устройство PCI добавлено."
@@ -1587,7 +1616,7 @@ msgid "Pools"
 msgstr "Пулы"
 
 msgid "Power off"
-msgstr ""
+msgstr "Выключить"
 
 msgid "Power off before move"
 msgstr "Выключить перед перемещением"
@@ -1596,6 +1625,8 @@ msgid ""
 "Power off the VM before backup if powered on. Power on after backup is "
 "complete."
 msgstr ""
+"Выключите VM перед резервным копированием, если она включена. После "
+"завершения резервного копирования включите её снова."
 
 msgid ""
 "Power off the VM before moving if it is running. The VM will be powered back"
@@ -1613,6 +1644,9 @@ msgstr "ОЗУ"
 msgid "Raw data retention (hours)"
 msgstr "Хранение сырых данных (в часах)"
 
+msgid "Read"
+msgstr ""
+
 msgid "Reboot"
 msgstr "Перезагрузить"
 
@@ -1622,14 +1656,17 @@ msgstr "Перезагружено."
 msgid "Rebooting ..."
 msgstr "Перезагрузка…"
 
-msgid "Remove"
+msgid "Received"
 msgstr ""
+
+msgid "Remove"
+msgstr "Удалить"
 
 msgid "Remove PCI"
 msgstr "Удалить PCI"
 
 msgid "Remove PCI device ..."
-msgstr ""
+msgstr "Удалить устройство PCI…"
 
 msgid "Remove Spice"
 msgstr "Удалить Spice"
@@ -1638,7 +1675,7 @@ msgid "Remove USB"
 msgstr "Удалить USB"
 
 msgid "Remove USB device ..."
-msgstr ""
+msgstr "Удалить USB-устройство…"
 
 msgid "Remove VNC"
 msgstr "Удалить VNC"
@@ -1650,22 +1687,22 @@ msgid "Remove disk"
 msgstr "Удалить диск"
 
 msgid "Remove disk ..."
-msgstr ""
+msgstr "Удалить диск…"
 
 msgid "Remove network"
 msgstr "Удалить сеть"
 
 msgid "Remove network adapter ..."
-msgstr ""
+msgstr "Удалить сетевой адаптер…"
 
 msgid "Remove optical disc ..."
-msgstr ""
+msgstr "Удалить оптический диск…"
 
 msgid "Remove passthrough"
 msgstr "Удалить проброс"
 
 msgid "Remove passthrough filesystem ..."
-msgstr ""
+msgstr "Удалить проброс файловой системы…"
 
 msgid "Removing PCI device ..."
 msgstr "Удаление устройства PCI…"
@@ -1719,7 +1756,7 @@ msgid "Revert"
 msgstr "Откатить"
 
 msgid "Revert to snapshot"
-msgstr ""
+msgstr "Откатить к снимку"
 
 msgid "Reverting to snapshot ..."
 msgstr "Откат к снимку…"
@@ -1737,19 +1774,19 @@ msgid "Same Format"
 msgstr "Тот же формат"
 
 msgid "Same format"
-msgstr ""
+msgstr "Тот же формат"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Суббота"
 
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 msgid "Schedule"
 msgstr "Расписание"
 
 msgid "Scheduling"
-msgstr ""
+msgstr "Планирование"
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
@@ -1776,13 +1813,16 @@ msgid "Select a snapshot ..."
 msgstr "Выберите снимок…"
 
 msgid "Send command output via email"
-msgstr ""
+msgstr "Отправлять вывод команды по электронной почте"
 
 msgid "Send email on error only"
+msgstr "Отправлять письмо только при ошибке"
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
-msgstr ""
+msgstr "Сентябрь"
 
 msgid "Serial"
 msgstr "Последовательный порт"
@@ -1827,7 +1867,7 @@ msgstr ""
 "нужно сделать только один раз."
 
 msgid "Source"
-msgstr ""
+msgstr "Источник"
 
 msgid "Source VM"
 msgstr "Исходная VM"
@@ -1854,6 +1894,9 @@ msgid ""
 "Start a new full backup every N backups to cap the incremental chain length."
 " 0 means only one full backup, then incrementals."
 msgstr ""
+"Создавать новую полную резервную копию каждые N резервных копий, чтобы "
+"ограничить длину инкрементальной цепочки. 0 — только одна полная копия, "
+"затем инкременты."
 
 msgid "Start delay"
 msgstr "Задержка запуска"
@@ -1914,7 +1957,7 @@ msgid "Summary data retention (days)"
 msgstr "Хранение сводных данных (в днях)"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Воскресенье"
 
 msgid "Sync Backup List"
 msgstr "Синхронизировать список резервных копий"
@@ -1948,6 +1991,9 @@ msgid ""
 "This disk is usually used for virtio-win.iso containing Windows virtio "
 "drivers. There is a button to download the virtio-win iso on the Pools tab."
 msgstr ""
+"Этот диск обычно используется для virtio-win.iso, содержащего драйверы "
+"virtio для Windows. На вкладке «Пулы» есть кнопка для скачивания ISO virtio-"
+"win."
 
 msgid ""
 "This reconciles the backup list against what actually exists on disk, "
@@ -1968,13 +2014,13 @@ msgstr ""
 "будут изменены. Продолжить?"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Четверг"
 
 msgid "Time of execution"
-msgstr ""
+msgstr "Время выполнения"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Вторник"
 
 msgid "Type"
 msgstr "Тип"
@@ -1989,7 +2035,7 @@ msgid "USB"
 msgstr "USB"
 
 msgid "USB device"
-msgstr ""
+msgstr "Устройство USB"
 
 msgid "USB device has been added."
 msgstr "Устройство USB добавлено."
@@ -2086,6 +2132,9 @@ msgid ""
 "Use same disk format as source.  Will use cp to backup disks.  Will ignore "
 "compression option if enabled"
 msgstr ""
+"Использовать тот же формат диска, что и у источника. Для резервного "
+"копирования дисков будет использоваться cp. Параметр сжатия, если включён, "
+"будет проигнорирован."
 
 msgid "VEPA"
 msgstr "VEPA"
@@ -2099,8 +2148,17 @@ msgstr ""
 "немигрируемые функции (host-passthrough с migratable=off). Выключите VM, "
 "чтобы сделать снимок, или включите «Мигрируемый ЦП» в меню «Дополнительно»."
 
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
+
 msgid "VM Name"
 msgstr "Имя VM"
+
+msgid "VM Network Traffic"
+msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
 msgstr "В VM не установлен qemu guest agent!"
@@ -2145,7 +2203,7 @@ msgid "Virtual Network"
 msgstr "Виртуальная сеть"
 
 msgid "Volume"
-msgstr ""
+msgstr "Том"
 
 msgid "Volume Count"
 msgstr "Количество томов"
@@ -2190,13 +2248,13 @@ msgstr ""
 "идентификаторами производителя и продукта."
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Среда"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Еженедельно"
 
 msgid "Will slow down backup significantly!"
-msgstr ""
+msgstr "Значительно замедлит резервное копирование!"
 
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
@@ -2205,11 +2263,14 @@ msgstr ""
 "WWN — ровно 16 шестнадцатеричных цифр, можно с префиксом 0x (например, "
 "0x500152d00015b374). Оставьте пустым, чтобы не задавать."
 
+msgid "Write"
+msgstr ""
+
 msgid "XML"
 msgstr "XML"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Ежегодно"
 
 msgid "ZFS"
 msgstr "ZFS"
@@ -2284,7 +2345,7 @@ msgid "virtio"
 msgstr "virtio"
 
 msgid "virtiofs (VirtIO-FS)"
-msgstr ""
+msgstr "virtiofs (VirtIO-FS)"
 
 msgid "vmxnet3"
 msgstr "vmxnet3"

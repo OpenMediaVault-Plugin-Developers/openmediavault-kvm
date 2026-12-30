@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-kvm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:52+0000\n"
+"POT-Creation-Date: 2026-12-30 11:59+0000\n"
 "PO-Revision-Date: 2021-02-27 15:05+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2026\n"
 "Language-Team: Dutch (https://app.transifex.com/openmediavault-plugin-developers/teams/1854/nl/)\n"
@@ -48,18 +48,21 @@ msgid "4th boot device"
 msgstr "4e opstartapparaat"
 
 msgid "9p (VirtIO-9p)"
-msgstr ""
+msgstr "9p (VirtIO-9p)"
 
 msgid "A boot device can only be selected once."
 msgstr "Een opstartapparaat kan slechts één keer worden geselecteerd."
 
 msgid "A different name must be specified."
-msgstr ""
+msgstr "Er moet een andere naam worden opgegeven."
 
 msgid ""
 "ARM only: No OMV ISO exists for ARM64. Instead, install a Debian 13 VM and "
 "follow the wiki: wiki.omv-extras.org/doku.php?id=omv8:armbian_trixie_install"
 msgstr ""
+"Alleen ARM: Er bestaat geen OMV ISO voor ARM64. Installeer in plaats daarvan"
+" een Debian 13 VM en volg de wiki: wiki.omv-"
+"extras.org/doku.php?id=omv8:armbian_trixie_install"
 
 msgid ""
 "ARM64 is not supported. Redox OS pre-built ARM64 images do not have a "
@@ -84,7 +87,7 @@ msgid "Add PCI"
 msgstr "PCI toevoegen"
 
 msgid "Add PCI device ..."
-msgstr ""
+msgstr "PCI-apparaat toevoegen…"
 
 msgid "Add Spice"
 msgstr "Spice toevoegen"
@@ -93,7 +96,7 @@ msgid "Add USB"
 msgstr "USB toevoegen"
 
 msgid "Add USB device ..."
-msgstr ""
+msgstr "USB-apparaat toevoegen…"
 
 msgid "Add VNC"
 msgstr "VNC toevoegen"
@@ -102,7 +105,7 @@ msgid "Add bridge network"
 msgstr "Bridge-netwerk toevoegen"
 
 msgid "Add bridge network ..."
-msgstr ""
+msgstr "Bridge-netwerk toevoegen…"
 
 msgid "Add disc"
 msgstr "Schijf toevoegen"
@@ -111,34 +114,34 @@ msgid "Add disk"
 msgstr "Schijf toevoegen"
 
 msgid "Add disk ..."
-msgstr ""
+msgstr "Schijf toevoegen…"
 
 msgid "Add host disk"
 msgstr "Hostschijf toevoegen"
 
 msgid "Add host disk ..."
-msgstr ""
+msgstr "Hostschijf toevoegen…"
 
 msgid "Add host drive"
 msgstr "Hoststation toevoegen"
 
 msgid "Add host optical drive ..."
-msgstr ""
+msgstr "Optisch hoststation toevoegen…"
 
 msgid "Add macvtap network"
 msgstr "Macvtap-netwerk toevoegen"
 
 msgid "Add macvtap network ..."
-msgstr ""
+msgstr "Macvtap-netwerk toevoegen…"
 
 msgid "Add network"
 msgstr "Netwerk toevoegen"
 
 msgid "Add network ..."
-msgstr ""
+msgstr "Netwerk toevoegen…"
 
 msgid "Add network adapter ..."
-msgstr ""
+msgstr "Netwerkadapter toevoegen…"
 
 msgid "Add new"
 msgstr "Nieuw toevoegen"
@@ -153,19 +156,19 @@ msgid "Add new pool"
 msgstr "Nieuwe pool toevoegen"
 
 msgid "Add new pool ..."
-msgstr ""
+msgstr "Nieuwe pool toevoegen…"
 
 msgid "Add new volume ..."
-msgstr ""
+msgstr "Nieuw volume toevoegen…"
 
 msgid "Add optical disc ..."
-msgstr ""
+msgstr "Optische schijf toevoegen…"
 
 msgid "Add passthrough"
 msgstr "Passthrough toevoegen"
 
 msgid "Add passthrough filesystem ..."
-msgstr ""
+msgstr "Passthrough-bestandssysteem toevoegen…"
 
 msgid "Add virtual TPM 2.0 device"
 msgstr "Virtueel TPM 2.0-apparaat toevoegen"
@@ -228,18 +231,23 @@ msgid ""
 "An email message with the command output (if any produced) is send to the "
 "user who performs the job."
 msgstr ""
+"Een e-mailbericht met de opdrachtuitvoer (indien geproduceerd) wordt "
+"verzonden naar de gebruiker die de taak uitvoert."
 
 msgid "Appliances"
 msgstr "Apparaten"
 
 msgid "April"
-msgstr ""
+msgstr "April"
 
 msgid ""
 "Arbitrary string that is used inside the guest to identify the shared file "
 "system to be mounted. It does not have to correspond to the desired mount "
 "point in the guest."
 msgstr ""
+"Willekeurige tekenreeks die in de gast wordt gebruikt om het te koppelen "
+"gedeelde bestandssysteem te identificeren. Het hoeft niet overeen te komen "
+"met het gewenste bevestigingspunt in de gast."
 
 msgid "Arch"
 msgstr "Arch"
@@ -278,13 +286,13 @@ msgid "Are you sure you want to delete?"
 msgstr "Weet u zeker dat u wilt verwijderen?"
 
 msgid "At reboot"
-msgstr ""
+msgstr "Bij opnieuw opstarten"
 
 msgid "Audio"
 msgstr "Audio"
 
 msgid "August"
-msgstr ""
+msgstr "Augustus"
 
 msgid "Auto-generate a unique name based on the VM name."
 msgstr "Automatisch een unieke naam genereren op basis van de VM-naam."
@@ -385,13 +393,13 @@ msgid "Capacity"
 msgstr "Capaciteit"
 
 msgid "Certain date"
-msgstr ""
+msgstr "Bepaalde datum"
 
 msgid "Chain"
 msgstr "Keten"
 
 msgid "Change"
-msgstr ""
+msgstr "Wijzigen"
 
 msgid "Change CPU migratable"
 msgstr "CPU migreerbaar aanpassen"
@@ -403,7 +411,7 @@ msgid "Change memory"
 msgstr "Geheugen wijzigen"
 
 msgid "Change optical disc ..."
-msgstr ""
+msgstr "Optische schijf wijzigen…"
 
 msgid "Change vCPU"
 msgstr "vCPU wijzigen"
@@ -418,7 +426,7 @@ msgid "Changing number of CPUs ..."
 msgstr "Aantal CPU's wijzigen…"
 
 msgid "Changing optical disc ..."
-msgstr "Optiche schijf wijzigen…"
+msgstr "Optische schijf wijzigen…"
 
 msgid "Check"
 msgstr "Controleren"
@@ -459,7 +467,7 @@ msgid "Clone"
 msgstr "Kloon"
 
 msgid "Clone VM"
-msgstr ""
+msgstr "VM klonen"
 
 msgid "Clone name"
 msgstr "Kloon-naam"
@@ -478,13 +486,13 @@ msgid "Collection interval (seconds)"
 msgstr "Verzamelinterval (seconden)"
 
 msgid "Comment"
-msgstr ""
+msgstr "Commentaar"
 
 msgid "Component"
 msgstr "Component"
 
 msgid "Compress"
-msgstr ""
+msgstr "Comprimeren"
 
 msgid "Compression"
 msgstr "Compressie"
@@ -529,7 +537,7 @@ msgid "Create LXC"
 msgstr "LXC aanmaken"
 
 msgid "Create Linked Clone VM"
-msgstr ""
+msgstr "Gelinkte kloon-VM aanmaken"
 
 msgid "Create VM"
 msgstr "VM aanmaken"
@@ -538,10 +546,10 @@ msgid "Create backing file"
 msgstr "Backing-bestand aanmaken"
 
 msgid "Create backing file ..."
-msgstr ""
+msgstr "Backing-bestand aanmaken…"
 
 msgid "Create snapshot"
-msgstr ""
+msgstr "Momentopname aanmaken"
 
 msgid "Created LXC."
 msgstr "LXC aangemaakt."
@@ -583,7 +591,7 @@ msgid "DHCP starting address"
 msgstr "DHCP startadres"
 
 msgid "Daily"
-msgstr ""
+msgstr "Dagelijks"
 
 msgid "Database path"
 msgstr "Databasepad"
@@ -598,13 +606,13 @@ msgid "Date & Time"
 msgstr "Datum & Tijd"
 
 msgid "Day of month"
-msgstr ""
+msgstr "Dag van maand"
 
 msgid "Day of week"
-msgstr ""
+msgstr "Dag van week"
 
 msgid "December"
-msgstr ""
+msgstr "December"
 
 msgid "Delete"
 msgstr "Verwijderen"
@@ -619,7 +627,7 @@ msgid "Delete from monitor database"
 msgstr "Verwijderen uit bewakingsdatabase"
 
 msgid "Delete snapshot"
-msgstr ""
+msgstr "Momentopname verwijderen"
 
 msgid "Deleted."
 msgstr "Verwijderd."
@@ -651,6 +659,10 @@ msgid ""
 "disks; falls back to a full backup otherwise. Compression and same format "
 "options are ignored."
 msgstr ""
+"Differentiële/incrementele back-ups met behulp van libvirt-controlepunten. "
+"Er worden alleen gewijzigde blokken gekopieerd, wat veel sneller gaat. "
+"Vereist een actieve VM met qcow2-schijven; valt anders terug naar een "
+"volledige back-up. Compressie en dezelfde formaatopties worden genegeerd."
 
 msgid "Direct link to the .iso file."
 msgstr "Directe link naar het .iso-bestand."
@@ -699,6 +711,18 @@ msgstr "Schifstats"
 
 msgid "Disk(s)"
 msgstr "Schijf/schijven"
+
+msgid ""
+"Displays the live CPU usage of the busiest running VM or LXC container."
+msgstr ""
+
+msgid "Displays the live disk throughput of the busiest running VM."
+msgstr ""
+
+msgid ""
+"Displays the live network throughput of the busiest running VM or LXC "
+"container."
+msgstr ""
 
 msgid "Dom stats"
 msgstr "Dom-stats"
@@ -769,7 +793,7 @@ msgstr ""
 "static.redox-os.org."
 
 msgid "Driver"
-msgstr ""
+msgstr "Stuurprogramma"
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -787,7 +811,7 @@ msgid "Edit XML"
 msgstr "XML bewerken"
 
 msgid "Edit notes"
-msgstr ""
+msgstr "Notities bewerken"
 
 msgid "Edit scheduled job."
 msgstr "Geplande taak bewerken."
@@ -796,13 +820,13 @@ msgid "Edit settings."
 msgstr "Instellingen bewerken."
 
 msgid "Eject"
-msgstr ""
+msgstr "Uitwerpen"
 
 msgid "Eject disc"
 msgstr "Schijf uitwerpen"
 
 msgid "Eject optical disc ..."
-msgstr ""
+msgstr "Optische schijf uitwerpen…"
 
 msgid "Ejecting optical disc ..."
 msgstr "Optische schijf uitwerpen…"
@@ -814,19 +838,19 @@ msgid "Enable monitoring service"
 msgstr "Bewakingsservice inschakelen"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ingeschakeld"
 
 msgid "Enabling autostart ..."
 msgstr "Autom. start inschakelen…"
 
 msgid "Every N day of month"
-msgstr ""
+msgstr "Elke N dagen van de maand"
 
 msgid "Every N hour"
-msgstr ""
+msgstr "Elke N uur"
 
 msgid "Every N minute"
-msgstr ""
+msgstr "Elke N minuten"
 
 msgid "Execute backup using selected VM name and path ..."
 msgstr "Back-up uitvoeren met behulp van de geselecteerde VM-naam en -pad…"
@@ -848,7 +872,7 @@ msgid "Extend"
 msgstr "Uitbreiden"
 
 msgid "Extend volume ..."
-msgstr ""
+msgstr "Volume uitbreiden…"
 
 msgid "Extending volume ..."
 msgstr "Volume uitbreiden…"
@@ -1011,7 +1035,7 @@ msgid "Failed to stop pool."
 msgstr "Pool stoppen is mislukt."
 
 msgid "February"
-msgstr ""
+msgstr "Februari"
 
 msgid "File will be placed in same directory as the base image."
 msgstr "Bestand wordt in dezelfde map geplaatst als de basis-image."
@@ -1074,13 +1098,13 @@ msgid "Forwarding"
 msgstr "Doorsturen"
 
 msgid "Friday"
-msgstr ""
+msgstr "Vrijdag"
 
 msgid "Full Interval"
 msgstr "Volledig interval"
 
 msgid "Full backup interval"
-msgstr ""
+msgstr "Volledige backup-interval"
 
 msgid "Gateway IP"
 msgstr "Gateway IP-adres"
@@ -1121,10 +1145,10 @@ msgid "Host name"
 msgstr "Hostnaam"
 
 msgid "Hour"
-msgstr ""
+msgstr "Uur"
 
 msgid "Hourly"
-msgstr ""
+msgstr "Uurlijks"
 
 msgid "How long to keep 1-minute summary samples."
 msgstr "Hoe lang 1-minuut samenvattingsmonsters bewaard moeten worden."
@@ -1229,13 +1253,13 @@ msgstr ""
 "alleen de host en elkaar."
 
 msgid "January"
-msgstr ""
+msgstr "Januari"
 
 msgid "July"
-msgstr ""
+msgstr "Juli"
 
 msgid "June"
-msgstr ""
+msgstr "Juni"
 
 msgid "KVM"
 msgstr "KVM"
@@ -1244,7 +1268,7 @@ msgid "KVM Backup"
 msgstr "KVM Backup"
 
 msgid "Keep"
-msgstr ""
+msgstr "Behouden"
 
 msgid "Keep Recent"
 msgstr "Recent behouden"
@@ -1254,6 +1278,10 @@ msgid ""
 "mode this counts backup chains (a full plus its incrementals), not "
 "individual restore points, and an entire chain is removed at once."
 msgstr ""
+"Het aantal te behouden recente back-ups. 0 behoudt alle back-ups. In de "
+"incrementele modus telt dit back-upketens (een volledige plus de "
+"incrementele ketens), geen individuele herstelpunten, en wordt een hele "
+"keten in één keer verwijderd."
 
 msgid "LXC"
 msgstr "LXC"
@@ -1290,10 +1318,10 @@ msgid "MAC address"
 msgstr "MAC-adres"
 
 msgid "March"
-msgstr ""
+msgstr "Maart"
 
 msgid "May"
-msgstr ""
+msgstr "Mei"
 
 msgid "Megabytes"
 msgstr "Megabytes"
@@ -1314,7 +1342,7 @@ msgid "MiB"
 msgstr "MiB"
 
 msgid "Minute"
-msgstr ""
+msgstr "Minuut"
 
 msgid "Mode"
 msgstr "Modus"
@@ -1323,7 +1351,7 @@ msgid "Model"
 msgstr "Model"
 
 msgid "Monday"
-msgstr ""
+msgstr "Maandag"
 
 msgid "Monitor"
 msgstr "Bewaking"
@@ -1332,22 +1360,22 @@ msgid "Monitor database has been cleared."
 msgstr "Bewakingsdatabase is gewist."
 
 msgid "Month"
-msgstr ""
+msgstr "Maand"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Maandelijks"
 
 msgid "Mount point"
-msgstr ""
+msgstr "Aankoppelpunt"
 
 msgid "Mount tag"
-msgstr ""
+msgstr "Aankoppelingslabel"
 
 msgid "Move"
 msgstr "Verplaatsen"
 
 msgid "Move VM"
-msgstr ""
+msgstr "VM verplaatsen"
 
 msgid "Move VM ..."
 msgstr "VM verplaatsen …"
@@ -1393,7 +1421,7 @@ msgid "Network XML"
 msgstr "Netwerk-XML"
 
 msgid "Network adapter"
-msgstr ""
+msgstr "Netwerkadapter"
 
 msgid "Network adapter has been added."
 msgstr "Netwerkadapter is toegevoegd."
@@ -1423,7 +1451,7 @@ msgid "New name"
 msgstr "Nieuwe naam"
 
 msgid "New pool"
-msgstr ""
+msgstr "Nieuwe pool"
 
 msgid "No image - use existing image path"
 msgstr "Geen image - bestaand image-pad gebruiken"
@@ -1435,7 +1463,7 @@ msgid "Notes"
 msgstr "Notities"
 
 msgid "November"
-msgstr ""
+msgstr "November"
 
 msgid "OMV Version"
 msgstr "OMV-version"
@@ -1444,10 +1472,10 @@ msgid "OS"
 msgstr "Besturingssysteem"
 
 msgid "October"
-msgstr ""
+msgstr "Oktober"
 
 msgid "Only send an email if the job exits with an error."
-msgstr ""
+msgstr "Stuur alleen een e-mail als de taak met een fout wordt afgesloten."
 
 msgid "Open"
 msgstr "Open"
@@ -1462,7 +1490,7 @@ msgid "Optical Drive"
 msgstr "Optische schijfstation"
 
 msgid "Optical disc"
-msgstr ""
+msgstr "Optische schijf"
 
 msgid "Optical disc has been added."
 msgstr "Optische schijf is toegevoegd."
@@ -1477,13 +1505,13 @@ msgid "Optical disc has been removed."
 msgstr "Optische schijf is verwijderd."
 
 msgid "Optical disk"
-msgstr ""
+msgstr "Optische schijf"
 
 msgid "Optical disk 2"
-msgstr ""
+msgstr "Optische schijf 2"
 
 msgid "Optical drive"
-msgstr ""
+msgstr "Optische schijfstation"
 
 msgid "Optimize/Shrink"
 msgstr "Optimaliseren/krimpen"
@@ -1515,7 +1543,7 @@ msgid "PCI"
 msgstr "PCI"
 
 msgid "PCI device"
-msgstr ""
+msgstr "PCI-apparaat"
 
 msgid "PCI device has been added."
 msgstr "PCI-apparaat is toegevoegd."
@@ -1591,7 +1619,7 @@ msgid "Pools"
 msgstr "Pools"
 
 msgid "Power off"
-msgstr ""
+msgstr "Uitschakelen"
 
 msgid "Power off before move"
 msgstr "Uitschakelen voor verplaatsen"
@@ -1600,6 +1628,8 @@ msgid ""
 "Power off the VM before backup if powered on. Power on after backup is "
 "complete."
 msgstr ""
+"Schakel de VM, als deze is ingeschakeld, vóór de back-up uit. Schakel hem in"
+" nadat de back-up is voltooid."
 
 msgid ""
 "Power off the VM before moving if it is running. The VM will be powered back"
@@ -1617,6 +1647,9 @@ msgstr "RAM"
 msgid "Raw data retention (hours)"
 msgstr "Opslagduur van ruwe gegevens (uren)"
 
+msgid "Read"
+msgstr ""
+
 msgid "Reboot"
 msgstr "Opnieuw opstarten"
 
@@ -1626,14 +1659,17 @@ msgstr "Opnieuw opgestart."
 msgid "Rebooting ..."
 msgstr "Opnieuw opstarten…"
 
-msgid "Remove"
+msgid "Received"
 msgstr ""
+
+msgid "Remove"
+msgstr "Verwijderen"
 
 msgid "Remove PCI"
 msgstr "PCI verwijderen"
 
 msgid "Remove PCI device ..."
-msgstr ""
+msgstr "PCI-apparaat verwijderen…"
 
 msgid "Remove Spice"
 msgstr "Spice verwijderen"
@@ -1642,7 +1678,7 @@ msgid "Remove USB"
 msgstr "USB verwijderen"
 
 msgid "Remove USB device ..."
-msgstr ""
+msgstr "USB-apparaat verwijderen…"
 
 msgid "Remove VNC"
 msgstr "VNC verwijderen"
@@ -1654,22 +1690,22 @@ msgid "Remove disk"
 msgstr "Schijfstation verwijderen"
 
 msgid "Remove disk ..."
-msgstr ""
+msgstr "Schijf verwijderen…"
 
 msgid "Remove network"
 msgstr "Netwerk verwijderen"
 
 msgid "Remove network adapter ..."
-msgstr ""
+msgstr "Netwerkadapter verwijderen ..."
 
 msgid "Remove optical disc ..."
-msgstr ""
+msgstr "Optische schijf verwijderen…"
 
 msgid "Remove passthrough"
 msgstr "Passthrough verwijderen"
 
 msgid "Remove passthrough filesystem ..."
-msgstr ""
+msgstr "Passthrough-bestandssysteem verwijderen…"
 
 msgid "Removing PCI device ..."
 msgstr "PCI-apparaat verwijderen…"
@@ -1723,7 +1759,7 @@ msgid "Revert"
 msgstr "Terugdraaien"
 
 msgid "Revert to snapshot"
-msgstr ""
+msgstr "Terugkeren naar momentopname..."
 
 msgid "Reverting to snapshot ..."
 msgstr "Terugkeren naar momentopname..."
@@ -1741,19 +1777,19 @@ msgid "Same Format"
 msgstr "Zelfde formaat"
 
 msgid "Same format"
-msgstr ""
+msgstr "Zelfde formaat"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Zaterdag"
 
 msgid "Save"
-msgstr ""
+msgstr "Opslaan"
 
 msgid "Schedule"
 msgstr "Planning"
 
 msgid "Scheduling"
-msgstr ""
+msgstr "Plannen"
 
 msgid ""
 "Seconds to wait before libvirtd starts on boot. Use this if pools or VMs "
@@ -1782,13 +1818,16 @@ msgid "Select a snapshot ..."
 msgstr "Momentopname selecteren..."
 
 msgid "Send command output via email"
-msgstr ""
+msgstr "Opdrachtuitvoer versturen via e-mail"
 
 msgid "Send email on error only"
+msgstr "Stuur alleen e-mail bij fout"
+
+msgid "Sent"
 msgstr ""
 
 msgid "September"
-msgstr ""
+msgstr "September"
 
 msgid "Serial"
 msgstr "Seriëel"
@@ -1833,7 +1872,7 @@ msgstr ""
 "automatisch te converteren. Dit is maar één keer nodig."
 
 msgid "Source"
-msgstr ""
+msgstr "Bron"
 
 msgid "Source VM"
 msgstr "Bron VM"
@@ -1860,6 +1899,9 @@ msgid ""
 "Start a new full backup every N backups to cap the incremental chain length."
 " 0 means only one full backup, then incrementals."
 msgstr ""
+"Start elke N back-ups een nieuwe volledige back-up om de lengte van de "
+"incrementele keten te beperken. 0 betekent slechts één volledige back-up, "
+"gevolgd door incrementele back-ups."
 
 msgid "Start delay"
 msgstr "Startvertraging"
@@ -1921,7 +1963,7 @@ msgid "Summary data retention (days)"
 msgstr "Opslagduur van samengevatte gegevens (dagen)"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Zondag"
 
 msgid "Sync Backup List"
 msgstr "Back-uplijst synchroniseren"
@@ -1955,6 +1997,9 @@ msgid ""
 "This disk is usually used for virtio-win.iso containing Windows virtio "
 "drivers. There is a button to download the virtio-win iso on the Pools tab."
 msgstr ""
+"Deze schijf wordt meestal gebruikt voor virtio-win.iso met daarin Windows "
+"virtio-stuurprogramma's. Op het tabblad Pools bevindt zich een knop om de "
+"virtio-win iso te downloaden."
 
 msgid ""
 "This reconciles the backup list against what actually exists on disk, "
@@ -1976,13 +2021,13 @@ msgstr ""
 "mappen zullen worden aangepast. Doorgaan?"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Donderdag"
 
 msgid "Time of execution"
-msgstr ""
+msgstr "Tijdstip van uitvoering"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Dinsdag"
 
 msgid "Type"
 msgstr "Type"
@@ -1997,7 +2042,7 @@ msgid "USB"
 msgstr "USB"
 
 msgid "USB device"
-msgstr ""
+msgstr "USB-apparaat"
 
 msgid "USB device has been added."
 msgstr "USB-apparaat is toegevoegd."
@@ -2067,7 +2112,7 @@ msgid "Unable to read XML of VM '%s'."
 msgstr "Kan XML van VM '%s' niet lezen."
 
 msgid "Unable to revert to snapshot"
-msgstr "Kan mmentopname niet terugzetten"
+msgstr "Kan momentopname niet terugzetten"
 
 msgid "Unable to set VM XML :: "
 msgstr "Kan VM-XML niet instellen :: "
@@ -2094,6 +2139,8 @@ msgid ""
 "Use same disk format as source.  Will use cp to backup disks.  Will ignore "
 "compression option if enabled"
 msgstr ""
+"Gebruik hetzelfde schijfformaat als bron. Cp wordt gebruikt om een back-up "
+"van schijven te maken. Evt. optie compressie wordt genegeerd"
 
 msgid "VEPA"
 msgstr "VEPA"
@@ -2108,8 +2155,17 @@ msgstr ""
 "Schakel de VM uit om de momentopname te maken, of schakel de CPU in die "
 "migreerbaar is in het menu Geavanceerd."
 
+msgid "VM CPU"
+msgstr ""
+
+msgid "VM Disk I/O"
+msgstr ""
+
 msgid "VM Name"
 msgstr "VM-naam"
+
+msgid "VM Network Traffic"
+msgstr ""
 
 msgid "VM does not have qemu guest agent installed!"
 msgstr "VM heeft geen qemu guest agent geïnstalleerd!"
@@ -2154,7 +2210,7 @@ msgid "Virtual Network"
 msgstr "Virtueel netwerk"
 
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 msgid "Volume Count"
 msgstr "Aantal volumes"
@@ -2199,13 +2255,13 @@ msgstr ""
 "met dubbele fabrikant- en product-ID's."
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Woensdag"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Wekelijks"
 
 msgid "Will slow down backup significantly!"
-msgstr ""
+msgstr "Zal de back-up aanzienlijk vertragen!"
 
 msgid ""
 "World Wide Name, exactly 16 hex digits, optionally prefixed with 0x (e.g. "
@@ -2214,11 +2270,14 @@ msgstr ""
 "World Wide Name, exact 16 hex-cijfers, optioneel voorafgegaan door 0x (bijv."
 " 0x500152d00015b374). Laat leeg om achterwege te laten."
 
+msgid "Write"
+msgstr ""
+
 msgid "XML"
 msgstr "XML"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Jaarlijks"
 
 msgid "ZFS"
 msgstr "ZFS"
@@ -2293,7 +2352,7 @@ msgid "virtio"
 msgstr "VirtIO"
 
 msgid "virtiofs (VirtIO-FS)"
-msgstr ""
+msgstr "virtiofs (VirtIO-FS)"
 
 msgid "vmxnet3"
 msgstr "vmxnet3"
