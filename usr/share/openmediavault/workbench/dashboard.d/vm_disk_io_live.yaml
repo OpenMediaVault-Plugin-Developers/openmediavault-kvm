@@ -1,0 +1,44 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 4303d41d-7512-4849-9fc3-109f96e033f1
+  title: _("VM Disk I/O")
+  description: _("Displays the live disk throughput of the busiest running VM.")
+  type: livechart
+  reloadPeriod: 10000
+  permissions:
+    role:
+    - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Kvm
+      get:
+        method: getMonitorStats
+    # The monitor keeps the last reading of stopped and deleted VMs.
+    filters:
+    - operator: eq
+      arg0:
+        prop: state_str
+      arg1: running
+  livechart:
+    keyProp: vm_name
+    subTitle: "<strong>{{ vm_name }}</strong><br>{{ vm_type | upper }}"
+    series:
+    - prop: disk_rd_bps
+      plot: above
+      color: "#5dacdf"
+      label: _("Read")
+    - prop: disk_wr_bps
+      plot: below
+      color: "#f78f00"
+      label: _("Write")
+    chart:
+      window: 600
+      ticks:
+        value: "{{ value | binaryunit }}/s"
+    selection:
+      mode: auto
+      window: 300
+      hysteresis: 1.5
+    selectable: true

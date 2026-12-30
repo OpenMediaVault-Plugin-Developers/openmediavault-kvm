@@ -1,0 +1,44 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: f99a0875-4eac-46a1-89bf-f5c79aa4d6a8
+  title: _("VM CPU")
+  description: _("Displays the live CPU usage of the busiest running VM or LXC container.")
+  type: livechart
+  reloadPeriod: 10000
+  permissions:
+    role:
+    - admin
+  i18n:
+  - _("Memory")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Kvm
+      get:
+        method: getMonitorStats
+    # The monitor keeps the last reading of stopped and deleted VMs.
+    filters:
+    - operator: eq
+      arg0:
+        prop: state_str
+      arg1: running
+  livechart:
+    keyProp: vm_name
+    subTitle: "<strong>{{ vm_name }}</strong><br>{{ vm_type | upper }}"
+    series:
+    - prop: cpu_percent
+      color: "#5dacdf"
+      label: _("CPU")
+      text: '{{ "Memory" | translate }}: {{ mem_percent | tofixed(0) }} %'
+    chart:
+      window: 600
+      min: 0
+      max: 100
+      ticks:
+        value: "{{ value | tofixed(0) }} %"
+    selection:
+      mode: auto
+      window: 300
+      hysteresis: 1.5
+    selectable: true
